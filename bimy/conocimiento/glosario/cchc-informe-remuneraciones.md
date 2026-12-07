@@ -1,0 +1,22 @@
+# Glosario: remuneraciones en construcción
+
+- **Ingreso mínimo mensual (IMM)**: piso legal del sueldo base mensual bruto; $553.553 para 18-65 años desde el 1-may-2026, se reajusta por IPC el 1-ene-2027. Ley 21.830 art. 1.
+- **Sueldo base**: estipendio fijo en dinero, pagado por períodos iguales, por la jornada ordinaria; no puede ser menor al IMM. CdT art. 42 a).
+- **Sueldo líquido**: lo que recibe el trabajador después de descuentos de previsión, salud e impuesto; es como la CChC rotula sus promedios por oficio. CChC, Índice de Remuneraciones 2026.
+- **Imponible**: parte de la remuneración sobre la que se calculan cotizaciones; excluye colación, movilización, desgaste de herramientas y viáticos. CdT art. 41.
+- **Trato**: pago por pieza, medida u obra (kg, m², ml) pactado con un trabajador o cuadrilla; legal, pero el sueldo mensual no puede quedar bajo el IMM. CdT art. 44.
+- **Al día / jornal diario**: remuneración fijada por día trabajado; el remunerado exclusivamente por día tiene derecho a domingos y festivos pagados. CdT arts. 44 y 45.
+- **Semana corrida**: pago de domingos y festivos sobre el promedio de la parte variable (tratos, comisiones) o del jornal diario. CdT art. 45.
+- **Gratificación garantizada (art. 50)**: 25 % de lo devengado en el año con tope de 4,75 IMM anuales (≈ $219.115 al mes con el IMM vigente); en obra suele pagarse mensual. CdT art. 50.
+- **Bono de asistencia / puntualidad**: premio por no faltar o llegar a la hora; es remuneración imponible. CChC 2026 (tipos de bono); CdT art. 41.
+- **Bono de producción / KPI operacional**: pago variable por metas de avance; entra a semana corrida. CChC 2026; CdT art. 45.
+- **Bono de seguridad**: premio por cumplir conductas de seguridad o metas sin accidentes; imponible. CChC 2026.
+- **Bono de término de obra**: premio pactado al cerrar la obra; práctica de terreno sin cuantificación pública. [I]
+- **Asignación de zona**: pago adicional por trabajar en zonas extremas o alejadas (norte, austral). CChC 2026.
+- **Desgaste de herramientas**: asignación al trabajador que usa herramientas propias; no es remuneración. CdT art. 41.
+- **Índice de Remuneraciones del Sector de la Construcción**: serie semestral (abril y octubre) de la CChC con encuesta presencial a ~8.000 trabajadores y base de liquidaciones; índice Fisher base abril 2016 = 100. CChC.
+- **IR / ICL (INE)**: índices mensuales de remuneración y costo laboral por hora pagada, base 2023 = 100, empresas de 5 o más personas. INE.
+- **ESI**: Encuesta Suplementaria de Ingresos del INE (trimestre oct-dic); ingreso laboral neto de las personas ocupadas. INE.
+- **Brecha de género ajustada**: diferencia de sueldo entre hombres y mujeres comparables en edad, educación y experiencia; 4,2 % en construcción según la CChC. CChC 2026.
+- **Sueldo pretendido**: lo que pide un postulante en un portal de empleo; no es sueldo pagado. Chiletrabajos.
+- **CChC Social**: área de la CChC que administra la encuesta de remuneraciones y la base de liquidaciones. CChC 2026.

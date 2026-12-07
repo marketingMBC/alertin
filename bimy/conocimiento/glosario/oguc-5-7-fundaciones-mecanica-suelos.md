@@ -1,0 +1,34 @@
+# Glosario: fundaciones y mecánica de suelos (OGUC 5.7, DS 61)
+
+- **sello de fundación (sello)**: superficie de suelo natural en el fondo de la excavación donde se apoya la fundación; la «recibe» el mecánico de suelos con anotación en el Libro de Obras. OGUC 1.2.14; DS 61 art. 5.º (habla de «sello de fundación» y Df).
+- **recepción de sello**: visita del mecánico de suelos (o calculista) que verifica que el suelo del fondo es el del estudio y lo deja escrito en el Libro de Obras antes del emplantillado. Práctica chilena; base en OGUC 1.2.14 inc. 2.
+- **emplantillado**: capa delgada de hormigón pobre que se vacía sobre el sello recibido para protegerlo y dar base limpia a la enfierradura. Jerga de obra [I].
+- **Df**: profundidad del sello de fundación medida desde el terreno natural; con subterráneos, la exploración llega a Df + 15 m. DS 61 art. 5.º.
+- **mecánica de suelos (estudio de)**: informe geotécnico que caracteriza el terreno (exploración, ensayos, tensiones admisibles, clasificación sísmica); va dentro de la memoria de cálculo. OGUC 1.2.14; contenido según NCh 1508.
+- **mecánico de suelos**: ingeniero civil especialista que hace el estudio y recibe sellos; el DS 61 lo llama «Ingeniero Especialista en Mecánica de Suelos». DS 61 art. 7.º; LGUC 18 inc. 4.
+- **Vs30**: velocidad promedio de ondas de corte en los 30 m superiores del terreno, en m/s; base de la clasificación sísmica A-F. DS 61 art. 5.º.
+- **MASW / SASW / ReMi**: métodos geofísicos de ondas superficiales (Rayleigh) para medir el perfil de Vs; ReMi exige además una medición con fuente activa. DS 61 art. 5.º.
+- **down-hole / cross-hole**: ensayos de Vs dentro de sondajes (uno o entre dos). DS 61 art. 5.º.
+- **N1 (SPT normalizado)**: índice de penetración estándar corregido a 0,1 MPa de confinamiento, en golpes/pie; solo para arenas. DS 61 art. 6.º.
+- **Su**: resistencia al corte no drenada de suelos finos (MPa). DS 61 art. 6.º.
+- **qu**: resistencia a la compresión simple (MPa). DS 61 art. 6.º.
+- **RQD**: Rock Quality Designation, índice de calidad de roca en testigos; tipo A exige ≥ 50 %. DS 61 art. 6.º.
+- **suelo tipo A a F**: clasificación sísmica del terreno: A roca (≥ 900 m/s), B (≥ 500), C (≥ 350), D (≥ 180), E (< 180), F especial con estudio aparte. DS 61 art. 6.º.
+- **suelo tipo F (especial)**: licuables, densificables por vibración, colapsables, orgánicos, turba, finos con LL > 80 y > 20 m, sensitividad > 10. DS 61 art. 6.º.
+- **licuación**: pérdida de resistencia de arenas sueltas saturadas por sismo; extensa en el 27F. DS 61 art. 6.º; Verdugo y González 2015.
+- **suelo colapsable**: suelo que se asienta bruscamente al mojarse (p. ej., suelos salinos o limos secos del norte). DS 61 art. 6.º; ejemplos [I].
+- **arcilla expansiva**: arcilla que se hincha y retrae con la humedad y agrieta radieres y muros livianos. Geotecnia general [I].
+- **fatiga imponible / tensión admisible del terreno**: presión máxima que se le puede transmitir al suelo; bajo 2 kg/cm² la OGUC exige cadena de HA en los cimientos. OGUC 5.7.2, 5.7.10, 5.7.11.
+- **cimiento corrido (fundación corrida)**: fundación continua bajo muros. OGUC 5.7.3 («zapatas continuas»), 5.7.10.
+- **zapata aislada**: fundación puntual bajo un pilar; presión admisible −20 % frente a la corrida. OGUC 5.7.10.
+- **zarpa**: ensanche del cimiento respecto del muro; puede pasar la línea oficial a ≥ 1 m bajo la acera. OGUC 5.7.7, 5.7.8.
+- **cadena / viga de fundación**: viga de HA que corre sobre o en el cimiento y amarra la estructura. OGUC 5.7.11.
+- **amarra**: viga de HA que une pilares o zapatas en dos direcciones en terrenos sueltos (≥ 10 % de la carga del apoyo más cargado). OGUC 5.7.12.
+- **losa de fundación (platea)**: fundación continua bajo toda la planta. Práctica [I].
+- **pilote / cabezal**: elemento profundo hincado o vaciado; el cabezal reparte la carga y el pilote de HA se empotra ≥ 0,30 m. OGUC 5.7.19-5.7.21.
+- **ensayo de carga (de pilote)**: prueba en terreno que determina la capacidad del pilote; obligatorio en los casos del 5.7.20. OGUC 5.7.20.
+- **bolón desplazador**: piedra grande que se mete en el hormigón simple de cimientos para ahorrar mezcla; no cuenta en la dosis mínima de 170 kg/m³. OGUC 5.7.9 («material desplazador»).
+- **mejoramiento de suelo**: reemplazo o consolidación del terreno (material granular compactado, estabilizado, columnas de grava) bajo responsabilidad del calculista. OGUC 5.7.13; métodos [I].
+- **relleno artificial**: terreno formado por material puesto por el hombre; se puede fundar en él solo con responsabilidad del calculista anotada. OGUC 5.7.14.
+- **reconocimiento de suelo**: estudio básico que la DOM puede pedir en obras sin proyecto de cálculo. OGUC 5.7.18.
+- **NCh 1508**: norma INN del estudio de mecánica de suelos; el DS 61 cita la Of.2008. Solo metadatos.

@@ -1,0 +1,35 @@
+# Glosario · Contratos de construcción, suma alzada y garantías
+
+- **suma alzada**: contrato a precio global fijo por toda la obra, con cantidades a riesgo del contratista; para edificios lo regula el Código Civil art. 2003 (sin aumento por alza de costos ni por cambios sin precio pactado). CC art. 2003; DS 75 MOP art. 4 n.º 30.
+- **serie de precios unitarios**: contrato en que se pagan las cantidades realmente ejecutadas por precios unitarios fijos; las cantidades del mandante son informativas. DS 75 MOP arts. 4 n.º 31 y 78.
+- **administración delegada**: el mandante reembolsa los gastos directos comprobados y paga un porcentaje de honorarios a la constructora; el riesgo de costo es del mandante. DS 75 MOP art. 154.
+- **llave en mano / EPC**: un contratista diseña, construye (y a veces tramita permisos) por precio global; asume el riesgo de diseño. Práctica de mercado [I].
+- **precio particular (de una modificación)**: precio ajustado aparte para agregaciones o cambios al plan primitivo; sin él, en suma alzada no hay aumento. CC art. 2003 regla 1.ª.
+- **orden de cambio / aumento de obra**: instrucción escrita del mandante que agrega, quita o modifica obra, con valorización y efecto en plazo. Bases CChC 1999 cl. 51-52.
+- **obra extraordinaria**: obra de características distintas a las contratadas (precios unitarios) o agregada para mejor término (suma alzada). DS 75 MOP art. 4 n.º 34.
+- **disminución de obra**: reducción del alcance contratado; en MOP se descuenta al medir el límite de 35 % de aumentos. DS 75 MOP art. 106.
+- **cláusula penal / multa por atraso**: pena pactada para asegurar el cumplimiento o castigar el retardo; se debe desde la mora. CC arts. 1535 y 1538.
+- **rebaja del duplo**: derecho a pedir que se rebaje la pena en lo que exceda el duplo de la obligación principal. CC art. 1544.
+- **K×P/d**: fórmula de multa diaria del MOP (K = 0,50 si las bases callan), con tope del 15 % del contrato. DS 75 MOP art. 163.
+- **excepción de contrato no cumplido («la mora purga la mora»)**: nadie está en mora mientras el otro contratante no cumple lo suyo. CC art. 1552.
+- **condición resolutoria tácita**: en contratos bilaterales, ante incumplimiento, el otro puede pedir resolución o cumplimiento con perjuicios. CC art. 1489.
+- **término por conveniencia (desistimiento)**: facultad del mandante de hacer cesar la obra pagando costos, trabajo hecho y utilidad esperada. CC art. 1999.
+- **recepción provisoria (contractual)**: acta en que el mandante constata el término sustancial con observaciones; inicia el plazo de garantía. Bases CChC 1999 cl. 48; DS 75 art. 166.
+- **plazo de garantía**: período tras la recepción provisoria en que el contratista repara defectos antes de la recepción definitiva contractual. Bases CChC 1999 cl. 49.
+- **recepción definitiva contractual**: cierre del contrato que libera garantías; distinta de la recepción definitiva de la DOM (LGUC 144). Bases CChC 1999 cl. 62.
+- **recibo del dueño**: aprobación de la obra «exteriormente ajustada al plan»; no libera de la responsabilidad por ruina. CC art. 2003 regla 4.ª.
+- **boleta de garantía bancaria**: documento bancario nominativo, pagadero a la vista o a plazo, que garantiza seriedad de oferta, fiel cumplimiento, anticipo o retenciones; se cobra dentro de su vigencia. Normativa SBIF/CMF RAN cap. 8-11 [I].
+- **póliza de seguro de garantía (caución)**: seguro en que la aseguradora indemniza al asegurado por el incumplimiento del tomador y luego le cobra a este. Código de Comercio art. 582.
+- **a primer requerimiento**: modalidad del seguro de caución que se paga en el plazo de la póliza sin que las excepciones del tomador lo condicionen o difieran. Código de Comercio art. 583 inc. final; CMF 2024.
+- **POL**: código con que la CMF identifica las condiciones generales de pólizas depositadas. CMF Depósito de Pólizas.
+- **garantía de fiel cumplimiento**: caución que asegura la ejecución del contrato; en MOP 3 % (obras mayores) o 5 % (menores). DS 75 MOP art. 96.
+- **garantía de buena ejecución**: caución que reemplaza a la de fiel cumplimiento tras la recepción provisoria y cubre el plazo de garantía. Bases CChC 1999 cl. 10.2.
+- **canje de retenciones**: reemplazo del dinero retenido por una boleta o póliza equivalente. Bases CChC 1999 cl. 60.3; DS 75 art. 158.
+- **seguro todo riesgo construcción (TRC / CAR) y montaje (TRM)**: seguro de daño material a la obra en ejecución, al costo de reposición total. Bases CChC 1999 cl. 21.2.
+- **responsabilidad cruzada**: cláusula de la póliza de RC que trata a mandante y contratista como asegurados independientes. Bases CChC 1999 cl. 22.3.
+- **no subrogación**: renuncia de la aseguradora a repetir contra el otro asegurado (mandante). Bases CChC 1999 cl. 22.1.
+- **Apéndice de la Oferta**: anexo donde se fijan multas, retención, plazo de garantía y fórmula de reajuste en las Bases CChC. Bases CChC 1999.
+- **fórmula polinómica**: reajuste del precio por una combinación ponderada de índices (mano de obra, materiales, IPC); riesgo de doble reajuste si el contrato además está en UF [I].
+- **arbitraje mixto**: árbitro que falla conforme a derecho pero tramita con facultades de arbitrador; regla general del reglamento nacional del CAM Santiago desde el 1-abr-2021. CMS (T2).
+- **dispute board (DRB/DAB/CDB)**: panel que acompaña la obra y recomienda (DRB) o decide de forma vinculante (DAB) controversias; el CAM Santiago lo administra y, si no se especifica, se entiende DRB. CAM Santiago FAQ.
+- **acción subsidiaria del 2003 regla 5.ª**: acción de los obreros o artífices contratados por la constructora contra el dueño, solo hasta lo que este le deba a la constructora. CC art. 2003 regla 5.ª.

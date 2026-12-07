@@ -1,0 +1,29 @@
+aruco_id,uso,piso,clase_ifc,global_id,nlsfb,partida,pano,panos_total,unidad,fuente_cantidad,cantidad_modelo,precio_unitario_demo_clp_FICTICIO
+0,ancla_maqueta_avance,,,,,,,,,,,
+1,ancla_maqueta_avance,,,,,,,,,,,
+2,ancla_maqueta_avance,,,,,,,,,,,
+3,ancla_maqueta_avance,,,,,,,,,,,
+4,reserva_momento_en_vivo,03 derde verdieping,IfcSlab,1S4kav8FL1RQylSmEgz4YB,23.21,3.1 Losa de hormigón armado,1,1,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",50.262,180000
+5,reserva_momento_en_vivo,03 derde verdieping,IfcWall,2akm4sEy18KhqU2hKpeBjG,22.21,2.1 Muro de albañilería portante,1,1,m2,BaseQuantities.NetSideArea,28.013,25000
+10,avance,01 eerste verdieping,IfcSlab,0QMRbnWY93Av6dpvLwMXTd,23.21,3.1 Losa de hormigón armado,1,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",74.542,180000
+11,avance,01 eerste verdieping,IfcSlab,0QMRbnWY93Av6dpvLwMXTd,23.21,3.1 Losa de hormigón armado,2,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",74.542,180000
+12,avance,01 eerste verdieping,IfcSlab,0QMRbnWY93Av6dpvLwMXTd,23.21,3.1 Losa de hormigón armado,3,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",74.542,180000
+13,avance,01 eerste verdieping,IfcSlab,0QMRbnWY93Av6dpvLwMXTd,23.21,3.1 Losa de hormigón armado,4,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",74.542,180000
+14,avance,02 tweede verdieping,IfcSlab,2WhALKJ6HDCBIy$zrtx8Xo,23.21,3.1 Losa de hormigón armado,1,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",50.797,180000
+15,avance,02 tweede verdieping,IfcSlab,2WhALKJ6HDCBIy$zrtx8Xo,23.21,3.1 Losa de hormigón armado,2,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",50.797,180000
+16,avance,02 tweede verdieping,IfcSlab,2WhALKJ6HDCBIy$zrtx8Xo,23.21,3.1 Losa de hormigón armado,3,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",50.797,180000
+17,avance,02 tweede verdieping,IfcSlab,2WhALKJ6HDCBIy$zrtx8Xo,23.21,3.1 Losa de hormigón armado,4,4,m3,"BaseQuantities.NetVolume (= volumen de geometría, verificado)",50.797,180000
+18,avance,00 begane grond,IfcWallStandardCase,0sp70S3SL34xgjHRQAVzCH,22.21,2.1 Muro de albañilería portante,1,1,m2,BaseQuantities.NetSideArea,29.382,25000
+19,avance,01 eerste verdieping,IfcWallStandardCase,0CqTK2cer2YubDT0sUqCjK,22.21,2.1 Muro de albañilería portante,1,1,m2,BaseQuantities.NetSideArea,29.382,25000
+20,avance,01 eerste verdieping,IfcWall,3xcd5VqGn5fu$PUBghiK4$,21.22,2.2 Muro doble (cámara),1,1,m2,BaseQuantities.NetSideArea,24.878,38000
+21,avance,02 tweede verdieping,IfcWallStandardCase,25xnmjtXDBEeYnceWKw7hY,22.21,2.1 Muro de albañilería portante,1,1,m2,BaseQuantities.NetSideArea,29.382,25000
+40,bodega_esquina,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+41,bodega_esquina,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+42,bodega_esquina,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+43,bodega_esquina,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+44,bodega_repisa_B1,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+45,bodega_repisa_B2,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+46,bodega_repisa_B3,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+47,bodega_puerta,00 begane grond,IfcSpace,12AHbNFjr4FRJYlF1r7pMB,,,,,,,,
+48,bodega_reserva,,,,,,,,,,,
+49,bodega_reserva,,,,,,,,,,,

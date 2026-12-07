@@ -1,0 +1,38 @@
+# Glosario: socalzado, pilas de entibación y anclajes (excavaciones profundas)
+Complementa los glosarios `secuencia-edificio-hormigon` (socalzado, pila de socalzado, anclaje postensado, destensado, shotcrete, sello) y `prevencion-riesgos-obra` (entibación, talud). Acá van los términos que faltaban.
+
+- **Paño (de socalzado)**: tramo corto de excavación bajo la fundación vecina que se abre, se hormigona y se acuña antes de abrir el siguiente; se trabaja por paños alternados, nunca dos contiguos abiertos. El ancho lo fija el proyecto. Práctica de obra [I].
+- **Acuñar / retacar (el socalzado)**: rellenar con mortero seco o cuñas el contacto entre el paño nuevo y la fundación existente para que la carga pase sin asentamiento. Práctica de obra [I].
+- **Pila de entibación (pila de socalzo, pilote de socalzo)**: pila de hormigón armado excavada en el perímetro antes de la excavación masiva, que sostiene el corte vertical y, por anclajes, el terreno y los vecinos. En Santiago, caso típico 1 m de diámetro a ~3 m eje a eje. López et al. 2019, Revista de la Construcción.
+- **Viga de coronamiento**: viga de hormigón que une las cabezas de las pilas en superficie. Práctica de obra [I].
+- **Anclaje activo**: anclaje que se pretensa a una carga antes de que el suelo se deforme; se usa donde hay que controlar deformaciones por estructuras vecinas. MINVU 2025, §9.1.
+- **Anclaje pasivo (perno, clavo, soil nailing)**: barra no tensada, inyectada a baja presión y normalmente menor de 12 m, que trabaja solo cuando el suelo se mueve. MINVU 2025, §14.1.
+- **Anclaje temporal / permanente**: el temporal sostiene la excavación hasta que la estructura definitiva toma el empuje; el permanente queda en servicio y requiere protección anticorrosión. MINVU 2025, §9.4; FHWA GEC 4.
+- **Tendón**: barra o torones de acero que transmiten la tracción del anclaje. MINVU 2025, §9.4.
+- **Bulbo (longitud de bulbo)**: tramo inyectado con lechada que transfiere la carga al terreno. MINVU 2025, §9.1.
+- **Longitud libre**: tramo del tendón no adherido entre la cabeza y el bulbo; se verifica con la «longitud libre aparente» del ensayo. FHWA GEC 4, §7.4.5.3.
+- **Lechada**: mezcla de cemento y agua (a/c 0,4-0,6) que se inyecta para formar el bulbo; inyección única (IU) o repetitiva (IR). MINVU 2025, §9.4.
+- **Carga de diseño (DL)**: carga de servicio que el proyecto asigna al anclaje; base de los escalones de ensayo. FHWA GEC 4.
+- **Ensayo de desempeño (performance test)**: ensayo por ciclos de carga y descarga en los primeros 2-3 anclajes de producción y en al menos el 2 % del resto. FHWA GEC 4, §7.4.2.1.
+- **Ensayo de aceptación (proof test)**: un ciclo hasta la carga de ensayo (120 % DL temporal, 133 % permanente) con retención de 10 min, en los anclajes que no tuvieron ensayo de desempeño. FHWA GEC 4, §7.4.3.
+- **Fluencia (creep) del anclaje**: movimiento bajo carga constante; criterio de referencia ≤ 1 mm entre los minutos 1 y 10. FHWA GEC 4, §7.4.5.2.
+- **Carga de bloqueo (lock-off)**: carga a la que se acuña el anclaje tras el ensayo; se pierde algo por acuñamiento (≈ 6,4 mm en torones) y relajación (≈ 4 % torón). FHWA GEC 4, §7.5.
+- **Lift-off**: ensayo posterior que levanta la cabeza para verificar la carga que quedó en el tendón. FHWA GEC 4, §7.6.
+- **Destensado / liberación del anclaje**: bajar la carga del anclaje temporal cuando la estructura definitiva toma el empuje y, si el convenio lo exige, liberar o extraer el tendón del subsuelo ajeno. Solo con autorización del proyectista. Práctica de obra [I].
+- **Celda de carga**: instrumento en la cabeza del anclaje que registra su carga en el tiempo. Práctica de obra [I].
+- **Inclinómetro**: tubo instalado en la pila o el terreno en que una sonda mide el perfil de deformación horizontal en profundidad (caso Beauchef: lecturas cada 1 m hasta 27 m). López y Sanhueza 2019.
+- **Prisma topográfico (punto de control)**: reflector fijado en pilas, vigas o fachadas vecinas que la estación total lee para medir desplazamientos y asentamientos. Práctica de obra [I].
+- **Umbral de alerta / alarma**: valores de deformación o carga, definidos por el proyectista antes de excavar, que gatillan revisión (alerta) o detención y medidas (alarma). Práctica de obra [I].
+- **Muro pantalla**: muro de hormigón armado hormigonado en una zanja estabilizada con lodo bentonítico, autoportante o arriostrado con anclajes o codales; tolerancias recomendadas de 2 cm hacia la excavación y 5 cm hacia el suelo. MINVU 2025, §10.
+- **Lodo bentonítico**: suspensión de bentonita que sostiene por presión las paredes de la zanja del muro pantalla mientras se excava. MINVU 2025, §10.2.
+- **Muro berlinés**: perfiles de acero verticales con paneles entre ellos, anclado o no. MINVU 2025, cap. 11.
+- **Top-down**: método en que se hace primero el muro perimetral y la losa de nivel calle, y se excava hacia abajo usando cada losa como puntal. Práctica de obra [I].
+- **Grava de Santiago (ripio del Mapocho)**: depósito fluvial gravo-arenoso denso (φ 45-53°, c ≈ 20 kPa) donde se hacen casi todas las excavaciones ancladas de Santiago; 1.ª y 2.ª depositación del Mapocho. López et al. 2019; Terratest (vendedor).
+- **Altura crítica (Hc)**: profundidad hasta la que un corte se sostiene sin entibación, calculada por un especialista; sobre 1,3 m se entiba salvo que Hc diga otra cosa. ACHS Alerta Fatal 38 (cita NCh 349 Of.99, la versión vigente según el catálogo INN al 27-nov-2026; texto de la norma no leído).
+- **Declaración jurada de obras auxiliares** (antes «obras preliminares»): documento archivado en la DOM, en el formulario MINVU, que habilita faena, grúa, excavaciones, entibaciones y socalzados durante la tramitación del permiso; la DOM no revisa su contenido antes de archivar. OGUC 5.1.3 (texto del DS 10 de 2025, vigente 25-abr-2026); Circular DDU 542. [corregido vuelta4: la DDU 515 y el formulario 16.1 eran del régimen transitorio de la Ley 21.718, sin efecto desde el 25-abr-2026]
+- **Informe de ingeniero civil (art. 5.8.11)**: informe exigido cuando la excavación llega a la cota de los cimientos vecinos o bajo ella, con las medidas para no afectarlos estructuralmente. OGUC 5.8.11 inc. 3.
+- **Aviso a empresas de servicios**: comunicación obligatoria a gas, electricidad, agua, alcantarillado y telecomunicaciones antes de excavar subterráneos junto a la vía pública. OGUC 5.8.11 inc. 1.
+- **Permiso de ocupación de BNUP (subsuelo)**: autorización municipal, precaria y revocable sin indemnización, para ocupar vereda, calzada o su subsuelo (p. ej. anclajes temporales). Ley 18.695 arts. 5 c) y 36; aplicación a anclajes según ordenanza local [I].
+- **Convenio de anclajes con vecino**: acuerdo escrito con el propietario colindante para pasar anclajes bajo su predio, con plazo, destensado y liberación, a veces con compensación. Práctica de obra [I]; revisión por `legal`.
+- **Acta notarial de estado de vecinos (catastro con fecha cierta)**: registro, ante notario o con fecha verificable, del estado de las construcciones vecinas (fisuras, desplomes, humedad) antes de excavar; prueba frente a reclamos de daños. Práctica de obra [I].
+- **Denuncia de obra nueva**: acción posesoria del Código Civil para pedir que se prohíba una obra nueva sobre el suelo que se posee; posible vía del vecino frente a anclajes no autorizados (lectura a confirmar por `legal`). CC art. 930.

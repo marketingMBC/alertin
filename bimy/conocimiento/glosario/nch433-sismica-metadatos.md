@@ -1,0 +1,31 @@
+# Glosario · Diseño sísmico (NCh 433, DS 61, NCh 2369, NCh 430, DS 60, RPCE)
+Fuentes base: DS 61 y DS 60 (V. y U.) 2011 en LeyChile; DE 28/2026, DE 12/2026 y DE 36/2026 MINVU en el Diario Oficial; LGUC y OGUC en LeyChile; Leyes 19.748 y 20.703. Consultado 27-nov-2026. Las definiciones de conceptos de la NCh son explicación propia, no texto del INN.
+
+- **NCh 433**: norma chilena del INN de diseño sísmico de edificios. Edición aplicada hoy: Of.1996 mod. 2009 (llamada «NCh433:2010» en el DE 28/2026), supletoria del DS 61. Fuente: DS 61 art. 1.º.
+- **NCh433:2026**: nueva edición, Norma Oficial por DE 28 (V. y U.), DO 10-ago-2026; rige a los seis meses (~10-feb-2027). Fuente: DO CVE 2850138.
+- **DS 61**: reglamento MINVU (DO 13-dic-2011) que fija el diseño sísmico de edificios y corrige la NCh 433 tras el 27F; derogó el DS 117/2010. Fuente: LeyChile idNorma 1034101.
+- **DS 117 / DS 118 (2010)**: reglamentos de urgencia post 27F (sísmico y hormigón armado), reemplazados por DS 61 y DS 60. Fuente: DS 61 art. 18; DS 60 art. 6.º.
+- **DS 60**: reglamento MINVU (DO 13-dic-2011) de diseño y cálculo de hormigón armado: ACI 318S-08 con adecuaciones chilenas. Fuente: LeyChile idNorma 1034100.
+- **NCh 430**: norma del INN de hormigón armado (edición Of.2008); sus referencias en la OGUC se leen como DS 60. Fuente: DS 60 art. 4.º.
+- **ACI 318S-08**: versión en español del código del American Concrete Institute adoptada por el DS 60. Fuente: DS 60 art. 1.º.
+- **NCh 2369**: norma de diseño sísmico de estructuras e instalaciones industriales (naves, plantas, equipos). Ediciones 2003 y 2025; la 2025 rige a 18 meses del DO 9-mar-2026. Fuente: DE 12 y DE 36 (V. y U.) 2026.
+- **Norma Oficial**: NCh que un decreto del ministerio declara oficial; la OGUC la hace obligatoria cuando la cita (art. 5.5.7). Fuente: OGUC art. 5.5.7; LGUC art. 3.º.
+- **INN**: Instituto Nacional de Normalización, autor de las NCh y titular de sus derechos. Fuente: decretos de oficialización.
+- **27F**: terremoto del 27-feb-2010 que gatilló los DS 117/118 y luego DS 60/61. Fuente: DS 61 considerando 4.
+- **Zona sísmica**: zona 1, 2 o 3 que la NCh 433 asigna a cada comuna; la 3 (costa) es la de mayor aceleración de diseño. Se declara en los planos de estructura. Fuente: OGUC art. 5.1.7 (obligación); valores en la norma.
+- **Ao (aceleración efectiva)**: aceleración de diseño asociada a la zona sísmica; entra al corte basal mínimo del DS 61. Fuente: DS 61 art. 14.
+- **Tipo de suelo (A-F)**: clasificación sísmica del terreno de fundación del DS 61, de roca (A) a suelo blando (E); F = requiere estudio especial. Fuente: DS 61 art. 6.º.
+- **Vs30**: velocidad promedio de ondas de corte en los 30 m superiores del terreno; parámetro base para clasificar el suelo. Medición in situ obligatoria desde el tercer año del DS 61. Fuente: DS 61 arts. 5.º-7.º.
+- **Suelo licuable**: arena o limo saturado de baja compacidad que pierde resistencia en un sismo; cae en tipo F. Fuente: DS 61 art. 6.º.
+- **Categoría de ocupación / factor de importancia (I)**: clasificación del edificio por su uso (los esenciales, como hospitales, más exigidos) que aumenta las fuerzas de diseño. Fuente: DS 61 art. 14 (uso del factor); detalle en la NCh 433.
+- **Corte basal**: fuerza sísmica horizontal total en la base del edificio; el DS 61 fija un mínimo. Fuente: DS 61 art. 14.
+- **Espectro de diseño**: curva que da la aceleración de diseño según el período del edificio y el tipo de suelo. Fuente: DS 61 art. 12.
+- **Espectro elástico de desplazamientos (Sde)**: curva de desplazamientos que el DS 61 usa para fijar el desplazamiento de diseño del techo en hormigón armado (× 1,3). Fuente: DS 61 arts. 9.º y 13.
+- **Separación al medianero / junta sísmica**: holgura entre el edificio y el deslinde o entre cuerpos, para que no choquen en un sismo; mínimo 1,5 cm y reglas del DS 61. Fuente: DS 61 art. 10.
+- **Diafragma**: losa que reparte las fuerzas sísmicas entre muros y marcos. Fuente: DS 61 art. 8.º.
+- **Calculista**: ingeniero civil (o arquitecto) que firma el proyecto de cálculo estructural; responde por sus errores. Fuente: OGUC art. 5.1.7; LGUC art. 18.
+- **RPCE (Revisor de Proyecto de Cálculo Estructural)**: tercero independiente inscrito en el registro MINVU que revisa el cálculo; solidariamente responsable con el calculista. Fuente: LGUC art. 116 bis A); OGUC 5.1.25-5.1.27.
+- **Registro Nacional de Revisores de Proyectos de Cálculo Estructural**: registro público del MINVU creado por la Ley 20.703; arquitectos o ingenieros civiles en obras civiles, por categorías. Fuente: Ley 20.703 arts. 8.º-9.º.
+- **Revisor Independiente (RI)**: revisa arquitectura y normas urbanísticas, no el cálculo; no confundir con el RPCE. Fuente: OGUC art. 5.1.7.
+- **Mecánica de suelos**: estudio geotécnico (NCh 1508) que, entre otras cosas, justifica el tipo de suelo sísmico. Fuente: DS 61 art. 5.º.
+- **Falla geológica activa**: falla con capacidad de ruptura superficial (ej. Falla San Ramón, Santiago); la NCh433:2026 agrega criterios para construir sobre o cerca de ellas. Fuente: U. de Chile, 2-sep-2026 (secundaria).

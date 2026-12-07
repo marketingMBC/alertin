@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info>
+    <title>Bimy · Requisitos mínimos para medir avance contra BIM (estructura y obra gruesa)</title>
+    <copyright>Meta Build City SpA</copyright>
+    <version>0.1</version>
+    <description>Un elemento es medible por Bimy si tiene GlobalId válido, está contenido en un piso, trae partida (clasificación), trae cantidad neta y declara su estado de avance. A1-A5 se piden al modelo de autor en la entrega para construcción; A6 lo escribe Bimy en el control de avance (en un modelo de diseño se espera 0 de M). Preparación previa Hack CChC 2026, declarada el 15-dic.</description>
+    <author>bim@metabuildcity.com</author>
+    <date>2026-11-27</date>
+    <purpose>Control de avance físico contra BIM y borrador de estado de pago</purpose>
+    <milestone>Modelo para construcción (A1-A5) · Control de avance mensual (A6)</milestone>
+  </info>
+  <specifications>
+    <specification name="A1 · GlobalId con formato IFC válido" ifcVersion="IFC2X3 IFC4" identifier="A1" description="El marcador ArUco se amarra al GlobalId: tiene que existir y tener 22 caracteres en base64 IFC." instructions="No regenerar GUID al reexportar (opción 'mantener GUID existentes' en el autor).">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <attribute cardinality="required"><name><simpleValue>GlobalId</simpleValue></name><value><xs:restriction base="xs:string"><xs:pattern value="[0-3][0-9A-Za-z_$]{21}"/></xs:restriction></value></attribute>
+      </requirements>
+    </specification>
+    <specification name="A2 · Elemento contenido en un piso (IfcBuildingStorey)" ifcVersion="IFC2X3 IFC4" identifier="A2" description="El avance y el estado de pago se agrupan por piso." instructions="Asignar cada elemento a su nivel en el autor; no dejarlo en el edificio ni en el sitio.">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required"><entity><name><simpleValue>IFCBUILDINGSTOREY</simpleValue></name></entity></partOf>
+      </requirements>
+    </specification>
+    <specification name="A3 · Partida del itemizado (clasificación)" ifcVersion="IFC2X3 IFC4" identifier="A3" description="Sin partida no hay línea en el estado de pago. Se acepta cualquier sistema; Bimy traduce el código a la partida del itemizado." instructions="Asignar IfcClassificationReference (itemizado del contrato, Uniclass u otro) a cada elemento.">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <classification cardinality="required"><system><xs:restriction base="xs:string"><xs:pattern value=".+"/></xs:restriction></system></classification>
+      </requirements>
+    </specification>
+    <specification name="A4a · Muros con volumen neto" ifcVersion="IFC2X3 IFC4" identifier="A4a" description="Cantidad que se multiplica por el precio unitario de la partida." instructions="Exportar con cantidades base (base quantities) activadas.">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><xs:restriction base="xs:string"><xs:pattern value="Qto_WallBaseQuantities|BaseQuantities"/></xs:restriction></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="A4b · Losas con volumen neto" ifcVersion="IFC2X3 IFC4" identifier="A4b" description="Losa se paga en m3 con NetVolume. No usar NetArea/GrossArea de losas para pagar: en Schependomlaan el exportador escribió la cara inferior más baja (4,24 m2 vs 323 m2 en planta). IDS 1.0 no compara valores entre sí; la alerta NetArea &lt; 0,5 x área en planta la corre Bimy." instructions="Exportar con cantidades base (base quantities) activadas.">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><simpleValue>IFCSLAB</simpleValue></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><xs:restriction base="xs:string"><xs:pattern value="Qto_SlabBaseQuantities|BaseQuantities"/></xs:restriction></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="A4c · Pilares con volumen neto" ifcVersion="IFC2X3 IFC4" identifier="A4c" instructions="Exportar con cantidades base (base quantities) activadas.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity><name><simpleValue>IFCCOLUMN</simpleValue></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><xs:restriction base="xs:string"><xs:pattern value="Qto_ColumnBaseQuantities|BaseQuantities"/></xs:restriction></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="A4d · Vigas con volumen neto" ifcVersion="IFC2X3 IFC4" identifier="A4d" instructions="Exportar con cantidades base (base quantities) activadas.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity><name><simpleValue>IFCBEAM</simpleValue></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><xs:restriction base="xs:string"><xs:pattern value="Qto_BeamBaseQuantities|BaseQuantities"/></xs:restriction></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="A5 · Material declarado" ifcVersion="IFC2X3 IFC4" identifier="A5" description="Distingue hormigón de albañilería o acero para elegir la partida y el precio unitario.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <material cardinality="required"/>
+      </requirements>
+    </specification>
+    <specification name="A6 · Estado de avance declarado (lo escribe Bimy)" ifcVersion="IFC2X3 IFC4" identifier="A6" description="Propiedad MBC (no estándar): estado del elemento en el control de avance. En el modelo de diseño se espera 0 de M; tras el recorrido, Bimy la escribe y el jefe de obra aprueba." instructions="La completa Bimy desde la observación en terreno; APROBADO solo tras visto bueno del jefe de obra.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCLABEL" cardinality="required"><propertySet><simpleValue>MBC_ControlAvance</simpleValue></propertySet><baseName><simpleValue>EstadoAvance</simpleValue></baseName><value><xs:restriction base="xs:string"><xs:enumeration value="NO_INICIADO"/><xs:enumeration value="EN_EJECUCION"/><xs:enumeration value="EJECUTADO"/><xs:enumeration value="APROBADO"/></xs:restriction></value></property>
+      </requirements>
+    </specification>
+  </specifications>
+</ids>

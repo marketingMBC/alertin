@@ -1,0 +1,41 @@
+# Glosario · Visión por computador para seguridad en obra (literatura científica)
+Fecha: 2026-11-27 · Autor: NIA · Investigador · [V] = definido o usado así en la fuente citada (resumen leído el 27-nov-2026) · [I] = uso habitual en la disciplina, sin fuente primaria leída
+
+- **EPP (equipo de protección personal)**: casco, chaleco reflectante, arnés, guantes, lentes, zapatos de seguridad; en el DS 44 art. 9 es la última barrera, para el riesgo residual. En inglés PPE. [V] Nath et al. 2020, doi 10.1016/j.autcon.2020.103085; DS 44 vía ficha `ley-16744-ds44`.
+- **Detección de objetos**: encontrar y encerrar en una caja (bounding box) cada persona, casco o máquina en una imagen. [V] Seo et al. 2015, doi 10.1016/j.aei.2015.02.001.
+- **Segmentación de instancias (Mask R-CNN)**: además de la caja, dibuja la silueta exacta de cada objeto; sirve para saber si una persona está sobre una viga. [V] Fang et al. 2019, doi 10.1016/j.aei.2018.12.005.
+- **Precisión (precision)**: de las alertas que dio el sistema, cuántas eran verdaderas. Baja precisión = muchas falsas alarmas. [I]
+- **Recall (sensibilidad)**: de los casos reales, cuántos detectó. Bajo recall = casos que se escapan. [I]
+- **F1**: media armónica de precisión y recall; resume ambos en un número. [I]
+- **mAP (mean Average Precision)**: promedio de la precisión de detección sobre clases y umbrales; «mAP@0,5» exige que la caja se superponga al menos 50 % con la real. [V] Wu et al. 2019, doi 10.1016/j.autcon.2019.102894; Guo et al. 2025, doi 10.3390/app15189878.
+- **IoU (intersección sobre unión)**: cuánto se superponen la caja predicha y la real (0 a 1). [V] Guo et al. 2025.
+- **Umbral de confianza**: puntaje mínimo para que el detector declare un objeto; subirlo baja falsas alarmas y sube casos perdidos. Kang et al. reportan 0,6 para arnés. [V] doi 10.1016/j.kscej.2026.100782.
+- **FPS (cuadros por segundo)**: velocidad del modelo; tiempo real en cámara de obra suele ser ≥ 5-15 FPS. [V] Son et al. 2019 (5 FPS), Chen & Demachi 2021 (15,62 FPS).
+- **Falso positivo / falsa alarma**: alerta sin peligro real. [I]
+- **Fatiga de alarma**: el trabajador o el prevencionista deja de responder o apaga el sistema por exceso de alarmas redundantes o falsas. [V] Chan, Louis & Albert 2020, doi 10.3390/s20030806.
+- **Cambio de dominio (domain shift)**: caída de desempeño cuando el modelo se usa en obras, luz o cámaras distintas a las de su entrenamiento. [I] research 02 §1.2.
+- **Oclusión**: el objeto está tapado (por moldajes, alzaprimas, otra persona o la propia máquina). [V] Konstantinou et al. 2019, doi 10.1016/j.autcon.2019.01.018; Yan et al. 2020, doi 10.1111/mice.12536.
+- **Estimación de pose (pose estimation)**: ubicar las articulaciones (esqueleto) de una persona en la imagen; se usa para buscar el casco en la cabeza y el chaleco en el torso, o para clasificar posturas. [V] Xiong & Tang 2021, doi 10.1016/j.autcon.2021.103828.
+- **Anclaje por pose (pose-guided anchoring)**: buscar cada EPP solo en la región del cuerpo que le corresponde. [V] Xiong & Tang 2021.
+- **Seguimiento multiobjeto (MOT)**: mantener la identidad de cada persona o máquina cuadro a cuadro en un video. [V] Konstantinou et al. 2019.
+- **Re-identificación (ReID)**: reconocer a la misma persona cuando pasa de una cámara a otra; útil para seguridad, pero identifica personas (dato personal). [V] Cheng et al. 2022, doi 10.1016/j.autcon.2022.104312.
+- **Homografía**: transformación que pasa la imagen de una cámara a un plano de planta para medir distancias en metros. [V] Shin & Kim 2022, doi 10.3390/su14137934.
+- **Elipse de seguridad**: zona de proximidad personalizada según la postura del trabajador y el espacio que ocupa el camión. [V] Shin & Kim 2022.
+- **Golpeado por (struck-by)**: accidente por impacto de máquina, vehículo u objeto en movimiento; motivo de los sistemas de proximidad. [V] Kim et al. 2019, doi 10.1016/j.autcon.2018.12.014.
+- **Izaje ciego (blind lift)**: izaje en que el operador de grúa no ve la carga ni el entorno y depende del señalero. [V] Price et al. 2021, doi 10.1016/j.autcon.2021.103552.
+- **Trabajador bajo carga suspendida**: peligro relacional (geometría persona-carga y tiempo de permanencia), no solo de detección. [V] Singh et al. 2026, arXiv 2607.16351.
+- **Pestillo de seguridad (gancho)**: lengüeta que impide que la eslinga se salga del gancho de la grúa. [V] Guo et al. 2025.
+- **Barrera faltante (missing barricade)**: protección colectiva que debería estar y no está (baranda, cierre de vano). [V] Chian et al. 2021, doi 10.1016/j.autcon.2021.103862.
+- **Disparo condicionado (conditional inference)**: el detector solo corre cuando un sensor o una regla indica que hace falta (por ejemplo, el trabajador está en altura). [V] Kang et al. 2026.
+- **Seguridad basada en el comportamiento (BBS)**: programa que observa, registra y retroalimenta actos inseguros; la visión busca automatizar la observación. [V] Fang et al. 2020, doi 10.1016/j.aei.2019.100980.
+- **Acto inseguro / condición insegura**: lo que hace la persona (no usar arnés) frente al estado del lugar (borde sin baranda). [V] Seo et al. 2015.
+- **CNN + LSTM**: red convolucional que extrae lo visual de cada cuadro y red recurrente que entiende la secuencia; reconoce acciones en video. [V] Ding et al. 2018, doi 10.1016/j.autcon.2017.11.002.
+- **VLM (modelo de visión y lenguaje)**: modelo que mira una imagen y responde en texto (GPT-4o, Gemini, Claude, Qwen-VL). [V] Adil et al. 2025, arXiv 2504.09083.
+- **Alucinación (VLM)**: el modelo afirma un peligro sin evidencia en la imagen. [V] Orooje et al. 2026, doi 10.36680/j.itcon.2026.045.
+- **RAG visual / recuperación de imágenes similares**: anclar la respuesta del VLM en casos reales parecidos ya etiquetados. [V] Orooje et al. 2026.
+- **Datos sintéticos**: imágenes o videos generados por computador para peligros raros o imposibles de escenificar. [V] Singh et al. 2026.
+- **Ofuscación que conserva la estructura**: anonimizar a la persona (sin rostro ni apariencia) manteniendo su silueta o esqueleto para seguir detectando el peligro. [V] Singh et al. 2026.
+- **TAM (modelo de aceptación tecnológica)**: modelo que explica la intención de uso por utilidad y facilidad percibidas; extendido con privacidad en obra. [V] Lu & Deng 2022, doi 10.3390/buildings12020104.
+- **Monitoreo electrónico de desempeño (EPM)**: medir a los trabajadores con sensores o cámaras; plantea la agencia del trabajador sobre sus datos. [V] Calvetti et al. 2024, doi 10.36680/j.itcon.2024.032.
+- **Humano en el lazo (human-in-the-loop)**: el sistema propone, una persona (prevencionista) confirma antes de actuar. [I]
+- **Riesgo grave e inminente**: en Chile, DS 44 art. 18: obliga a informar, suspender si no se controla, y permite al trabajador retirarse; es el nivel que justifica una alerta inmediata de Bimy. [V] DS 44 vía ficha `ley-16744-ds44`.

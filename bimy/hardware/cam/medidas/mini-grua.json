@@ -1,0 +1,852 @@
+{
+ "conjunto": "mini-grua",
+ "mallas": [
+  {
+   "pieza": "mg-base",
+   "triangulos": 3702,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 22,
+   "volumen_mm3": 323368.2,
+   "componentes": 1,
+   "dims_mm": [
+    210.0,
+    210.0,
+    40.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    210.0,
+    210.0,
+    40.0
+   ],
+   "material": "PETG o ASA arena · cara superior (con BIMY) sobre la cama",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-base-fondo",
+   "triangulos": 1680,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 131514.0,
+   "componentes": 1,
+   "dims_mm": [
+    210.0,
+    210.0,
+    3.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    210.0,
+    210.0,
+    3.0
+   ],
+   "material": "PETG negro · plano",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-mastil-tramo",
+   "triangulos": 2178,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 9,
+   "volumen_mm3": 117314.3,
+   "componentes": 1,
+   "dims_mm": [
+    70.2,
+    70.2,
+    184.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    70.2,
+    70.2,
+    184.0
+   ],
+   "material": "PETG naranja pastel · de pie (como va en la torre), sin soportes",
+   "copias": 6,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-cabeza",
+   "triangulos": 1168,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 344495.8,
+   "componentes": 1,
+   "dims_mm": [
+    70.2,
+    70.2,
+    165.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    70.2,
+    70.2,
+    165.0
+   ],
+   "material": "PETG naranja pastel · de pie, sin soportes (agujero del tubo con techo a dos aguas)",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-pluma-tramo",
+   "triangulos": 952,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 2,
+   "volumen_mm3": 73237.6,
+   "componentes": 1,
+   "dims_mm": [
+    72.0,
+    66.87,
+    170.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    72.0,
+    66.9,
+    170.0
+   ],
+   "material": "PETG naranja pastel · de pie (eje de la pluma vertical), sin soportes",
+   "copias": 3,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-contrapluma-tramo",
+   "triangulos": 888,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 68283.0,
+   "componentes": 1,
+   "dims_mm": [
+    72.0,
+    66.87,
+    150.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    72.0,
+    66.9,
+    150.0
+   ],
+   "material": "PETG naranja pastel · de pie, sin soportes",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-contrapeso",
+   "triangulos": 2104,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 137369.4,
+   "componentes": 1,
+   "dims_mm": [
+    60.0,
+    64.0,
+    102.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    102.0,
+    64.0,
+    60.0
+   ],
+   "material": "PETG arena · cara interior sobre la cama, boca del lastre hacia arriba",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-contrapeso-tapa",
+   "triangulos": 1642,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 23,
+   "volumen_mm3": 19310.1,
+   "componentes": 1,
+   "dims_mm": [
+    3.0,
+    64.0,
+    102.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    102.0,
+    64.0,
+    3.0
+   ],
+   "material": "PETG negro · plano",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-punta",
+   "triangulos": 32,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 17811.8,
+   "componentes": 1,
+   "dims_mm": [
+    78.0,
+    75.0,
+    19.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    78.0,
+    75.0,
+    19.0
+   ],
+   "material": "PETG negro · placa sobre la cama, tapón hacia arriba",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  },
+  {
+   "pieza": "mg-carro",
+   "triangulos": 648,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 34214.8,
+   "componentes": 1,
+   "dims_mm": [
+    86.87,
+    13.6,
+    50.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    86.9,
+    13.6,
+    50.0
+   ],
+   "material": "PETG negro · perfil sobre la cama (los labios del riel salen sin soportes)",
+   "copias": 1,
+   "carpeta": "mini-grua"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "Carro ↔ tramo de pluma (deslizamiento)",
+   "a": "mg-carro",
+   "b": "mg-pluma-tramo.3",
+   "distancia_mm": 0.3,
+   "meta": "0,3-0,4"
+  },
+  {
+   "par": "Tubo de la pluma ↔ vaina del tramo",
+   "a": "Pluma · tubo Al 20×20×1,5 × 780",
+   "b": "mg-pluma-tramo",
+   "distancia_mm": 0.2,
+   "meta": "0,25"
+  },
+  {
+   "par": "Núcleo ↔ vaina del tramo de mástil",
+   "a": "Núcleo mástil · tubo Al 20×20×1,5 × 1154",
+   "b": "mg-mastil-tramo",
+   "distancia_mm": 0.2,
+   "meta": "0,25"
+  },
+  {
+   "par": "Núcleo ↔ cabeza (encaje)",
+   "a": "Núcleo mástil · tubo Al 20×20×1,5 × 1154",
+   "b": "mg-cabeza",
+   "distancia_mm": 0.2,
+   "meta": "0,25 lateral · 1,0 arriba"
+  },
+  {
+   "par": "Tapón de la punta ↔ interior del tubo",
+   "a": "mg-punta",
+   "b": "Pluma · tubo Al 20×20×1,5 × 780",
+   "distancia_mm": 0.0,
+   "meta": "0 (apoyo de la placa) · 0,25 lateral"
+  },
+  {
+   "par": "Carcasa de la cámara ↔ carro",
+   "a": "cam-pluma-trasera",
+   "b": "mg-carro",
+   "distancia_mm": 6.0,
+   "meta": "≥ 5 (mariposa)"
+  },
+  {
+   "par": "Visera ↔ losa (aire bajo la cámara)",
+   "a": "cam-pluma-visera",
+   "b": "Maqueta · losa (hormigón)",
+   "distancia_mm": 1034.7,
+   "meta": "≈ 1.000"
+  }
+ ],
+ "choques": [],
+ "estabilidad": {
+  "masas_g": [
+   [
+    "mg-base",
+    184.8,
+    [
+     0.0,
+     0.0,
+     28.8
+    ]
+   ],
+   [
+    "mg-base-fondo",
+    133.6,
+    [
+     -0.0,
+     -0.0,
+     -1.5
+    ]
+   ],
+   [
+    "mg-mastil-tramo",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     135.5
+    ]
+   ],
+   [
+    "mg-cabeza",
+    196.9,
+    [
+     -0.2,
+     -0.2,
+     1166.9
+    ]
+   ],
+   [
+    "mg-pluma-tramo",
+    79.1,
+    [
+     120.1,
+     0.0,
+     1170.7
+    ]
+   ],
+   [
+    "mg-contrapluma-tramo",
+    73.7,
+    [
+     -111.8,
+     -0.0,
+     1170.6
+    ]
+   ],
+   [
+    "mg-contrapeso",
+    87.2,
+    [
+     -209.7,
+     -0.0,
+     1149.4
+    ]
+   ],
+   [
+    "mg-contrapeso-tapa",
+    19.6,
+    [
+     -243.5,
+     0.0,
+     1133.2
+    ]
+   ],
+   [
+    "mg-punta",
+    19.2,
+    [
+     541.8,
+     -0.0,
+     1166.2
+    ]
+   ],
+   [
+    "mg-carro",
+    36.9,
+    [
+     410.0,
+     -1.7,
+     1145.6
+    ]
+   ],
+   [
+    "mg-mastil-tramo.2",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     314.5
+    ]
+   ],
+   [
+    "mg-mastil-tramo.3",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     493.5
+    ]
+   ],
+   [
+    "mg-mastil-tramo.4",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     672.5
+    ]
+   ],
+   [
+    "mg-mastil-tramo.5",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     851.5
+    ]
+   ],
+   [
+    "mg-mastil-tramo.6",
+    126.6,
+    [
+     -1.5,
+     -1.5,
+     1030.5
+    ]
+   ],
+   [
+    "mg-pluma-tramo.2",
+    79.1,
+    [
+     290.1,
+     0.0,
+     1170.7
+    ]
+   ],
+   [
+    "mg-pluma-tramo.3",
+    79.1,
+    [
+     460.1,
+     0.0,
+     1170.7
+    ]
+   ],
+   [
+    "Núcleo mástil · tubo Al 20×20×1,5 × 1154",
+    345.9,
+    [
+     0.0,
+     -0.0,
+     577.0
+    ]
+   ],
+   [
+    "Pluma · tubo Al 20×20×1,5 × 780",
+    233.7,
+    [
+     152.0,
+     -0.0,
+     1168.2
+    ]
+   ],
+   [
+    "BIMY Cam Pluma impresa",
+    67.0,
+    [
+     410.0,
+     -0.0,
+     1112.8
+    ]
+   ],
+   [
+    "Logitech C920 con cable [V 162 g]",
+    162.0,
+    [
+     410.0,
+     -0.0,
+     1112.8
+    ]
+   ],
+   [
+    "Tornillería del carro y la cámara [I]",
+    30.0,
+    [
+     410.0,
+     0.0,
+     1139.0
+    ]
+   ]
+  ],
+  "volumen_lastre_base_L": 1.416,
+  "volumen_lastre_contrapeso_L": 0.221,
+  "escenarios": [
+   {
+    "x_carro": 150.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 2.59,
+    "cdm_mm": [
+     48.9,
+     -0.5,
+     769.3
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 56.1,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 1.24,
+     "hacia_menos_x": 3.4,
+     "lateral": 2.31
+    }
+   },
+   {
+    "x_carro": 150.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 3.47,
+    "cdm_mm": [
+     -17.9,
+     -0.4,
+     858.5
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 87.1,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 3.64,
+     "hacia_menos_x": 2.58,
+     "lateral": 3.1
+    }
+   },
+   {
+    "x_carro": 150.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 4.85,
+    "cdm_mm": [
+     26.1,
+     -0.3,
+     418.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 78.9,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 3.27,
+     "hacia_menos_x": 5.43,
+     "lateral": 4.34
+    }
+   },
+   {
+    "x_carro": 150.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 5.74,
+    "cdm_mm": [
+     -10.8,
+     -0.2,
+     526.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 94.2,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 5.67,
+     "hacia_menos_x": 4.61,
+     "lateral": 5.13
+    }
+   },
+   {
+    "x_carro": 150.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 8.25,
+    "cdm_mm": [
+     15.3,
+     -0.2,
+     253.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 89.7,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 6.31,
+     "hacia_menos_x": 8.48,
+     "lateral": 7.39
+    }
+   },
+   {
+    "x_carro": 150.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 9.13,
+    "cdm_mm": [
+     -6.8,
+     -0.1,
+     337.4
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 98.2,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 8.72,
+     "hacia_menos_x": 7.66,
+     "lateral": 8.18
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 2.59,
+    "cdm_mm": [
+     78.7,
+     -0.5,
+     769.3
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 26.3,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 0.58,
+     "hacia_menos_x": 4.06,
+     "lateral": 2.31
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 3.47,
+    "cdm_mm": [
+     4.3,
+     -0.4,
+     858.5
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 100.7,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 2.98,
+     "hacia_menos_x": 3.24,
+     "lateral": 3.1
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 4.85,
+    "cdm_mm": [
+     41.9,
+     -0.3,
+     418.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 63.1,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 2.61,
+     "hacia_menos_x": 6.09,
+     "lateral": 4.34
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 5.74,
+    "cdm_mm": [
+     2.6,
+     -0.2,
+     526.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 102.4,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 5.01,
+     "hacia_menos_x": 5.27,
+     "lateral": 5.13
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 8.25,
+    "cdm_mm": [
+     24.7,
+     -0.2,
+     253.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 80.3,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 5.66,
+     "hacia_menos_x": 9.13,
+     "lateral": 7.39
+    }
+   },
+   {
+    "x_carro": 410.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 9.13,
+    "cdm_mm": [
+     1.6,
+     -0.1,
+     337.4
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 103.4,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 8.06,
+     "hacia_menos_x": 8.32,
+     "lateral": 8.18
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 2.59,
+    "cdm_mm": [
+     91.2,
+     -0.5,
+     769.3
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 13.8,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 0.3,
+     "hacia_menos_x": 4.34,
+     "lateral": 2.31
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "vacío",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 3.47,
+    "cdm_mm": [
+     13.7,
+     -0.4,
+     858.5
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 91.3,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 2.71,
+     "hacia_menos_x": 3.52,
+     "lateral": 3.1
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 4.85,
+    "cdm_mm": [
+     48.7,
+     -0.3,
+     418.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 56.3,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 2.33,
+     "hacia_menos_x": 6.37,
+     "lateral": 4.34
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "arena seca (1,6 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 5.74,
+    "cdm_mm": [
+     8.3,
+     -0.2,
+     526.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 96.7,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 4.74,
+     "hacia_menos_x": 5.55,
+     "lateral": 5.13
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "vacío",
+    "masa_total_kg": 8.25,
+    "cdm_mm": [
+     28.6,
+     -0.2,
+     253.6
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 76.4,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 5.38,
+     "hacia_menos_x": 9.41,
+     "lateral": 7.39
+    }
+   },
+   {
+    "x_carro": 520.0,
+    "lastre_base": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "lastre_contrapeso": "tuercas/golillas de acero (≈ 4,0 kg/L) [I]",
+    "masa_total_kg": 9.13,
+    "cdm_mm": [
+     5.2,
+     -0.1,
+     337.4
+    ],
+    "dentro_de_la_base": true,
+    "margen_x_mm": 99.8,
+    "empujon_vuelca_N": {
+     "hacia_mas_x": 7.78,
+     "hacia_menos_x": 8.59,
+     "lateral": 8.18
+    }
+   }
+  ]
+ },
+ "parametros": {
+  "alto_total_mm": 1279.0,
+  "lente_sobre_losa_mm": 1053.8,
+  "lente_sobre_mesa_mm": 1100.8,
+  "alcance_carro_mm": [
+   110,
+   520
+  ],
+  "x_carro_render": 410.0,
+  "nucleo_largo_mm": 1154.0,
+  "tubo_pluma_largo_mm": 780.0,
+  "rombos_por_tramo_mastil": 36,
+  "rombos_por_tramo_pluma": 27,
+  "z_losa_mm": 47.0
+ }
+}

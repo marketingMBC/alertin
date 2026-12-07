@@ -1,0 +1,19 @@
+[
+ {"slug":"lguc-dfl-458","nombre":"LGUC, DFL 458 MINVU (1975)","param":"idNorma","valor":"13560","bloque":"urbanismo"},
+ {"slug":"oguc-ds-47","nombre":"OGUC, DS 47 MINVU (1992)","param":"idNorma","valor":"8201","bloque":"urbanismo"},
+ {"slug":"ley-21718","nombre":"Ley 21.718, agilización de permisos (2024)","param":"idLey","valor":"21718","bloque":"urbanismo"},
+ {"slug":"ley-21826","nombre":"Ley 21.826, plazos DOM y recepción (2026)","param":"idLey","valor":"21826","bloque":"urbanismo"},
+ {"slug":"ley-20016","nombre":"Ley 20.016, responsabilidad en la construcción (2005)","param":"idLey","valor":"20016","bloque":"urbanismo"},
+ {"slug":"ley-21442","nombre":"Ley 21.442, copropiedad inmobiliaria (2022)","param":"idLey","valor":"21442","bloque":"urbanismo"},
+ {"slug":"ley-21305","nombre":"Ley 21.305, eficiencia energética (2021)","param":"idLey","valor":"21305","bloque":"urbanismo"},
+ {"slug":"ley-16744","nombre":"Ley 16.744, accidentes del trabajo y enfermedades profesionales (1968)","param":"idLey","valor":"16744","bloque":"prevencion"},
+ {"slug":"ds-44-2024-mintrab","nombre":"DS 44 MINTRAB, reglamento de gestión preventiva (DO 27-jul-2024)","param":"idNorma","valor":"1205298","bloque":"prevencion"},
+ {"slug":"ds-594-minsal","nombre":"DS 594 MINSAL, condiciones sanitarias y ambientales (2000)","param":"idNorma","valor":"167766","bloque":"prevencion"},
+ {"slug":"ds-76-mintrab","nombre":"DS 76 MINTRAB, reglamento art. 66 bis Ley 16.744 (2007)","param":"idNorma","valor":"257601","bloque":"prevencion"},
+ {"slug":"ley-20123","nombre":"Ley 20.123, subcontratación (2006)","param":"idLey","valor":"20123","bloque":"laboral"},
+ {"slug":"codigo-del-trabajo","nombre":"Código del Trabajo, DFL 1 MINTRAB (2003)","param":"idNorma","valor":"207436","bloque":"laboral"},
+ {"slug":"ley-21561","nombre":"Ley 21.561, reducción a 40 horas (2023)","param":"idLey","valor":"21561","bloque":"laboral"},
+ {"slug":"ley-21719","nombre":"Ley 21.719, protección de datos personales (2024)","param":"idLey","valor":"21719","bloque":"datos"},
+ {"slug":"ley-21855","nombre":"Ley 21.855, modifica la Ley 21.719 (DO 23-nov-2026)","param":"idLey","valor":"21855","bloque":"datos"},
+ {"slug":"ley-19628","nombre":"Ley 19.628, protección de la vida privada (1999)","param":"idLey","valor":"19628","bloque":"datos"}
+]

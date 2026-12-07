@@ -1,0 +1,41 @@
+# Glosario · DS 594 condiciones sanitarias y ambientales (27-nov-2026)
+
+Fuente base: DS 594 MINSAL, texto consolidado LeyChile 167766 (versión 16-ene-2026), leído el 27-nov-2026 [V] salvo que se indique otra.
+
+- **DS 594**: «el 594», el reglamento del Ministerio de Salud (1999, publicado en 2000) sobre las condiciones sanitarias y ambientales básicas de todo lugar de trabajo, incluida la obra. Fuente: LeyChile 167766.
+- **Servicios higiénicos (SSHH)**: baño de la faena con excusado y lavatorio; el excusado va en un compartimento con puerta. En obra se dice «los baños» o «los SSHH». DS 594 art. 21.
+- **Excusado**: inodoro o WC con taza. Es la unidad de la tabla del art. 23, que se calcula por personas por turno.
+- **Baño químico**: sanitario portátil sin conexión al alcantarillado. Solo procede en faenas temporales donde no se pueda conectar, y su número es el de excusados del art. 23 dividido por dos. DS 594 art. 24.
+- **Letrina sanitaria**: alternativa al baño químico en una faena temporal sin alcantarillado; al terminar, el empleador debe reacondicionar el sitio. DS 594 art. 24.
+- **Baño universal**: un solo baño para hombres y mujeres, con cierre interior. Se permite solo si el total de trabajadores es de 10 o menos. DS 594 art. 22 (2019).
+- **Regla de los 75 metros**: distancia máxima entre el baño (o el baño químico) y el área de trabajo. DS 594 art. 25.
+- **Vestidor / guardarropía**: recinto fijo o móvil para cambiarse de ropa, separado por sexo, con un casillero por trabajador (dos si hay sustancias tóxicas). DS 594 art. 27.
+- **Comedor móvil**: comedor transportable para faenas dispersas (por ejemplo, obras lineales o caminos) donde no se puede tener uno fijo. DS 594 art. 30.
+- **Dotación de agua potable**: 100 L por persona al día con sistema propio. En una faena transitoria, la autoridad puede autorizar menos, con un piso de 30 L por trabajador al día. DS 594 arts. 14 y 15.
+- **Cloro libre residual**: cloro activo que queda en el agua; se controla a diario en los estanques de agua de la faena. DS 594 art. 15.
+- **Límite Permisible Ponderado (LPP)**: concentración promedio máxima de un contaminante en una jornada de 8 h y 45 h por semana. DS 594 art. 59 a.
+- **Límite Permisible Temporal (LPT)**: promedio máximo en 15 minutos continuos, que no se puede exceder nunca. DS 594 art. 59 b.
+- **Límite Permisible Absoluto (LPA)**: techo en cualquier momento para sustancias de efecto grave o fatal rápido. DS 594 arts. 59 c y 61.
+- **Factor Fa**: corrección de los límites en mg/m³ por altitud sobre 1.000 m s. n. m. (Fa = P/760, con P en mmHg). DS 594 art. 63.
+- **A.1 / A.2**: calificación de una sustancia como cancerígena comprobada o sospechosa en seres humanos. La sílice cristalina y el asbesto son A.1. DS 594 art. 68.
+- **«Piel»**: marca de la tabla para una sustancia que se absorbe a través de la piel (por ejemplo, el tolueno). DS 594 art. 67.
+- **Sílice libre cristalizada**: dióxido de silicio cristalino (cuarzo, cristobalita, tridimita) que se libera al cortar o pulir hormigón, ladrillo, piedra o porcelanato. LPP del cuarzo respirable: 0,08 mg/m³. DS 594 arts. 65 bis y 66.
+- **Corte en húmedo**: cortar o desbastar material con sílice aplicando agua para que no se levante polvo. Es obligatorio. DS 594 art. 58 bis.
+- **Chorro de arena (arenado) en seco**: limpieza abrasiva con arena a presión sin agua. Está prohibida, salvo excepción autorizada y nunca sobre 3.000 m s. n. m. DS 594 arts. 65 bis y 65 ter.
+- **dB(A) lento**: decibeles con ponderación A y respuesta lenta; es la unidad para el ruido estable y el fluctuante. Límite de 85 en 8 h. DS 594 arts. 73 y 74.
+- **dB(C) peak**: nivel pico con ponderación C, para el ruido impulsivo (golpes, clavadora neumática). Límite de 95 en 8 h y techo de 140. DS 594 arts. 78 a 81.
+- **Dosis de ruido (D)**: suma de tiempo expuesto dividido por tiempo permitido en cada nivel ≥ 80 dB(A); el máximo es 1 (100 %). DS 594 art. 76.
+- **Dosímetro / sonómetro integrador**: instrumentos de medición de ruido tipo 0, 1 o 2. DS 594 art. 72.
+- **Nivel de presión sonora efectivo**: el ruido medido menos la atenuación del protector auditivo. DS 594 art. 82.
+- **Vibración mano-brazo**: la que entra por la mano desde una herramienta (martillo demoledor, vibrador de hormigón, esmeril). Máximo de 4 m/s² entre 4 y 8 h. DS 594 arts. 90 a 92.
+- **Vibración de cuerpo entero**: la que recibe el operador sentado o de pie sobre una máquina (retro, camión, grúa horquilla). Máximo en 8 h: 0,63 m/s² en el eje z y 0,45 m/s² en los ejes x e y. DS 594 art. 87.
+- **TGBH (WBGT)**: índice de temperatura de globo y bulbo húmedo para medir la carga calórica; al sol se calcula como 0,7 TBH + 0,2 TG + 0,1 TBS. DS 594 art. 96.
+- **Art. 98 bis (calor extremo)**: obligación de seguir las alertas de la DMC y de Senapred y de tener un plan ante altas temperaturas. Lo incorporó el DS 40/2025 MINSAL (D.O. 16-ene-2026).
+- **Trabajador expuesto a UV**: el que trabaja al sol del 1-sep al 31-mar entre 10:00 y 17:00, o con índice UV ≥ 6. DS 594 art. 109 a.
+- **Temperatura ambiental crítica (frío)**: 10 °C o menos al aire libre, y es más grave con lluvia o viento. DS 594 art. 99.
+- **Lux (lx)**: unidad de iluminación. Mínimos: 150 lx en pasillos, bodegas, comedores y baños; 300 lx para trabajo mecánico; 500 lx para detalle fino, medidos a 80 cm del suelo. DS 594 art. 103.
+- **EPP certificado**: elemento de protección personal certificado según el DS 18/1982 MINSAL; lo entrega gratis el empleador, con capacitación. DS 594 arts. 53 y 54.
+- **HDS**: hoja de datos de seguridad de una sustancia peligrosa (NCh 2245). DS 594 art. 42.
+- **SEREMI de Salud**: Secretaría Regional Ministerial de Salud, la autoridad sanitaria que hoy fiscaliza el DS 594 en terreno. El texto del decreto todavía dice «Servicio de Salud». [I, traspaso por la Ley 19.937]
+- **Sumario sanitario**: procedimiento de la autoridad sanitaria para sancionar; se inicia de oficio o por denuncia. Código Sanitario arts. 161 y siguientes.
+- **Multa sanitaria**: de 0,1 a 1.000 UTM, hasta el doble si hay reincidencia, y puede ir con clausura o paralización de la faena. Código Sanitario art. 174.

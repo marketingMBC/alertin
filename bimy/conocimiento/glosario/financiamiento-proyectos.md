@@ -1,0 +1,43 @@
+# Glosario · Financiamiento de proyectos inmobiliarios y de construcción
+Fecha: 2026-11-27 · Autor: NIA · Investigador para Bimy · Ficha: `fichas/inmobiliario/financiamiento-proyectos.md`
+Convención: [V] verificado en fuente (consulta 27-nov-2026) · [I] uso de mercado en Chile sin fuente escrita verificada. No repite términos ya definidos en otros glosarios (alzamiento, escrituración, giro, PNRI, promesa de compraventa, boleta de garantía, garantía de anticipo, factoring, retención de garantía); algunos se precisan acá cuando esta ficha agrega una fuente.
+
+- **Aparcamiento de terrenos**: estructura en que un inversionista financiero compra y mantiene un terreno con opción o promesa para que la inmobiliaria lo adquiera después; financia el terreno sin deuda bancaria. Socovesa EEFF 30-sep-2026 nota 3.2 [V].
+- **Aporte de terreno**: el dueño del terreno entra como socio de la sociedad del proyecto aportando el terreno en vez de venderlo. Socovesa EEFF 30-sep-2026 nota 3.1 [V].
+- **AGF (administradora general de fondos)**: sociedad anónima que administra fondos por cuenta y riesgo de los aportantes. Ley 20.712 art. 1 letra a [V].
+- **Amortización sujeta a liberación de garantías**: forma de pago del crédito de construcción: se amortiza a medida que se escrituran las unidades y el banco alza su hipoteca. Socovesa EEFF 30-sep-2026 nota 18.2 [V].
+- **Capital stack (pila de capital)**: orden de las capas de financiamiento de un proyecto según quién cobra primero: deuda bancaria senior, mezzanine, equity preferente, equity común. [I]
+- **Certificado de garantía (138 bis)**: documento del banco o aseguradora que acredita ante el notario la garantía de la promesa: entidad, número de boleta o póliza, beneficiario, monto, irrevocabilidad y vigencia. OGUC art. 3.4.7 [V].
+- **Condiciones previas (al primer giro)**: requisitos que el banco exige antes de desembolsar: hipoteca inscrita, permiso de edificación, aporte de capital, preventa validada, seguros, contrato de construcción. [I]
+- **Confirming**: el mandante ofrece a sus proveedores o constructora adelantar el pago de facturas aprobadas a través de su banco; es la versión del factoring que organiza el que paga. [I]
+- **Cost to complete / saldo por invertir**: lo que falta gastar para terminar la obra; el banco exige que lo cubran el saldo por girar del crédito más los aportes pendientes. [I]
+- **Crédito de construcción** (precisa la definición de `desarrollo-inmobiliario-ciclo`): crédito aprobado completo antes de iniciar, girado contra estados de pago, documentado en pagarés renovables y pagado con las escrituraciones. Socovesa EEFF 30-sep-2026 nota 3.2 [V].
+- **Crédito directo del vendedor (del terreno)**: compra del terreno con pago diferido del precio, de 1 a 4 años desde la escritura. Socovesa EEFF 30-sep-2026 nota 3.2 [V].
+- **Crédito de terreno**: crédito bancario para comprar un terreno, garantizado con hipoteca del mismo. Socovesa EEFF 30-sep-2026 nota 3.1 [V].
+- **Cuenta de ahorro bloqueada (138 bis)**: alternativa a la póliza: el pie se deposita en una cuenta de la que el comprador no puede girar y se libera al vendedor solo tras inscribir el dominio. LGUC art. 138 bis inc. 3 letra a [V].
+- **Depósito a plazo en custodia notarial (138 bis)**: segunda alternativa a la póliza: depósito a favor del vendedor guardado por el notario hasta la inscripción. LGUC art. 138 bis inc. 3 letra b [V].
+- **Desistimiento (de la promesa)**: el comprador no llega a escriturar, típicamente por no obtener el hipotecario o por tasación baja; hace caer la preventa con que se aprobó el crédito. [I]
+- **Equity preferente**: capital que cobra antes que el capital común hasta un retorno pactado; lo usan los fondos de desarrollo. [I]
+- **Fondo (de inversión)**: patrimonio de afectación formado por aportes de partícipes, destinado solo a invertir en lo que la ley permite y administrado por una administradora. Ley 20.712 art. 1 letra b [V].
+- **Fondo de renta / de desarrollo / mixto**: clasificación ACAFI: renta invierte en inmuebles para arriendo; desarrollo, en construir proyectos para la venta; mixto, en ambos. ACAFI-CBRE Reporte Inmobiliario 2026 §3.4 [V].
+- **Fondo no rescatable**: fondo que no permite el rescate total y permanente de cuotas, o lo paga en 180 días o más. Ley 20.712 art. 1 letra c [V].
+- **Fondo privado (de inversión)**: fondo con menos de 50 partícipes no familiares; no lo fiscaliza la CMF y se rige por su reglamento interno. Ley 20.712 arts. 84-85 [V].
+- **FOGAES Apoyo a la Construcción**: programa del Fondo de Garantías Especiales (administrado por BancoEstado) que garantiza créditos de empresas de construcción e inmobiliarias: hasta 90/80/70/60 % del saldo según ventas anuales (≤ 100.000 / ≤ 600.000 / ≤ 1.000.000 / > 1.000.000 UF), plazo ≤ 12 años, vigente hasta el 31-dic-2035. Ley 21.543 arts. 5 y segundo [V].
+- **Garantía 138 bis**: póliza de seguro o boleta bancaria a favor del promitente comprador, por lo que pagó, vigente hasta la inscripción a su nombre; sin ella el notario no autoriza la promesa. LGUC art. 138 bis [V].
+- **Hipoteca**: derecho de prenda sobre un inmueble que sigue en poder del deudor; se otorga por escritura pública y sin inscripción en el CBR no vale. Código Civil arts. 2407, 2409 y 2410 [V].
+- **Hipoteca de bienes futuros**: solo permite inscribir la hipoteca sobre inmuebles que el deudor adquiera después. Código Civil art. 2419 [V].
+- **Informe de inspección (ITO bancaria)**: reporte periódico de la inspección del banco con el % de avance aceptado, observaciones y monto de giro recomendado. [I]
+- **Línea de capital de trabajo con garantía de terrenos**: línea bancaria que se reduce a medida que los terrenos en garantía inician obra o se venden. Socovesa EEFF 30-sep-2026 nota 3.2 [V].
+- **LTV (loan to value)**: deuda dividida por el valor del activo; en fondos de renta y mixtos fue 53,8 % al cierre de 2025. ACAFI-CBRE 2026 §3.6 [V].
+- **Pagaré renovable**: documento con que se formaliza cada giro del crédito de construcción; al vencer se renueva a la tasa y moneda de mercado del momento. Socovesa EEFF 30-sep-2026 nota 3.2 [V].
+- **Préstamo MINVU a tasa UF + 0**: financiamiento del MINVU para construir proyectos de vivienda con subsidio (DS 49, DS 19, DS 10), con garantías exigidas y pagos ligados al avance. MINVU Cuadernillo N.º 3 (2026) [V, atribuido].
+- **Preventa validada**: unidades prometidas con pie efectivamente pagado y comprador evaluado que el banco acepta como prueba de demanda antes de girar. Rivera 2002 (T3) [I].
+- **Promote**: participación extra en utilidades que recibe el gestor de un fondo de desarrollo cuando el proyecto supera el retorno preferente. [I]
+- **Retorno preferente**: rentabilidad mínima que cobra primero el inversionista (fondo) antes de repartir el exceso con el gestor. [I]
+- **Seguro Todo Riesgo Construcción (TRC)**: póliza de daños materiales a la obra; el banco exige figurar como beneficiario porque la hipoteca se extiende a la indemnización del seguro (CC art. 2422). CChC Manual de buenas prácticas (ene-2026) §5 [V].
+- **Sociedad por proyecto (SPV)**: sociedad creada solo para desarrollar un proyecto; concentra terreno, crédito y ventas y permite entrar a socios o fondos. [I]
+- **Spread**: margen sobre la tasa de referencia (costo de fondos en UF, BTU, swap o TAB) que cobra el banco por el riesgo del proyecto y de la empresa. [I]
+- **Suficiencia de financiamiento**: prueba mensual de que saldo del crédito más aportes pendientes cubren el costo por terminar. [I]
+- **TAB**: tasa de referencia interbancaria en pesos o UF usada en créditos a tasa variable (TAB + spread). [I]
+- **Tasa efectiva vs nominal**: la efectiva incluye gastos de la operación; en renovaciones sin gastos coinciden con la nominal. Socovesa EEFF 30-sep-2026 nota 18.2 [V].
+- **Venta en verde**: venta (promesa) de unidades antes de su recepción definitiva; si hay pie, gatilla el 138 bis. LGUC art. 138 bis [V para la regla; el término es de mercado].

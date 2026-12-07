@@ -1,0 +1,22 @@
+# Glosario · Índices de costos y reajuste de contratos de construcción
+
+- **UF (Unidad de Fomento)**: unidad de reajuste que calcula el Banco Central; varía cada día del 10 de un mes al 9 del siguiente según el IPC del mes anterior. Moneda habitual de contratos privados de edificación y de SERVIU. 27-nov-2026 = $41.419,22. Fuente: BCCh, metodología UF (CNF II.B.3); SII uf2026.htm, leído 27-nov-2026.
+- **UTM (Unidad Tributaria Mensual)**: unidad tributaria mensual que se reajusta por IPC; en obra se usa para multas MOP, umbrales de contratos y el impuesto específico del diésel. Nov-2026 $72.440, dic-2026 $72.802. Fuente: SII utm2026.htm, leído 27-nov-2026.
+- **UTA**: Unidad Tributaria Anual = UTM × 12. Fuente: SII utm2026.htm.
+- **IPC**: Índice de Precios al Consumidor del INE, base 2023 = 100 desde enero 2024. Oct-2026: 114,13, +4,5 % a 12 meses. Reajuste por defecto de los contratos MOP (DS 75 art. 108). Fuente: INE boletín IPC n.º 336.
+- **IR (Índice de Remuneraciones)**: índice nominal de remuneraciones del INE, base 2023 = 100, abierto por sector; es el componente de mano de obra del polinómico MOP (mes i-2). Construcción sep-2026: 127,36 (+8,2 %). Fuente: INE boletín IR-ICL n.º 336.
+- **ICL (Índice de Costos Laborales)**: índice del INE que reemplazó al ICMO en 2024; mide sueldos más costos del empleador. Construcción sep-2026: 129,20 (+8,5 %). Fuente: INE; Dirplan MOP, Instructivo ago-2025.
+- **ICMO (Índice de Costo de Mano de Obra)**: índice INE descontinuado en 2024, reemplazado por el ICL. Si un contrato viejo lo cita, hay que aplicar un sustituto. Fuente: Dirplan MOP, Instructivo ago-2025.
+- **IPMIC (Índice de Precios de Materiales e Insumos de Construcción)**: índice de precios de materiales del INE, analizado por la CChC; pesa 53 % en el polinómico MOP de edificación pública. Jun-2026 +4,7 % anual. Fuente: Res. DGOP 23/2022; CChC, informe de precios de materiales jul-2026.
+- **IPP (Índice de Precios de Productor)**: índice del INE por sector (minería, manufactura, EGA). El MOP usa las subclases de manufactura cemento, mezclas bituminosas e industrias básicas de hierro y acero (mes i-1). Fuente: INE; Res. DGOP 80/2021 y 36/2023.
+- **IPM (Índice de Precios al por Mayor)**: índice antiguo del INE que usaba el polinómico MOP para materiales; el MOP lo reemplazó por el IPP desde dic-2013. Fuente: Dirplan, Instructivo ago-2025.
+- **ICE (Índice de Costo de Edificación)**: índice histórico de la CChC del costo de una vivienda tipo en Santiago (base 1978 = 100); figura como discontinuado (datos hasta jul-2023, sin confirmación oficial). Fuente: Alphacast (T3), cchc.cl sin el reporte al 27-nov-2026.
+- **IMACON**: Índice Mensual de Actividad de la Construcción de la CChC. Mide **actividad**, no costos; no sirve para reajustar. Fuente: CChC, minuta IMACON sep-2026.
+- **Polinomio de reajuste / reajuste polinómico**: fórmula que reajusta el contrato por la suma ponderada de las variaciones de varios índices (mano de obra, materiales, diésel, dólar, IPC); los pesos suman 100 %. Fuente: Res. DGOP 80/2021.
+- **Factor de incidencia**: peso de cada insumo en el polinomio (p. ej. 45 % mano de obra en edificación pública MOP). Fuente: Res. DGOP 80/2021 y 23/2022.
+- **Polinómico nuevo / polinómico antiguo (MOP)**: el nuevo son los índices por tipo de obra con base dic-2020 = 100 (Res. DGOP 80/2021); el antiguo era el informe «Índices y precios para el cálculo del reajuste polinómico», que dejó de calcularse en julio 2025. Fuente: Dirplan, Instructivo ago-2025.
+- **Índice base de reajuste**: valor del índice del mes anterior al de apertura de la propuesta; contra él se mide la variación. Fuente: Res. DGOP 80/2021, resuelvo 5.
+- **Factor de deflactación (FD)**: índice base / índice actual; se multiplica por el precio de una obra extraordinaria para llevarla a la base del contrato. Fuente: Res. DGOP 80/2021, resuelvos 5 y 6.
+- **Anexo Complementario 7.14.3**: punto de las bases MOP donde se declara si el contrato «está afecto» a IPC o a un índice de reajuste por tipo y subtipo de obra. Fuente: Res. DGOP 80/2021, resuelvos 7-9.
+- **Dólar observado**: tipo de cambio que publica el Banco Central; el MOP toma el del último día hábil del mes. Fuente: Res. DGOP 80/2021.
+- **EP «R»**: estado de pago de reajuste que en SERVIU se tramita aparte, numerado con R. Fuente: DS 236 arts. 116-117 (ver ficha `estados-de-pago-ito`).

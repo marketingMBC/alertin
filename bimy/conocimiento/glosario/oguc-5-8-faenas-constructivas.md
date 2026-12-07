@@ -1,0 +1,24 @@
+# Glosario · OGUC Capítulo 5.8 «Faenas constructivas»
+
+- **Faenas constructivas**: nombre del Capítulo 8 del Título 5 de la OGUC (arts. 5.8.1 a 5.8.12): medidas para proteger a terceros, espacio público y redes durante construcción, reparación, alteración, reconstrucción o demolición. OGUC, XML LeyChile idNorma 8201.
+- **Cierro provisorio (cierre de obra)**: muro o panel que aísla la obra de la vía pública; mínimo 2 m de alto si es necesario; puede salir a la acera hasta la mitad de su ancho (acera > 1,50 m) o 0,70 m. OGUC 5.8.7.
+- **Techo protector (visera)**: cubierta resistente inclinada hacia el interior sobre el cierro, exigible por la DOM cuando el edificio tiene más de 2 pisos. OGUC 5.8.7.
+- **Línea oficial**: deslinde entre el predio y el bien nacional de uso público; de ahí se mide cuánto sale el cierro a la acera. OGUC 5.8.7.
+- **Permiso especial de ocupación de acera (permiso de BNUP)**: autorización de la DOM, con derechos, plazo y revocable, para poner cierros, elevadores de materiales o andamios sobre la acera. OGUC 5.8.2; montos en la ordenanza de derechos de cada comuna.
+- **BNUP**: bien nacional de uso público (calles, aceras, plazas); su ocupación temporal por faenas paga derechos por m² y día según la ordenanza comunal. Ej. Ñuñoa, Ordenanza 26 art. 23 (texto borrador 2026).
+- **Andamio fijo en la vía pública**: andamio de fachada que se apoya en la acera; 2,50 m libres, ancho ≤ acera − 0,50 m, borde de 0,30 m en el primer piso, cálculo sobre 12 m. OGUC 5.8.8.
+- **Charlata**: listón delgado de madera con que se tapan las juntas entre tablones del primer piso del andamio para que no caiga material. OGUC 5.8.8 (definición del término: uso de obra, no del texto legal).
+- **Contraviento**: arriostramiento diagonal que da al andamio resistencia a fuerzas horizontales. OGUC 5.8.8.
+- **Planos tipo de andamio**: planos de andamio que la constructora pide declarar «tipo» para reusarlos en obras similares, con certificado del profesional a cargo de que aplican. OGUC 5.8.8.
+- **Arpillera / entablado**: cierre de tela de saco o de tablas que la DOM puede exigir en el andamio contra polvo y caída de material. OGUC 5.8.10.
+- **Malla (tela) de fachada**: tela o revestimiento en la fachada para no dispersar polvo ni dejar caer material. OGUC 5.8.3 n.º 1 g).
+- **Lavado de ruedas (lavarruedas)**: lavado del lodo de las ruedas de camiones y máquinas al salir de la obra; no eximible en zona saturada. OGUC 5.8.3 n.º 1 d).
+- **Zona latente / zona saturada**: área declarada bajo la Ley 19.300 en que la calidad del aire está cerca de (latente) o sobre (saturada) la norma; ahí el riego, el lavado de ruedas y los procesos húmedos son siempre obligatorios. OGUC 5.8.3.
+- **Canaleta o ducto de escombros (chute)**: conducto cerrado para bajar escombros desde más de 3 m sin dispersar polvo. OGUC 5.8.5.
+- **Demolición por volteo**: botar un muro entero empujándolo o tirándolo; prohibida para muros que enfrentan la vía pública, igual que la demolición por bloques. OGUC 5.8.5.
+- **Alzaprima**: puntal provisorio (de madera o metálico) que sostiene un elemento durante la demolición o el hormigonado. OGUC 5.8.12.
+- **Adosamiento en subterráneo**: construcción del subterráneo pegada al deslinde vecino; exige avisar antes al vecino con las medidas de seguridad, de estabilidad y los profesionales. OGUC 5.8.3 n.º 6.
+- **Informe de medidas de gestión y control de calidad**: documento del constructor en que constan las medidas adoptadas y su cumplimiento; debe incluir las exigencias del 5.8.3 y es requisito de la recepción definitiva. OGUC 1.2.9, 5.2.6 n.º 1; LGUC 143.
+- **Cartón del permiso**: cartón identificatorio del permiso y de los profesionales que se pone, protegido y visible, en el frente de la obra (el único «letrero» obligatorio por la OGUC). OGUC 5.1.16.
+- **Paralización**: orden del Director de Obras, por resolución fundada, que detiene parcial o totalmente la obra con plazo para subsanar. OGUC 5.1.21; LGUC 146.
+- **Juzgado de Policía Local (JPL)**: tribunal que aplica las multas por infracciones a la LGUC, la OGUC y los planes reguladores (0,5 % a 20 % del presupuesto de la obra). LGUC 20 y 21.

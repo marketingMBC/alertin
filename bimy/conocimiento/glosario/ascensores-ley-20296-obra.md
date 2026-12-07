@@ -1,0 +1,34 @@
+# Glosario · Ascensores en obra (Ley 20.296)
+Tema: ascensores-ley-20296-obra · Fecha: 2026-11-27
+
+- **Ley 20.296 / ley de ascensores**: ley de 2008 que agregó el art. 159 bis a la LGUC (instalación, mantención y certificación por inscritos; multa al propietario de hasta 150 UF) y creó el Registro Nacional. Su art. 4 fue modificado por la Ley 21.492 (2022). Fuente: LeyChile idNorma 280149.
+- **Registro de la Ley 20.296**: Registro Nacional de Instaladores, Mantenedores y Certificadores de Ascensores, montacargas y escaleras o rampas mecánicas, a cargo del MINVU (SEREMI regionales); se consulta en el portal de proveedores técnicos del MINVU. Fuente: OGUC 1.1.2; DS 22/2009.
+- **DS 22 (V. y U.) 2009**: reglamento del registro (especialidades, categorías, requisitos, incompatibilidades). No confundir con el DS 47/1992, que es la OGUC. Fuente: PDF MINVU act. 24-12-2016.
+- **Instalador de 1.ª, 2.ª y 3.ª categoría**: niveles del registro según la velocidad, la carga, el n.º de paradas, los equipos en batería y el destino (3.ª: hasta 1,6 m/s y 16 paradas; 2.ª: hasta 2,5 m/s y 32 paradas; 1.ª: cualquiera). Fuente: DS 22 art. 6.
+- **Mantenedor**: inscrito (categoría única) que hace la mantención mensual mínima según el plan anual del fabricante. Fuente: OGUC 5.9.5 n.º 3.
+- **Certificador**: inscrito (1.ª o 2.ª categoría) que acredita que el equipo fue bien mantenido y puede seguir funcionando; no puede ser el mismo que mantiene o instaló. Fuente: OGUC 5.9.5 n.º 4; DS 22 art. 19.
+- **Certificado de inscripción vigente**: documento del registro que acredita al inscrito; vale 60 días. Fuente: DS 22 art. 27.
+- **Carpeta de Ascensores e Instalaciones similares**: legajo que entra al permiso (Plano General, EETT, Estudio de Ascensores) y que crece con la documentación de recepción, mantenciones y certificaciones; hay una copia en la DOM y otra en el edificio. Fuente: OGUC 5.1.6 n.º 13; 5.9.5.
+- **Plano General de ascensores**: plano en la planta de acceso que identifica cada equipo con un número único (región + comuna SII + rol + n.º de dos dígitos + letra: A, H, E, R, M, I, F, S). Fuente: OGUC 5.9.5 n.º 1.
+- **Estudio de Ascensores**: simulación de tráfico firmada por un especialista (subida máxima de 15 min con 80 % de ocupación) que fija la cantidad y las características de los ascensores. Fuente: OGUC 1.1.2; 4.1.11.
+- **Intervalo de espera**: tiempo medio entre llegadas de cabina al piso de acceso; en vivienda tiene que ser menor a 80 s. Fuente: OGUC 4.1.11 tabla 2.
+- **Capacidad de transporte**: porcentaje de la población del edificio que los ascensores pueden mover en 5 min; en vivienda, 6 % como mínimo. También define la periodicidad de la certificación en algunos destinos (8 %). Fuente: OGUC 4.1.11; 5.9.5.
+- **Ascensor especial**: ascensor vertical para personas con discapacidad, hasta 400 kg y entre 0,15 y 0,4 m/s, admitido en edificios existentes. Fuente: OGUC 1.1.2; 4.1.7.
+- **Montacarga**: según la OGUC, equipo solo para carga, con la botonera fuera de la cabina. No es el «montacargas de obra». Fuente: OGUC 1.1.2.
+- **Montacargas de obra / elevador de cremallera / alzahombre**: equipo provisorio de izaje vertical de materiales o personas durante la construcción; no es un ascensor definitivo de la Ley 20.296 [I]. Su operador tiene un perfil ChileValora. Fuente: práctica de obra; ChileValora P-4100-9331-001.
+- **Plataforma elevadora / salvaescaleras**: equipos lentos (≤ 0,15 m/s) para salvar desniveles solo en edificios existentes (plataformas) o dentro de viviendas (salvaescaleras), bajo UNE EN 81-41/81-40. Fuente: OGUC 4.1.7 n.º 3.
+- **Caja de ascensores (pozo vertical, «ducto»)**: recinto vertical del ascensor; tiene resistencia al fuego según 4.3.3 y superficies lisas y claras, y no admite instalaciones ajenas. Fuente: OGUC 4.1.11; 5.9.5.
+- **Pozo / foso**: parte inferior de la caja, bajo la última parada; no puede quedar sobre un lugar con tránsito de personas sin una solución bajo el contrapeso. Fuente: OGUC 4.1.11 f).
+- **Recorrido libre de seguridad**: espacio sobre la cabina en la parte superior de la caja, calculado por el fabricante o el especialista según la norma. Fuente: OGUC 4.1.11 d).
+- **Sala de máquinas**: recinto de la máquina y el control; F-60, uso exclusivo, abre desde dentro sin llave. Los equipos sin sala de máquinas (MRL) llevan la máquina en la caja [I, práctica comercial]. Fuente: OGUC 4.1.11 e).
+- **Sensor sísmico**: dispositivo calibrado exigido en las instalaciones de ascensores para operar según la NCh 3362 frente a sismos. Fuente: OGUC 4.1.11.
+- **Ascensor regenerativo**: electromecánico que devuelve energía al bajar o subir; obligatorio en los ascensores nuevos de vivienda de 6+ pisos y otros usos de 5+ pisos. Fuente: OGUC 4.1.11.
+- **Rieles en «T»**: perfil obligatorio de los rieles guía en los ascensores verticales. Fuente: OGUC 4.1.11.
+- **Ensayos previos a la puesta en servicio**: pruebas del instalador según el fabricante o el Anexo D de la NCh 440/1 o 440/2; se declaran bajo juramento para la recepción. Fuente: OGUC 5.9.5 n.º 2 c).
+- **TE1 de ascensores**: declaración de la instalación eléctrica de los ascensores inscrita en la SEC por un instalador eléctrico autorizado; es parte del legajo de recepción. Fuente: OGUC 5.9.5 n.º 2 e); 5.1.4.
+- **Plan anual de mantención**: programa de tareas por equipo definido por el fabricante; la mantención mensual lo sigue y la certificación verifica que se haya cumplido. Fuente: OGUC 5.9.5.
+- **Sello «INSTALACIÓN CERTIFICADA»**: etiqueta del certificador en el equipo o en su puerta del piso de acceso, con copia en cada piso de acceso; indica el mes y el año de la siguiente certificación. Fuente: OGUC 5.9.5 n.º 4.
+- **Aviso «INSTALACIÓN NO OPERATIVA»**: cartel obligatorio cuando el mantenedor detecta riesgo inminente o el certificador no certifica; el equipo no puede usarse. Fuente: OGUC 5.9.5 n.º 3 y 4.
+- **Informe de Alteraciones**: documento que se ingresa a la DOM cuando se cambian componentes de seguridad, tracción o suspensión (Anexo E de la NCh 440); reinicia el plazo de certificación. Fuente: OGUC 5.9.5 n.º 2.
+- **Batería de ascensores**: grupo de ascensores que operan juntos con un control común; el n.º de equipos en batería define la categoría del instalador. Fuente: DS 22 art. 6.
+- **Plomo del pozo**: verticalidad de la caja controlada piso a piso en la obra gruesa; si se sale de la tolerancia del fabricante, complica el montaje de los rieles [I, práctica de obra].

@@ -1,0 +1,36 @@
+# Glosario · Desempeño sísmico de edificios chilenos post 27F, instrumentación y muros
+Fecha: 2026-11-27 · Autor: NIA · Investigador · [V] = definido o usado así en la fuente citada (leída el 27-nov-2026) · [I] = uso habitual en la disciplina, sin fuente primaria leída hoy
+
+- **Mw (magnitud de momento)**: magnitud basada en el momento sísmico; es la que se usa para comparar Iquique 2014 (8,1), Illapel 2015 (8,3) y Valparaíso 2017 (6,9). Distintas fuentes dan valores que difieren en 0,1. [V] Ruiz et al. 2014, doi 10.1126/science.1256074; Ruiz et al. 2016, doi 10.1785/0220150281.
+- **Laguna (brecha) sísmica**: tramo de la zona de subducción que acumula deformación sin romperse hace mucho; Iquique 2014 rompió parte de la del norte, quieta desde 1877. [V] Ruiz et al. 2014.
+- **Sismo lento (slow slip event)**: deslizamiento de la falla que dura días o semanas sin generar ondas fuertes; se detecta por GPS. Precedió a Iquique 2014 y a Valparaíso 2017. [V] Ruiz et al. 2014; Ruiz et al. 2017, doi 10.1002/2017gl075675.
+- **Enjambre sísmico / precursores**: aumento de sismos en días o semanas antes de uno mayor; se reconoce después, no sirve para predecir. [V] Ruiz et al. 2014 (uso); [I] la advertencia sobre predicción.
+- **Acoplamiento (coupling)**: fracción de la convergencia de placas que queda trabada en la interfaz; en la zona de Illapel ~60 % antes de 2015. [V] Ruiz et al. 2016.
+- **PGA**: aceleración máxima del suelo, en g o en gal (1 gal = 1 cm/s²). Las réplicas registradas en Viña del Mar en 2010 tenían PGA ~2 gal. [V] Çelebi et al. 2013, doi 10.1193/011812eqs012m.
+- **Intensidad de Arias**: medida de la energía del registro de aceleración; Chile tiene modelos propios porque sus sismos difieren de los globales. [V] Céspedes, Boroschek & Ruiz 2022, doi 10.1142/s1793431122500105.
+- **Vs30**: velocidad media de onda de corte en los 30 m superiores del suelo; clasifica el suelo. En la base chilena de registros va de 110 a 1.951 m/s. [V] Bastías & Montalva 2016, doi 10.1193/102715eqs158dp.
+- **Flatfile**: tabla pública con metadatos y parámetros de cada registro sísmico (distancia, Vs30, PGA, Sa); la chilena tiene 3.572 registros de 477 sismos. [V] Bastías & Montalva 2016.
+- **H/V (HVSR, razón espectral horizontal/vertical)**: método para estimar el período predominante del suelo con un registro de sismo o con 20-30 min de vibración ambiental. [V] Fernández et al. 2017, doi 10.4067/s0718-28132017000100003.
+- **Efecto de sitio**: amplificación o cambio del movimiento por el suelo local; explicó gran parte del daño de Iquique 2014. [V] Becerra et al. 2016, doi 10.1193/111014eqs188m.
+- **Interacción suelo-estructura**: cuando el suelo y el edificio vibran acoplados y cambian la respuesta; se invoca para el conjunto Dunas I en Iquique. [V] Becerra et al. 2016.
+- **Escala MSK**: escala de intensidad (Medvedev-Sponheuer-Karnik) que mide efectos observados; en Coquimbo 2015 llegó a 6,5. [V] Fernández et al. 2017.
+- **CSN (Centro Sismológico Nacional)**: centro de la Universidad de Chile con mandato del Estado desde 2013 para operar la red sismológica nacional (65 estaciones en tiempo real, 130 GNSS, 297 acelerógrafos fuera de línea). Publica en sismologia.cl. [V] Barrientos 2018, doi 10.1785/0220160195.
+- **Acelerógrafo / acelerómetro triaxial**: instrumento que registra la aceleración en tres ejes; en edificios se pone en la base y en pisos altos. [V] Rivera et al. 2017 (16WCEE 4313), uso.
+- **Estación GNSS**: receptor satelital de posición de alta precisión que mide deformación del terreno; clave para estimar el tamaño de sismos M ~7 o mayores en tiempo casi real. [V] Barrientos 2018.
+- **SHM (monitoreo de salud estructural)**: seguimiento continuo de las propiedades dinámicas de una estructura (frecuencias, formas modales, amortiguamiento) para detectar cambios. [V] González, Boroschek & Bilbao 2021, doi 10.1016/j.engstruct.2021.111907.
+- **Frecuencia / período fundamental**: la frecuencia del primer modo de vibrar (el período es su inverso). Sube el período con daño, más masa o cambios de temperatura. [V] Rivera et al. 2017; González et al. 2021.
+- **Vibración ambiental**: medición del edificio con el ruido de tránsito, viento y uso, sin sismo; sirve para tener una línea base. [V] Rivera et al. 2017.
+- **Alerta temprana sísmica (EEW)**: sistema que detecta el inicio de un sismo y avisa segundos antes de que lleguen las ondas fuertes. [V] Strumia et al. 2026, doi 10.22541/essoar.15009437/v1 (preprint).
+- **DAS (sensado acústico distribuido)**: técnica que convierte un cable de fibra óptica en miles de sensores sísmicos virtuales; se probó en 300 km de fibra submarina frente a Chile central. [V] Strumia et al. 2026 (preprint).
+- **Elemento de borde (confinado)**: extremo del muro con armadura longitudinal concentrada y estribos cerrados que confinan el hormigón; su falta explica la falla frágil en compresión. [V] Welt et al. 2017, doi 10.1061/(asce)st.1943-541x.0001682; Hube et al. 2014.
+- **Traba (cross-tie)**: barra transversal con ganchos que amarra barras opuestas del muro; ayuda, pero Segura & Wallace recomiendan no confiar en trabas como único confinamiento. [V] Segura & Wallace 2018, doi 10.14359/51701918.
+- **Rotación plástica**: giro inelástico en la base del muro (rótula plástica); muros de 152 mm fallaron con 0,011 rad. [V] Segura & Wallace 2018.
+- **Deriva (drift)**: desplazamiento relativo entre pisos dividido por la altura de piso; es la medida principal de capacidad de un muro. [V] Abdullah & Wallace 2019, doi 10.14359/51710864.
+- **Muro bandera**: muro con una abertura o retranqueo en la base (fachadas, primer piso, accesos a subterráneos), común en Chile, que concentra la rótula plástica. [V] Massone, Rojas & Ahumada 2017, doi 10.1002/suco.201600107.
+- **Muro bajo (squat wall)**: muro de poca esbeltez controlado por corte, no por flexión. [V] Terzioglu, Orakçal & Massone 2018, doi 10.1016/j.engstruct.2018.01.024.
+- **Amplificación dinámica de corte**: cuánto supera el corte real en la base al de un análisis estático, por los modos altos; en muros acoplados chilenos, 1,10 a 1,45 en promedio. [V] Massone & Bass 2020, doi 10.1016/j.engstruct.2020.110867.
+- **Diafragma**: losa que reparte las fuerzas horizontales entre muros; en plantas irregulares puede fallar, como en La Herradura en 2015. [V] Rivera et al. 2017.
+- **Seguridad de vida vs. ocupación inmediata**: niveles de desempeño; la norma chilena exige el primero y la sociedad espera el segundo. [V] Lagos et al. 2021, doi 10.1177/8755293020970978.
+- **Aislación basal**: aisladores (goma de alto amortiguamiento, péndulo friccional) bajo el edificio que alargan el período; en Santiago 2010 la aceleración de techo fue ~20 % de la del gemelo fijo. [V] Moroni, Sarrazin & Soto 2012, doi 10.1193/1.4000041.
+- **Disipador de energía**: dispositivo (viscoso, friccional, metálico) que absorbe energía sísmica dentro de la estructura. Norma chilena NCh3411. [I]
+- **CIGIDEN**: centro nacional de investigación para la gestión integrada de desastres naturales (en inglés «National Research Center for Integrated Natural Disaster Management», FONDAP 15110017, con sede en la UC), autor del reconocimiento de Illapel 2015. [V] Rivera et al. 2017.

@@ -1,0 +1,18 @@
+# Glosario · nulidad del despido, subcontratación y término de obra
+
+- **Ley Bustos**: nombre de uso común de la Ley 19.631 (D.O. 28-sep-1999), que agregó los incisos 5° a 7° del art. 162 CdT: sin cotizaciones pagadas al despedir, el despido no termina el contrato. Fuente: LeyChile idNorma 144318.
+- **Nulidad del despido**: efecto del art. 162 inc. 5° CdT; el despido por 159 n.º 4, 5, 6, 160 o 161 con cotizaciones impagas hasta el mes anterior no pone término al contrato y se siguen debiendo remuneraciones. En obra se dice «despido nulo» o «le aplicaron la Ley Bustos». Fuente: CdT art. 162; DT.
+- **Convalidación del despido**: pago de las imposiciones morosas comunicado al trabajador por carta certificada con comprobantes de las instituciones previsionales; corta el pago de remuneraciones (art. 162 inc. 6° y 7°). Fuente: CdT art. 162.
+- **Imposiciones / cotizaciones morosas**: cotizaciones previsionales (AFP, salud, seguro de cesantía) devengadas y no pagadas; «declarar sin pagar» en Previred no las salda. Fuente: CdT art. 162; DT consulta 2-ene-2024.
+- **Empresa principal / mandante / dueño de la obra**: quien encarga la obra o faena en régimen de subcontratación (constructora respecto de sus subs, inmobiliaria o MOP respecto de la constructora). Fuente: CdT art. 183-A.
+- **Responsabilidad solidaria**: el trabajador puede cobrar el total a la principal sin ir primero contra su empleador; aplica si la principal no ejerce información y retención. Fuente: CdT art. 183-B.
+- **Responsabilidad subsidiaria**: la principal paga solo si el empleador no paga; se obtiene ejerciendo información y retención. Fuente: CdT art. 183-D.
+- **Derecho de retención**: facultad de la principal de retener del estado de pago del contratista el monto del que responde si no acredita cumplimiento; lo retenido se paga al trabajador o a la institución previsional. Fuente: CdT art. 183-C inc. 3°.
+- **Pago por subrogación**: la principal paga directamente al trabajador o a la AFP la deuda del contratista y se queda con el crédito contra él. Fuente: CdT art. 183-C inc. 4°.
+- **F30-1**: certificado de cumplimiento de obligaciones laborales y previsionales que emite la Dirección del Trabajo (Mi DT) respecto de los trabajadores de un contratista en una obra; es el medio típico del derecho de información. Fuente: DS 319; ver ficha subcontratacion-ley-20123-ds76.
+- **Contrato por obra o faena**: contrato cuya vigencia se limita a una obra material o intelectual determinada en inicio y término; no puede partirse por etapas sucesivas (si se hace, es indefinido). Fuente: CdT art. 10 bis (Ley 21.122).
+- **Término de obra (159 n.º 5)**: causal «conclusión del trabajo o servicio que dio origen al contrato»; la habitual al desmovilizar una cuadrilla. Fuente: CdT art. 159.
+- **Indemnización por término de obra**: 2,5 días de remuneración por mes trabajado (fracción > 15 días) en contratos por obra de 1 mes o más celebrados desde ene-2022 (tramos menores desde 1-ene-2019). Fuente: CdT art. 163 inc. 3° y 23 transitorio; Ley 21.122.
+- **Finiquito**: documento escrito de término que da cuenta de causal y pagos; se otorga y paga dentro de 10 días hábiles y se ratifica ante ministro de fe o se firma electrónicamente en el sitio de la DT. Fuente: CdT art. 177.
+- **Reserva de derechos**: constancia que el trabajador deja al firmar el finiquito para poder demandar después; no impide el pago de lo no disputado. Fuente: CdT art. 177.
+- **Recurso de unificación de jurisprudencia**: recurso ante la Corte Suprema (Cuarta Sala) cuando hay interpretaciones distintas de tribunales superiores sobre una materia de derecho; es la vía por la que se fijó que la nulidad alcanza a la principal. Fuente: CdT arts. 483 y 483-A; CS Rol 28.144-2022.

@@ -1,0 +1,22 @@
+# Glosario · SDI y PEB (cómo responder)
+
+- **SDI BIM (Solicitud de Información BIM)**: documento del mandante (Solicitante) que dice por qué y para qué se usa BIM y qué entregables pide; va como anexo de bases, TDR o llamado. Estándar BIM v1.1 §4.5.
+- **PEB de Oferta**: respuesta de cada oferente a la SDI; 9 formularios (A-D) más una hoja de recursos por cada uso BIM pedido. Estándar §4.6.1, Anexo IV.
+- **PEB Definitivo**: plan del adjudicado, sobre la base del de Oferta; 14 formularios (agrega reuniones y sección E); documento vivo hasta el cierre. Estándar §4.6.2, Anexo V.
+- **«PEB Inicial»**: errata del Estándar (§5.8.5) por PEB de Oferta; no es un tercer documento. Estándar p. 68.
+- **Solicitante / Proveedor Oferente / Proveedor Adjudicado**: mandante, quien oferta y quien gana, en el vocabulario del Estándar. Estándar §4.5-4.6.
+- **Hoja B.3 «Recursos de los equipos U1…U25»**: pestaña de la planilla oficial donde se demuestran recursos, capacidades y experiencia por cada uso BIM. Plantilla xlsx construye2025.cl.
+- **Matriz EAIM (formulario 06)**: tabla modelo × entrega con el estado de avance (DC, DA, DB, DD, CC, CM, AB…) exigido en cada hito; de ahí se deduce el NDI. Estándar §5.7.4.
+- **Modelo federado / integrado**: federado = archivos separados por disciplina unidos para coordinar; integrado = una sola base de datos. Estándar §5.8.2.
+- **CDE (Entorno de Datos Compartidos)**: fuente única de información; puede ser una o varias plataformas (colaboración, gestión documental, formato de observaciones); estados trabajo en progreso, compartido, publicado, archivado. Estándar §5.8.1.
+- **Reunión de inducción**: primera reunión adjudicado-mandante para confirmar recursos por uso y consensuar el PEB Definitivo. Estándar §5.8.3.
+- **Gestión en BIM / Gestor BIM**: rol que define estándares, entorno, modelos, TI, protocolos y cronograma de entregas; «Gestor BIM» es el nombre que usan las bases (ej. concesiones MOP). Estándar Anexo II.
+- **Coordinación en BIM**: rol que integra y valida modelos, detecta interferencias y organiza sesiones de coordinación. Estándar Anexo II.
+- **Revisión en BIM**: rol que verifica geometría y datos de los modelos; en la práctica, Serviu, ITO o Inspector Fiscal. Estándar Anexo II.
+- **Matriz de Roles BIM**: 5 roles × 42 capacidades en 14 áreas temáticas (Planbim, nov-2017). Estándar Anexo II.
+- **Matriz de Información de Entidades**: planilla de Planbim con los parámetros por entidad y NDI; marca en rojo los del MEI y en azul los COBie. SDI DS 49 §5.2.3.
+- **MEI (Manual Básico de Entrega de Información)**: set mínimo de datos para asegurar la calidad de los entregables. Estándar §4.4.
+- **MVD (Model View Definition)**: subconjunto de IFC con que se exporta según la etapa; el Estándar exige exportar con la MVD correspondiente. Estándar §5.3.4.
+- **Nomenclatura de archivo**: Proyecto-Organización-Disciplina-Zona-Nivel-Tipo-Número-Descripción-Estatus-Revisión, ej. PR1-ABC-ARQ-Z1-01-MO-0001-Puertas-C-A. Estándar form. 12.
+- **Matriz de trazabilidad SDI→PEB**: tabla de trabajo (no oficial) que liga cada requisito de la SDI con el formulario del PEB, responsable, formato y fecha. Práctica [I].
+- **BEP pre/post-designación**: equivalentes ISO 19650 del PEB de Oferta y Definitivo (lectura, no término del Estándar chileno). [I]

@@ -1,0 +1,20 @@
+# Glosario · videovigilancia-laboral-dt-ley21719
+Fecha: 2026-11-27 · Autor: NIA · Investigador · [V] leído en fuente / [I] uso de oficio
+
+- **Mecanismo de control audiovisual**: nombre que usa la DT para cámaras (con o sin audio) que pueden captar a trabajadores; su licitud depende de la finalidad. DT Dictamen 2328/130 (2002). [V]
+- **Control accidental**: vigilancia del trabajador que ocurre solo como efecto secundario e inevitable de una cámara instalada por seguridad o por el proceso; es el único control de la actividad que la DT tolera. Dictamen 2328/130; ORD 408 (2025). [V]
+- **Plano panorámico**: encuadre abierto a una zona (losa, perímetro, acceso de material), no dirigido a una persona o puesto fijo. Requisito DT para cámaras de recinto. Dictamen 2328/130; ORD 798. [V]
+- **Medida de control**: toda medida del empleador para verificar obligaciones; debe ir en el Reglamento Interno, ser idónea, general, impersonal y respetar la dignidad. CT art. 154 inc. final. [V]
+- **RIOHS**: Reglamento Interno de Orden, Higiene y Seguridad; obligatorio con 10 o más trabajadores permanentes, con copia a la Seremi de Salud y a la DT en 5 días. Ahí va el capítulo de cámaras. CT arts. 153-154. [V]
+- **Reglamento Especial (para contratistas y subcontratistas)**: lo dicta el mandante cuando en conjunto hay más de 50 trabajadores; es obligatorio para contratistas y se entrega antes de iniciar labores. Vía para extender la regla de cámaras a los subcontratos. Ley 16.744 art. 66 bis; DS 76 arts. 11-12. [V norma; I uso para cámaras]
+- **Reserva de datos del trabajador**: deber del empleador de guardar en reserva la información y datos privados del trabajador; hoy art. 154 ter (los dictámenes de 2002 y 2024 citan «154 bis»). CT art. 154 ter. [V]
+- **Tutela laboral (de derechos fundamentales)**: procedimiento cuando una facultad del empleador limita un derecho fundamental sin justificación suficiente, arbitraria o desproporcionadamente; con ocasión del despido, 60 días e indemnización adicional de 6 a 11 remuneraciones. CT arts. 485-489. [V]
+- **Mecanismo tecnológico de prevención**: dispositivo que opera sobre la persona (antifatiga, antidistracción); lícito sin trámite previo, sus datos no sirven para evaluar, medir productividad individual ni sancionar. No incluye cámaras de recinto. DT Dictamen 388/32 (2-sep-2026). [V]
+- **Dato biométrico**: el que sale de un tratamiento técnico específico de características físicas, fisiológicas o conductuales que permiten o confirman la identificación única (huella, iris, mano, rostro, voz); sensible, con consentimiento expreso e información reforzada. Ley 21.719, art. 16 ter, desde 15-oct-2027. [V]
+- **Anonimización**: procedimiento irreversible que rompe el vínculo con la persona; el dato anonimizado deja de ser dato personal. Ley 21.719 art. 2 k. [V]
+- **Seudonimización**: dato que no se atribuye a alguien sin información adicional guardada aparte; sigue siendo dato personal. Ley 21.719 art. 2 l. [V]
+- **Anonimización en el borde (edge)**: difuminar rostros, placas y nombres en la cámara o en el equipo de la obra, antes de guardar o subir a la nube. Práctica de diseño de Bimy. [I]
+- **EIPD (evaluación de impacto en protección de datos)**: análisis previo obligatorio para tratamientos de alto riesgo, siempre en perfiles automatizados con efectos significativos, gran escala, monitoreo de zona de acceso público o sensibles sin consentimiento. Ley 21.719 art. 15 ter. [V]
+- **Interés legítimo**: base de licitud sin consentimiento cuando el tratamiento es necesario para un interés del responsable que no afecte los derechos del titular; el titular puede exigir saber cuál es. Ley 21.719 art. 13 d. [V]
+- **Encargado (de tratamiento)**: tercero que trata datos por cuenta del responsable (por ejemplo, MBC procesando las cámaras de una constructora); requiere contrato. Ley 21.719 art. 15 bis. [V]
+- **Letrero de cámara**: aviso visible en accesos y zonas cubiertas que cumple el requisito DT de que la cámara sea «conocida». [I sobre el formato; V sobre el requisito, Dictamen 2328/130]

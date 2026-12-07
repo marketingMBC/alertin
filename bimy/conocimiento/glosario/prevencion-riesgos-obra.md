@@ -1,0 +1,51 @@
+# Glosario · Prevención de riesgos práctica en obra
+Fecha: 2026-11-27 · Autor: NIA · Investigador · [V] = leído en la fuente indicada el 27-nov-2026 · [V-sec] = leído en una fuente que cita la norma · [I] = uso habitual en obra, sin fuente primaria
+
+- **Riesgo de caída de altura**: tarea sobre superficie a 1,8 m o más del nivel más bajo, o menor si la caída puede causar lesión grave. [V] ACHS manual SPDC (cita guía ISP).
+- **SPDC (sistema personal para detención de caídas)**: arnés de cuerpo completo + elemento de conexión + anclaje que detiene una caída y deja al trabajador suspendido hasta el rescate. [V] ACHS manual SPDC.
+- **Arnés de cuerpo completo**: arnés con argolla D dorsal donde se conecta la detención de caídas; norma NCh 1258/1. [V-sec] ACHS.
+- **Cola / estrobo / perlón**: cinta o cuerda que une el arnés al anclaje; en obra se le dice «cola» o «colas» si es doble. [I] (estrobo con amortiguador: NCh 1258/2 [V-sec]).
+- **Amortiguador de impacto**: parte del estrobo que se rasga o estira para bajar la fuerza de frenado; Tipo 1 se alarga hasta 1,2 m. [V-sec] ACHS, NCh 1258/2.
+- **Línea de vida**: cable o cuerda horizontal o vertical a la que se conecta el trabajador para desplazarse anclado; las autorretráctiles se rigen por NCh 1258/3. [V-sec] ACHS.
+- **Retráctil (línea autorretráctil)**: dispositivo tipo carrete que bloquea al detectar caída; reduce el espacio libre necesario. [V-sec] ACHS.
+- **Punto de anclaje**: punto de la estructura que resiste ≥ 22 kN por trabajador, independiente de los anclajes de plataformas. [V] ACHS manual SPDC.
+- **ELC (espacio libre de caída)**: LE + EA + ET + MS; distancia bajo el anclaje para no golpear el suelo. [V] ACHS manual SPDC.
+- **Caída tipo péndulo**: balanceo cuando el anclaje no está sobre el trabajador; se evita eligiendo bien el anclaje. [V] ACHS manual SPDC.
+- **Sistema de posicionamiento**: arnés y cinturón que sostienen al trabajador para trabajar con las dos manos (p. ej. enfierradores en muro); no es detención de caídas. [V] ACHS manual SPDC.
+- **Baranda (protección de borde)**: protección colectiva perimetral; en Chile sin norma propia, se usa UNE-EN 13374 (≥ 1 m). [V] Valderrama/SUSESO 2022.
+- **Doble baranda**: pasamano + travesaño intermedio; exigida en caja de ascensor, shafts y vanos según checklist ACHS. [V] ACHS.
+- **Rodapié**: tabla de canto en el borde de la plataforma que evita la caída de objetos; ≥ 25 × 125 mm en andamios. [V-sec] NCh 998 vía Ferrada 2022.
+- **Red de seguridad**: protección colectiva bajo el nivel de trabajo; NCh 2458:1999 la regula en lo general (máx. 7 m de caída a la red). [V-sec] Valderrama 2022.
+- **Vano / shaft / pasada de losa**: aberturas en muro o losa que deben ir con baranda o tapa resistente. [V] ACHS.
+- **Andamio modular (multidireccional)**: andamio metálico prefabricado; NCh 2501/1 y /2. [V-sec] Ferrada 2022.
+- **Andamio de doble pie derecho**: andamio de madera tradicional; NCh 999. [V-sec] Ferrada 2022.
+- **Andamiero**: trabajador que arma y desarma andamios (a menudo carpintero); debe ser técnicamente capacitado y apto. [V] Ferrada 2022.
+- **Tarjeta verde / tarjeta roja**: rótulo que pone prevención en el andamio: verde apto, rojo no usar (armado, modificación, desarme u observación). [V] práctica relatada en Ferrada 2022.
+- **Plataforma en volado**: plataforma de trabajo que sobresale del edificio; requiere memoria de cálculo (NCh 2501/2). [V] checklist ACHS.
+- **Entibación**: estructura que sostiene las paredes de una excavación; sobre 1,3 m de profundidad salvo cálculo de Hc. [V-sec] ACHS Alerta 38 (NCh 349).
+- **Altura crítica (Hc)**: profundidad a la que un corte vertical se sostiene sin apoyo; la calcula un especialista. [V-sec] ACHS Alerta 38.
+- **Talud**: inclinación de la pared de la excavación; la define el mecánico de suelos. [V] ACHS.
+- **Marina**: tierra extraída de la excavación; se acopia a ≥ 1,2 m del borde y a más de la mitad de la profundidad. [V] ficha web ACHS.
+- **Socalzado**: excavación por paños bajo o junto a fundaciones vecinas (ver ficha secuencia-edificio-hormigon). [I]
+- **Gruero**: operador de grúa torre; requisitos de NCh 2437.Of1999. [V-sec] Ord. DT 2438/2014.
+- **Rigger**: trabajador que eslinga la carga y dirige la maniobra de izaje. [I] práctica; [V] exigido como apoyo en guías de mandantes.
+- **Señalero**: quien da las señales al operador de grúa o maquinaria; uno por maniobra. [I]; exigido en Colbún Estándar n.º 6 [V].
+- **Plan de izaje**: documento escrito para izajes críticos (peso cercano al límite, sobre personas, dos grúas). [I] práctica.
+- **Zona de exclusión**: área demarcada bajo la carga y en el radio de giro donde nadie transita. [I] práctica.
+- **Vientos (cuerdas guía)**: cuerdas para orientar la carga sin tocarla. [V] Colbún Estándar n.º 6.
+- **Anemómetro**: medidor de viento en la grúa; manda la ráfaga en la punta de la pluma frente a la tabla del fabricante. [V] Liebherr (vendedor).
+- **Grúa en veleta**: grúa fuera de servicio con el giro libre para que la pluma se oriente con el viento. [V] ITC MIE-AEM-2 (España).
+- **Radio de giro**: área barrida por la pluma o por la máquina; fuera de él «dos pasos más» que su extensión máxima. [V] ACHS.
+- **Línea de fuego**: trayectoria de la energía (carga, máquina, material proyectado); regla 3 de las 5 Reglas Vitales. [V] Fernández/SUSESO 2023.
+- **5 Reglas Vitales (5RV)**: programa de la Mutual: planificar, controlar energías, fuera de la línea de fuego, agarre-equilibrio-posición, velocidad controlada. [V] Fernández/SUSESO 2023.
+- **MIPER**: matriz de identificación de peligros y evaluación de riesgos (DS 44 art. 7). [V] ver ficha ley-16744-ds44.
+- **VEP (valor esperado de la pérdida)**: probabilidad (1, 2, 4) × consecuencia (1, 2, 4) del método ISP; 8 importante, 16 intolerable. [V] ISP Res. Ex. 668/2025.
+- **ART / AST**: Análisis de Riesgo de la Tarea / Análisis Seguro de Trabajo, formulario que firma la cuadrilla antes de iniciar. [I]
+- **Charla de 5 minutos (charla diaria)**: conversación de inicio de turno del capataz sobre el trabajo del día. [I]
+- **Charla integral**: charla general de obra (semanal o mensual); término sin definición publicada ubicada. [I]
+- **PTAR (permiso de trabajo de alto riesgo)**: autorización escrita para altura, excavación, izaje crítico, caliente, eléctrico o confinado. [I]
+- **Observación de conducta (BBS)**: observaciones planificadas de actos con retroalimentación. [I]
+- **Inspección planeada**: recorrido con lista de chequeo y frecuencia definida. [I]; listas en manuales ACHS [V].
+- **Incidente de alto potencial**: casi accidente que pudo terminar en grave o fatal. [I]
+- **Distancia de seguridad a línea aérea**: ≥ 5 m para maquinaria, grúas y andamios. [V] ACHS manual eléctrico y Ficha 29.
+- **Tablero provisorio de faena**: tablero eléctrico de obra, protegido de la lluvia, con borde superior a menos de 1,8 m del piso [V] ACHS manual eléctrico; con protección diferencial [I].

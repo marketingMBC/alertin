@@ -1,0 +1,213 @@
+# Glosario · Jerga de obra chilena
+Fecha: 2026-11-27 · Autor: NIA · Investigador para Bimy · Ficha: `fichas/oficio/jerga-obra-chilena.md`
+Convención: [V] verificado en fuente primaria (con fecha) · [I] uso de obra en Chile, sin fuente escrita oficial; inferido o de práctica común. Las marcas comerciales usadas como genérico se indican.
+
+## Roles y oficios
+- **jornal**: trabajador sin oficio especializado que hace acarreo, aseo y apoyo a los maestros; también, el pago por día trabajado. [I] uso de obra.
+- **ayudante**: sinónimo práctico de jornal asignado a un maestro o cuadrilla específica. [I] uso de obra.
+- **maestro**: trabajador con oficio; también vocativo de respeto en terreno («maestro, ¿me ayuda?»). [I] uso de obra.
+- **maestro de primera**: maestro que domina su oficio, trabaja sin supervisión y guía ayudantes. [I] uso de obra.
+- **maestro de segunda**: maestro en formación que ejecuta con supervisión. [I] uso de obra.
+- **media cuchara**: albañil o maestro a medio aprender, entre ayudante y maestro de segunda. [I] uso de obra.
+- **maestro chasquilla**: maestro informal que hace de todo un poco (gasfitería, electricidad, pintura) sin especialidad certificada. [I] uso popular chileno.
+- **capataz**: jefe de una cuadrilla de un oficio (enfierradura, moldaje, albañilería, terminaciones); reparte la pega y responde por avance y calidad diaria. [I] uso de obra.
+- **cuadrilla**: grupo de trabajadores de un mismo oficio a cargo de un capataz. [I] uso de obra.
+- **jefe de terreno**: profesional que coordina capataces y subcontratos en el día a día y controla el avance físico. [I] uso de obra.
+- **administrador de obra**: máxima autoridad de la constructora en la obra; responde por costo, plazo, calidad y personal. [I] uso de obra.
+- **jefe de obra**: término ambiguo; según la empresa equivale al administrador o al jefe de terreno. [I] uso de obra.
+- **profesional de terreno / residente**: ingeniero o constructor civil asignado a la obra bajo el administrador. [I] uso de obra.
+- **oficina técnica**: equipo que cubica, presupuesta, arma EP, programa y responde RDI; en obra o en oficina central. [I] uso de obra.
+- **ITO (Inspector Técnico de Obra)**: profesional independiente del constructor que fiscaliza, por el mandante, que la obra se ejecute conforme al permiso y a las normas; deja constancia en el Libro de Obras. [V] LGUC art. 143 y Ley 20.703, leído 27-nov-2026.
+- **la ITO**: en jerga, la empresa o equipo de inspección técnica contratado por el mandante. [I] uso de obra.
+- **prevencionista**: experto en prevención de riesgos de la obra; lleva el programa preventivo, charlas, MIPER e investigación de accidentes. [I] uso de obra; figuras formales en DS 44/2024 [V] leído 27-nov-2026.
+- **encargado de prevención**: persona capacitada en gestión de riesgos por el organismo administrador en las empresas de **hasta 100** trabajadores; el representante legal debe pedir la capacitación para sí o para quien designe, y esa persona puede colaborar en las obligaciones preventivas. No es obligatoria en toda entidad empleadora ni reemplaza al experto del Departamento de Prevención. [V] DS 44 art. 65, texto BCN, verificado 27-nov-2026.
+- **delegado de prevención**: nombre de terreno del **Delegado de Seguridad y Salud en el Trabajo**, representante que se elige en asamblea, por hasta 2 años, en todo lugar de trabajo o faena de 10 a 25 trabajadores donde no funcione comité paritario. [V] DS 44 art. 66, texto BCN, verificado 27-nov-2026.
+- **enfierrador**: maestro que corta, dobla, arma y amarra la armadura (fierro) de elementos de hormigón. [I] uso de obra.
+- **carpintero moldajista**: carpintero de obra gruesa que arma, nivela y desarma moldajes. [I] uso de obra.
+- **carpintero de terminaciones**: instala puertas, marcos, guardapolvos, muebles y cielos. [I] uso de obra.
+- **albañil**: maestro de albañilería (ladrillo, bloque) y, en la práctica, estucos y radieres. [I] uso de obra.
+- **concretero**: trabajador de la cuadrilla de hormigonado (vaciado, vibrado, platachado). [I] uso de obra.
+- **estucador**: maestro que aplica estuco (mortero de terminación) en muros y cielos. [I] uso de obra.
+- **yesero**: maestro que aplica yeso o pasta en interiores. [I] uso de obra.
+- **ceramista**: maestro que instala cerámica y porcelanato. [I] uso de obra.
+- **gásfiter**: instalador de agua potable, alcantarillado y gas; en Chile se dice gásfiter, no plomero. [I] uso chileno.
+- **eléctrico**: maestro de instalaciones eléctricas; la declaración ante la SEC la firma un instalador autorizado. [I] uso de obra.
+- **carretillero**: jornal que acarrea material (hormigón, áridos, escombro) en carretilla. [I] uso de obra.
+- **bodeguero**: controla la entrada, salida y stock de materiales de la bodega de obra. [I] uso de obra.
+- **pañolero**: encargado del pañol (préstamo y control de herramientas). [I] uso de obra.
+- **gruero / operador de grúa**: opera la grúa torre o móvil. [I] uso de obra.
+- **rigger**: trabajador que estroba, amarra y guía cargas en un izaje. [I] uso de obra.
+- **señalero**: guía al operador de grúa o maquinaria con señales; también, quien controla tránsito en accesos. [I] uso de obra.
+- **topógrafo**: traza ejes y niveles, controla cotas y plomos. [I] uso de obra.
+- **cadenero**: ayudante del topógrafo (sostiene prisma o mira). [I] uso de obra.
+- **rondín / nochero**: vigilante nocturno de la obra. [I] uso chileno.
+- **contratista**: empresa que ejecuta la obra por contrato con el mandante. [I] uso de obra.
+- **subcontrato / subcontratista**: empresa que ejecuta una especialidad para el contratista principal (enfierradura, moldaje, instalaciones); se rige por Ley 20.123. [I] uso de obra; ley citada sin lectura completa.
+- **mandante**: dueño o promotor de la obra que contrata a la constructora. [I] uso de obra.
+- **calculista**: ingeniero estructural autor del proyecto de cálculo. [I] uso de obra.
+- **revisor independiente**: profesional que verifica que el proyecto cumpla normas, exigido en ciertos permisos por la LGUC/OGUC. [I] OGUC sin lectura directa (BCN no cargó, 27-nov-2026).
+- **tratista**: trabajador o pequeño contratista que cobra «al trato». [I] uso de obra.
+
+## Herramientas y equipos
+- **carretilla**: carro de una rueda para acarreo. [I] uso de obra.
+- **betonera**: mezcladora de hormigón o mortero en obra (trompo). [I] uso chileno.
+- **mixer**: camión mezclador que trae hormigón premezclado. [I] uso chileno.
+- **bomba (de hormigón)**: equipo que impulsa el hormigón del mixer al punto de vaciado; «bomba pluma» o «bomba estacionaria». [I] uso de obra.
+- **vibrador / sonda**: equipo de inmersión que compacta el hormigón fresco. [I] uso de obra.
+- **platacho**: herramienta plana (madera o metal) para emparejar y afinar morteros y radieres. [I] uso chileno.
+- **llana**: plancha metálica para alisar estuco o pasta. [I] uso de obra.
+- **cuchara**: paleta triangular del albañil. [I] uso de obra.
+- **regla**: perfil recto de aluminio o madera para emparejar superficies. [I] uso de obra.
+- **huincha**: cinta métrica. [I] uso chileno.
+- **lienza**: cordel tenso usado para alinear o marcar. [I] uso chileno.
+- **plomo / plomada**: pesa con cordel para verificar verticalidad. [I] uso de obra.
+- **nivel de mano**: nivel de burbuja. [I] uso de obra.
+- **nivel de manguera**: manguera transparente con agua para trasladar niveles. [I] uso de obra.
+- **nivel láser / estación total**: instrumentos de trazado y control de cotas. [I] uso de obra.
+- **galletera**: esmeril angular (amoladora) de disco. [I] uso chileno.
+- **rotomartillo**: taladro percutor para hormigón. [I] uso de obra.
+- **napoleón**: cizalla de brazos largos para cortar fierro y pernos. [I] uso chileno.
+- **chuzo**: barra de acero para palanquear o picar suelo. [I] uso chileno.
+- **picota**: pico. [I] uso chileno.
+- **combo**: mazo pesado de dos manos. [I] uso chileno.
+- **serrucho**: sierra de mano. [I] uso de obra.
+- **sierra circular**: sierra eléctrica de disco para madera. [I] uso de obra.
+- **tecle**: polipasto o aparejo de cadena para levantar cargas. [I] uso chileno.
+- **huinche**: cabrestante o montacargas a motor para subir material. [I] uso chileno.
+- **grúa torre**: grúa fija de obra en altura. [I] uso de obra.
+- **montacargas**: elevador de obra para material (y a veces personas, si está certificado). [I] uso de obra.
+- **minicargador**: cargador compacto («bobcat» por marca). [I] uso de obra.
+- **retro**: retroexcavadora. [I] uso de obra.
+- **placa compactadora / vibropisón**: equipos de compactación de suelo y bases. [I] uso de obra.
+- **andamio**: estructura provisoria para trabajar en altura; debe estar certificado e inspeccionado. [I] uso de obra.
+- **tablón**: tabla gruesa usada como plataforma o pasarela. [I] uso de obra.
+- **arnés**: EPP de trabajo en altura, conectado a una línea de vida. [I] uso de obra.
+- **línea de vida**: cable o cuerda anclada a la que se engancha el arnés. [I] uso de obra.
+- **pañol**: recinto donde se guardan y prestan herramientas. [I] uso chileno.
+- **instalación de faena**: oficinas, bodegas, comedor, baños y cierres provisorios de la obra. [I] uso de obra.
+
+## Materiales y elementos
+- **hormigón**: lo que en otros países llaman concreto; en Chile se dice hormigón. [I] uso chileno.
+- **hormigón premezclado**: hormigón que llega en mixer desde planta. [I] uso de obra.
+- **mortero**: mezcla de cemento, arena y agua para pegar o revestir. [I] uso de obra.
+- **lechada**: mezcla fluida de cemento y agua. [I] uso de obra.
+- **estuco**: mortero de terminación aplicado sobre muros. [I] uso chileno.
+- **pasta**: masilla de terminación sobre yeso o tabique antes de pintar. [I] uso de obra.
+- **áridos**: arena, ripio y gravilla. [I] uso de obra.
+- **ripio**: grava. [I] uso chileno.
+- **fierro**: barra de acero de refuerzo (también «fierro estriado»). [I] uso chileno.
+- **estribo**: fierro doblado que confina la armadura longitudinal de pilares y vigas. [I] uso de obra.
+- **traslapo**: tramo en que dos fierros se superponen para dar continuidad. [I] uso de obra.
+- **alambre negro**: alambre recocido para amarrar fierro. [I] uso de obra.
+- **calugas**: separadores (de mortero o plástico) que dan el recubrimiento al fierro. [I] uso chileno.
+- **malla (acma)**: malla electrosoldada; «acma» es marca usada como genérico. [I] uso chileno.
+- **moldaje**: encofrado; molde que da forma al hormigón. [I] uso chileno.
+- **desmoldante**: producto que evita que el hormigón se pegue al moldaje. [I] uso de obra.
+- **alzaprima**: puntal (metálico o de madera) que sostiene moldajes de losa o vigas. [I] uso chileno.
+- **cuartón**: pieza de madera de sección cuadrada o similar usada en moldajes. [I] uso de obra.
+- **pino dimensionado / pino bruto**: madera de pino cepillada a medida / sin cepillar. [I] uso de obra.
+- **terciado**: tablero contrachapado (plywood). [I] uso chileno.
+- **OSB**: tablero de virutas orientadas. [I] uso de obra.
+- **trupán**: tablero MDF; marca usada como genérico. [I] uso chileno.
+- **volcanita**: plancha de yeso-cartón; marca usada como genérico. [I] uso chileno.
+- **metalcon**: perfiles de acero galvanizado liviano para tabiques; marca usada como genérico. [I] uso chileno.
+- **fibrocemento**: placas de cemento con fibras; en lenguaje antiguo «pizarreño» (marca). [I] uso chileno.
+- **ladrillo fiscal**: ladrillo artesanal macizo. [I] uso chileno.
+- **ladrillo máquina (princesa, titán…)**: ladrillo industrial perforado; los nombres son líneas comerciales. [I] uso chileno.
+- **bloque**: bloque de hormigón para albañilería. [I] uso de obra.
+- **radier**: losa de hormigón apoyada sobre el suelo. [I] uso chileno.
+- **emplantillado**: capa de hormigón pobre bajo fundaciones para nivelar y limpiar. [V] glosario LP Chile (vendedor), leído 27-nov-2026.
+- **sobrecimiento**: elemento de hormigón sobre el cimiento que recibe el muro. [I] uso chileno.
+- **cadena**: viga de amarre de hormigón armado en muros de albañilería. [I] uso chileno.
+- **pilar**: columna. [I] uso chileno.
+- **losa**: placa horizontal de hormigón armado (entrepiso o cubierta). [I] uso de obra.
+- **tabique**: muro divisorio no estructural (madera, metalcon, volcanita). [I] uso de obra.
+- **dintel**: elemento horizontal sobre un vano. [I] uso de obra.
+- **escombro**: residuo de obra; se retira a botadero autorizado. [I] uso de obra.
+
+## Procesos y obra
+- **obra gruesa (OG)**: estructura y envolvente (excavación, fundaciones, hormigones, albañilerías). [I] uso de obra.
+- **terminaciones**: todo lo posterior a la obra gruesa (estucos, pinturas, pisos, artefactos). [I] uso de obra.
+- **faena**: la obra o un frente de trabajo; también, una tarea. [I] uso chileno.
+- **trazado / replanteo**: marcar en terreno ejes, niveles y ubicación de elementos según planos. [I] uso de obra.
+- **eje**: línea de referencia del plano usada para ubicar elementos («eje C-4»). [I] uso de obra.
+- **cota**: nivel o medida indicada en plano. [I] uso de obra.
+- **hormigonar / llenar**: vaciar hormigón en un elemento. [I] uso chileno.
+- **vibrar**: compactar el hormigón con vibrador. [I] uso de obra.
+- **desmoldar / descimbrar**: retirar el moldaje o las alzaprimas cuando el hormigón alcanza resistencia. [I] uso de obra.
+- **nido (de piedra)**: zona del hormigón con áridos sin pasta por mal vibrado; hay que picar y reparar. [I] uso de obra.
+- **picar**: romper superficialmente hormigón para reparar o dar adherencia. [I] uso de obra.
+- **plomo / aplomar**: verticalidad; «fuera de plomo» o «desaplomado» = no vertical. [I] uso de obra.
+- **descuadrado**: que no forma ángulos rectos. [I] uso de obra.
+- **cubicar / cubicación**: calcular cantidades de obra a partir de planos. [I] uso chileno.
+- **partida**: ítem del presupuesto (p. ej., «hormigón losa piso 3»). [I] uso de obra.
+- **itemizado**: lista de partidas de un presupuesto. [I] uso chileno.
+- **rendimiento**: cantidad producida por unidad de tiempo o de HH. [I] uso de obra.
+- **carta Gantt**: programa de obra en barras. [I] uso de obra.
+- **ruta crítica**: secuencia de actividades sin holgura que define el plazo. [I] uso de obra.
+- **plan semanal / intermedio**: niveles de planificación del Last Planner usados en obras chilenas. [I] uso de obra.
+- **postventa**: atención de observaciones y fallas después de la entrega al cliente. [I] uso chileno.
+- **recepción final / municipal**: certificado de la DOM que autoriza el uso de la obra terminada. [I] OGUC sin lectura directa (27-nov-2026).
+- **Libro de Obras**: documento con páginas numeradas que forma parte del expediente oficial de la obra y se mantiene en ella, donde se consignan las instrucciones y observaciones de los profesionales, instaladores, ITO, revisor independiente e inspectores de la DOM; mantenerlo al día es responsabilidad del constructor (hojas originales y dos copias, numeración correlativa). [V] OGUC arts. 1.1.2 y 1.2.7, LeyChile idNorma 8201, versión 2026-10-02, verificado 27-nov-2026.
+- **paralización**: detención de la obra o de una faena por accidente grave, orden de la autoridad o falta de pago. [I] uso de obra.
+
+## Plata, contratos y personal
+- **pega**: trabajo, empleo o tarea. [I] uso chileno.
+- **al trato / trato**: pago por cantidad producida (m², ml, unidad), no por tiempo; destajo. [I] uso chileno.
+- **pololo / pololito**: trabajo extra o esporádico fuera del contrato. [I] uso chileno.
+- **tarja / tarjar**: control de asistencia diaria del personal en obra. [I] uso chileno.
+- **quincena / anticipo**: adelanto de sueldo a mitad de mes. [I] uso chileno.
+- **colación**: almuerzo del personal; también la asignación en dinero. [I] uso chileno.
+- **finiquito**: documento de término de la relación laboral. [I] uso chileno.
+- **retención**: porcentaje del EP que se guarda como garantía hasta la recepción. [I] práctica contractual.
+- **boleta de garantía**: garantía bancaria por fiel cumplimiento o anticipo. [I] práctica contractual.
+- **F30**: Certificado de Antecedentes Laborales y Previsionales de la DT; muestra las multas aplicadas por la DT y las deudas previsionales del empleador. [V] el certificado, ChileAtiende ficha 1396 (info DT, act. 8-jul-2026), verificado 27-nov-2026; la sigla «F30» es uso de obra [I].
+- **F30-1**: Certificado de Cumplimiento de Obligaciones Laborales y Previsionales de la DT (1 a 3 meses consecutivos por solicitud), con el que el subcontrato acredita sueldos, cotizaciones e indemnizaciones; la principal lo pide antes de pagar el EP para ejercer sus derechos de información y retención. [V] Código del Trabajo art. 183-C; DS 319/2006; ChileAtiende ficha 1366 (info DT, act. 14-sep-2026), verificado 27-nov-2026; la sigla «F30-1» es uso de la DT y del mercado [I].
+- **jornada de 42 horas**: jornada ordinaria máxima semanal desde el 26-abr-2026; baja a 40 el 26-abr-2028. [V] Ley 21.561, mintrab.gob.cl, leído 27-nov-2026.
+- **mutual**: organismo administrador del seguro de la Ley 16.744 (Mutual de Seguridad CChC, ACHS, IST; ISL es el público). [I] uso chileno.
+
+## Siglas
+- **AT**: accidente del trabajo; en otro contexto, asesoría técnica. [I] uso de obra.
+- **ART**: análisis de riesgo del trabajo, revisión previa de una tarea con sus peligros y controles. [I] uso de obra.
+- **AST**: análisis seguro de trabajo; documento corto que la cuadrilla firma antes de una tarea. [I] uso de obra.
+- **PTS**: procedimiento de trabajo seguro de una actividad. [I] uso de obra.
+- **EPP**: elementos de protección personal (casco, zapatos de seguridad, lentes, guantes, arnés). [I] uso de obra.
+- **MIPER**: matriz de identificación de peligros y evaluación de riesgos, herramienta central del DS 44. [V] isl.gob.cl/decreto-44, leído 27-nov-2026.
+- **CPHS**: Comité Paritario de Higiene y Seguridad, obligatorio sobre 25 trabajadores. [V] DS 44 vía isl.gob.cl, leído 27-nov-2026.
+- **comité paritario de faena**: comité que constituye la empresa principal cuando la obra suma más de 25 trabajadores (con contratistas) por más de 30 días corridos. [V] DT y DS 76, leído 27-nov-2026.
+- **ODI**: «obligación de informar» los riesgos, nombre heredado del DS 40 (derogado); hoy la información de riesgos está en el DS 44. [V] derogación DS 40 por DS 44, previsionsocial.gob.cl, leído 27-nov-2026.
+- **DS 44**: Reglamento de Gestión Preventiva de Riesgos Laborales (MINTRAB), publicado el 27-jul-2024, vigente desde el 1-feb-2025; deroga DS 40 y DS 54. [V] previsionsocial.gob.cl, leído 27-nov-2026.
+- **PPC**: porcentaje de plan completado; indicador semanal del Last Planner (tareas cumplidas / comprometidas). [I] uso de obra.
+- **OT**: orden de trabajo; según el contexto, oficina técnica. [I] uso de obra.
+- **OC**: orden de compra. [I] uso de obra.
+- **EP**: estado de pago; cobro periódico por avance de obra. [I] uso de obra.
+- **HH**: horas hombre; unidad de medida de mano de obra. [I] uso de obra.
+- **RDI**: requerimiento (o solicitud) de información a proyectistas; el RFI. [I] uso de obra.
+- **NC**: no conformidad de calidad. [I] uso de obra.
+- **EETT**: especificaciones técnicas. [I] uso de obra.
+- **GG**: gastos generales. [I] uso de obra.
+- **APU**: análisis de precio unitario de una partida. [I] uso de obra.
+- **DOM**: Dirección de Obras Municipales. [I] uso de obra.
+- **SEC**: Superintendencia de Electricidad y Combustibles. [I] uso de obra.
+- **UF**: unidad de fomento, unidad reajustable en que se expresan contratos y precios inmobiliarios. [I] uso chileno.
+
+## Expresiones y modismos de terreno
+- **al tiro**: de inmediato. [I] uso chileno.
+- **al ojo / a ojímetro**: estimar sin medir. [I] uso chileno.
+- **echarle pino**: ponerle empeño. [I] uso chileno.
+- **sacar la vuelta**: flojear o evadir el trabajo. [I] uso chileno.
+- **hacer hora**: estirar el tiempo sin producir. [I] uso chileno.
+- **una manito**: una ayuda rápida. [I] uso chileno.
+- **hechizo**: hecho a mano o improvisado, sin norma ni certificación (p. ej., «andamio hechizo»): alerta de seguridad. [I] uso chileno.
+- **embarrarla**: cometer un error. [I] uso chileno.
+- **cachureo**: cosas en desuso o basura acumulada. [I] uso chileno.
+- **cahuín**: conflicto o chisme dentro del equipo. [I] uso chileno.
+- **seco**: muy hábil («ese maestro es seco»). [I] uso chileno.
+- **pituto**: contacto que consigue un trabajo o un favor. [I] uso chileno.
+- **rayar la cancha**: dejar claras las reglas al empezar. [I] uso chileno.
+- **echar la foca**: reprender fuerte. [I] uso chileno.
+- **a la rápida**: hecho apurado y sin cuidado. [I] uso chileno.
+- **chamullo**: explicación inventada o exagerada. [I] uso chileno.
+- **ganarse los porotos**: ganarse la vida. [I] uso chileno.
+- **la pega está botada**: el trabajo quedó detenido o abandonado. [I] uso chileno.
+- **don / doña**: tratamiento de respeto antes del nombre («don Luis»). [I] uso chileno.

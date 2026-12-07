@@ -1,0 +1,60 @@
+# Glosario · OGUC Título 4 «De la arquitectura»
+Fuente base: OGUC (DS 47/1992 MINVU), LeyChile idNorma 8201, versión 2026-10-02; DS 15 (V. y U.) 2021, DO 27-may-2024; Circulares DDU 372, 395, 402. Consultado 27-nov-2026.
+
+- **Local habitable**: recinto para permanencia de personas (dormitorio, estar, comedor, oficina, consultorio, sala de reunión o de venta); altura mínima 2,30 m terminada. OGUC art. 4.1.1.
+- **Local no habitable**: recinto de tránsito o estadía esporádica (baño, cocina, vestidor, lavadero, vestíbulo, pasillo). OGUC art. 4.1.1.
+- **Obra gruesa habitable**: estándar mínimo de terminaciones bajo el cual no puede quedar una edificación con locales habitables. OGUC art. 4.1.1.
+- **Ducto de ventilación (shaft)**: conducto exclusivo de al menos 0,16 m² para baños, cocinas y lavaderos sin ventana; 0,20 m² en locales comerciales de galería. OGUC art. 4.1.3 y 4.1.4.
+- **Tiraje forzado**: extracción mecánica que permite reducir la sección del ducto, con justificación técnica. OGUC art. 4.1.3.
+- **Índice de reducción acústica**: aislación al ruido aéreo de un muro o losa, mínimo 45 dB(A) entre viviendas. OGUC art. 4.1.6.
+- **Nivel de presión acústica de impacto normalizado**: ruido de pisadas transmitido por una losa, máximo 75 dB entre viviendas. OGUC art. 4.1.6.
+- **Listado Oficial de Soluciones Constructivas (acústico / térmico)**: registro MINVU de soluciones que, si se adoptan tal cual, acreditan el cumplimiento sin ensayo propio. OGUC art. 4.1.6 y 4.1.10.
+- **Informe de ensayo / informe de inspección**: acreditación por laboratorio inscrito (DS 10/2002) o por medición en obra (consultor DS 135/1978 o laboratorio). OGUC art. 4.1.6.
+- **Accesibilidad universal**: condición para que el edificio sea usable en forma autovalente por personas con discapacidad, en especial con movilidad reducida; exigida a uso público, servicio a la comunidad y edificaciones colectivas. OGUC art. 4.1.7; DS 50 (V. y U.) 2015.
+- **Ruta accesible**: recorrido continuo sin barreras desde el espacio público a accesos, atención de público, evacuación, baños, estacionamientos accesibles y ascensores; mínimo 1,10 m de ancho y 2,10 m de alto. OGUC art. 4.1.7 n.º 1; DDU 395.
+- **Plano inclinado**: superficie con pendiente bajo 5 %, exenta de los requisitos de rampa. OGUC art. 4.1.7 n.º 2.
+- **Rampa antideslizante**: plano con pendiente de 8 % (hasta 9 m) a 12 % (hasta 1,5 m), según i % = 12,8 − 0,5333 L, con descansos de 1,50 m. OGUC art. 4.1.7 n.º 2; DDU 402.
+- **Franja podotáctil**: pavimento de textura y contraste de al menos 0,60 m que avisa la presencia de una escalera a personas con baja visión. OGUC art. 4.1.7 n.º 1.
+- **Giro de 360° (círculo de 1,50 m)**: espacio libre para girar una silla de ruedas en descansos, fondos de saco y baños accesibles. OGUC art. 4.1.7.
+- **Baño accesible**: servicio higiénico de uso preferencial con giro de 1,50 m, transferencia lateral de 0,80 × 1,20 m, inodoro a 0,46-0,48 m y barras a 0,75 m; señalado con SIA. OGUC art. 4.1.7 n.º 6.
+- **SIA (Símbolo Internacional de Accesibilidad)**: pictograma que señala baños y estacionamientos accesibles. OGUC art. 4.1.7 y 2.4.2.
+- **Franja de circulación segura**: banda de 1,10 m al costado de un estacionamiento accesible que lo une a la ruta accesible. OGUC art. 2.4.2.
+- **Plataforma elevadora / salvaescaleras**: equipos para salvar desniveles en edificios existentes (plataforma vertical hasta 1,5 m), velocidad ≤ 0,15 m/s, UNE EN 81-41 y 81-40. OGUC art. 4.1.7 n.º 3.
+- **Estudio de ascensores**: simulación de tráfico exigida a vivienda de 6 o más pisos y otros usos de 5 o más. OGUC art. 4.1.11.
+- **Carga de ocupación**: número de personas que se asume en una superficie según su destino (m² por persona); dimensiona escaleras, pasillos y puertas. OGUC art. 4.2.4.
+- **Vía de evacuación**: recorrido de escape (pasillos, escaleras, rampas, puertas) hasta el exterior; los ascensores no lo son. OGUC art. 4.2.3 y 4.2.8.
+- **Huella / contrahuella**: profundidad (≥ 0,28 m) y altura (0,13-0,18 m) del peldaño de una escalera de evacuación. OGUC art. 4.2.11.
+- **Baranda o antepecho**: protección de al menos 0,95 m en bordes a más de 1 m de altura, que no deja pasar una esfera de 12,5 cm. OGUC art. 4.2.7.
+- **Fondo de saco**: pasillo sin salida respecto de la escalera; las puertas no pueden quedar a más de 10 m de ella salvo pasillo protegido. OGUC art. 4.2.17.
+- **Terraza de evacuación**: espacio en la cubierta donde termina la única escalera de un edificio de 10 o más pisos; 3 m de ancho y 0,2 m² por persona. OGUC art. 4.2.15.
+- **Puerta de escape**: puerta de la vía de evacuación; hoja ≥ 0,85 m, paso ≥ 0,80 m, abre hacia la evacuación si sirve a más de 50 personas, sin llave. OGUC art. 4.2.24 a 4.2.27.
+- **Estudio de Evacuación**: estudio exigido cuando la carga de ocupación supera 1.000 personas para definir escaleras adicionales. OGUC art. 4.2.10.
+- **Protección pasiva**: elementos constructivos que resisten el fuego un tiempo (muros, losas, revestimientos, pinturas intumescentes). OGUC art. 4.3.1.
+- **Protección activa**: sistemas automáticos de detección y extinción (rociadores, gases, espumas, polvos). OGUC art. 4.3.1.
+- **F-xx (resistencia al fuego)**: minutos que un elemento resiste el ensayo NCh 935 (F-15, F-30, F-60, F-90, F-120, F-150, F-180). OGUC art. 4.3.2 y 4.3.3.
+- **Tipo a, b, c, d**: clasificación del edificio según destino, pisos y superficie, carga de ocupación o carga combustible; «a» es el más exigente. OGUC art. 4.3.3 y 4.3.4.
+- **LOFC (Listado Oficial de Comportamiento al Fuego)**: registro MINVU de la resistencia al fuego de materiales y soluciones; lo que no está, se acredita con ensaye. OGUC art. 4.3.2.
+- **Estudio de Seguridad**: estudio que permite usar ensayes extranjeros (ASTM, UL, DIN), NFPA 13 o soluciones alternativas en lugar de las reglas generales. OGUC art. 4.3.2 y 4.3.7.
+- **Densidad de carga combustible**: energía de los materiales combustibles por m² (MJ/m², NCh 1916); clasifica industria y bodegaje (tabla 3). OGUC art. 4.3.4.
+- **Muro cortafuego**: muro F-120 a F-180 que corta la propagación; sobresale 0,50 m de la cubierta y sus vanos llevan cierre automático F-60. OGUC art. 4.3.3 y 4.3.14.
+- **Muro cortina**: fachada no soportante colgada de la estructura; su junta con losas y divisorios se sella para F-60. OGUC art. 4.3.6.
+- **Zona vertical de seguridad (ZVS)**: escalera protegida y presurizada exigida desde 7 pisos (inferior si hay más de un subterráneo), sin instalaciones adentro. OGUC art. 4.3.7.
+- **Presurización**: inyección de aire a la caja de escalera para que no entre humo; ductos de toma de aire F-60. OGUC art. 4.3.7 n.º 3 y 8.
+- **Red húmeda**: red de incendio con manguera conectada al agua potable del edificio, para uso de ocupantes. OGUC art. 4.3.9 (remite al RIDAA, DS 50 MOP/2002).
+- **Red seca**: cañería vacía con boca de entrada en fachada para que Bomberos inyecte agua y la use por piso; desde 10 pisos en vestíbulo junto a la escalera. OGUC art. 4.3.7 n.º 7 y 4.3.9; DDU 372.
+- **Red eléctrica sin tensión**: alimentación exclusiva para Bomberos en edificios de 16 o más pisos. OGUC art. 4.3.11.
+- **Compartimentación**: división del edificio con muros F-120 y puertas F-60 de cierre automático para reducir la superficie de cálculo. OGUC art. 4.3.24.
+- **Pasillo protegido**: pasillo aislado F-120 con puertas F-30, detección e iluminación, de hasta 30 m. OGUC art. 4.3.27.
+- **Reglamentación térmica (RT)**: exigencias de envolvente del art. 4.1.10 para residencial, educación y salud; versión del DS 15/2021, vigente desde el 28-nov-2025. OGUC art. 4.1.10; DO 27-may-2024.
+- **Zona térmica (A a I)**: nueve zonas climáticas de la NCh 1079 que fijan las exigencias; reemplazaron a las zonas 1 a 7. OGUC art. 4.1.10; MINVU.
+- **Transmitancia térmica U**: flujo de calor por m² y por grado de diferencia (W/m²K); cuanto menor, mejor aísla. OGUC art. 4.1.10 Tabla 1.
+- **Resistencia térmica Rt / R100**: inverso de U (m²K/W); R100 es esa resistencia × 100 rotulada en el aislante según NCh 2251. OGUC art. 4.1.10 Tablas 1 y 2.
+- **Envolvente térmica**: conjunto de techumbre, muros perimetrales, piso ventilado, puertas, ventanas y sobrecimiento que separa lo acondicionado del exterior. OGUC art. 4.1.10.
+- **Complejo de techumbre / muros / piso ventilado / puertas opacas / ventanas**: los grupos de elementos de la envolvente a los que se asigna una exigencia. OGUC art. 4.1.10.
+- **Puente térmico**: zona donde baja la resistencia térmica por estructura o geometría (cantos de losa, pilares, dinteles); se incluye en el análisis de condensación. OGUC art. 4.1.10.
+- **OGT (Orientación Global Teórica)**: regla única de % de ventanas cuando menos del 60 % de los muros da al exterior. OGUC art. 4.1.10.
+- **Upvm**: transmitancia ponderada de muro y ventana por orientación, alternativa al % máximo de ventanas (zonas B a I). OGUC art. 4.1.10 Tabla 5.
+- **Infiltración de aire (ach a 50 Pa)**: renovaciones de aire por hora que se cuelan por la envolvente, medidas con ensayo en terreno NCh 3295 al terminar la obra; Santiago máximo 5,00. OGUC art. 4.1.10 Tabla 7.
+- **Clase de permeabilidad al aire**: clasificación de ventanas y puertas (NCh 3296/3297) medida a 100 Pa; clase 1 a 3 según zona. OGUC art. 4.1.10 Tabla 9.
+- **Informe de Precalificación Energética**: evaluación de demanda de energía de la vivienda por un Evaluador Energético inscrito; vía alternativa a la U, con valor de demanda que rige desde el 27-may-2027. OGUC art. 4.1.10; DS 15/2021 art. 2.° transitorio.
+- **Revisor Independiente (RI)**: profesional que informa el cumplimiento normativo; obligatorio en la recepción de edificios de uso público, y con su informe favorable el DOM revisa solo lo urbanístico. OGUC art. 5.2.5.

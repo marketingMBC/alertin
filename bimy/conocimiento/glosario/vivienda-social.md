@@ -1,0 +1,34 @@
+# Glosario · vivienda social (DS 49 y registros MINVU)
+Fecha: 2026-11-27 · Ficha: `fichas/proyectos/vivienda-social.md`
+
+- **FSEV**: Programa Fondo Solidario de Elección de Vivienda, reglamentado por el DS 49/2011 (V. y U.). Da vivienda sin deuda al segmento más vulnerable. Fuente: DS 49 art. 1-2.
+- **DS 49 (2011) vs. Decreto 49 (2022)**: el primero es el FSEV. El segundo (DO 6-oct-2023) son las bases de contratos de diseño y construcción del SERVIU. Siempre se cita el año. Fuente: LeyChile idNorma 1196644.
+- **Entidad Patrocinante (EP)**: persona natural o jurídica con Convenio Marco regional con la SEREMI que arma la demanda, diseña y presenta el proyecto, hace la asistencia técnica, social y jurídica, y sigue la obra y la postventa. Fuente: DS 49 art. 52.
+- **Convenio Marco regional**: acuerdo entre la EP y la SEREMI que la habilita para operar en la región y en el sistema informático MINVU. Fuente: DS 49 art. 52.
+- **Grupo organizado / comité de vivienda**: postulantes con personalidad jurídica. En CNT y megaproyecto son de 10 a 160; en CSP, DP o PC, de 2 a 160. Fuente: DS 49 art. 7.
+- **CNT · CSP · DP · PC · MP · AVC**: tipologías del FSEV. Construcción en Nuevos Terrenos, Construcción en Sitio Propio, Densificación Predial, Pequeño Condominio, Megaproyecto y Adquisición de Vivienda Construida. Fuente: DS 49 arts. 7 y 34.
+- **Banco de Postulaciones**: registro del SERVIU donde se ingresa, evalúa y califica el proyecto (definitiva o condicional) antes de postular. Fuente: DS 49 arts. 11-15.
+- **Nómina de Oferta**: proyectos calificados disponibles para que se adscriban familias con postulación individual. Fuente: DS 49 art. 17.
+- **Certificado de subsidio**: documento que acredita el beneficio. Vigencia de 21 meses, con prórroga automática de 12 si la obra se inició. Fuente: DS 49 arts. 28 y 64.
+- **Contrato de construcción tripartito**: lo firman el grupo, la EP y la constructora. Lleva cláusula de término por paralización de 15 días o más. Fuente: DS 49 art. 29.
+- **Giro / anticipo a cuenta del subsidio**: pago del SERVIU a la constructora durante la obra, hasta 2 por mes, contra avance certificado por la FTO o boleta. En el FSEV hace las veces del estado de pago. Fuente: DS 49 art. 69.
+- **Boleta de cumplimiento (fiel, oportuno y total)**: 2,5 % del contrato. Cubre también sueldos y cotizaciones; vence al término de obras + 30 días como mínimo. Fuente: DS 49 art. 30.
+- **Boleta de buen comportamiento**: 2,5 % del contrato, por al menos 1 año desde la recepción definitiva DOM. Se cobra si no se resuelven los reclamos. Fuente: DS 49 art. 30.
+- **Retención del 5 %**: con recepción DOM se paga hasta el 95 % de los subsidios. El 5 % se libera contra boleta por igual monto. Fuente: DS 49 art. 70.
+- **FTO (Fiscalización Técnica de Obras)**: supervisión del SERVIU, con profesionales propios o externos inscritos en el Registro de Consultores. Certifica el avance para los giros y emite el informe final con la liquidación. Fuente: DS 49 arts. 56, 67 y 69; Res. Ex. 490/2023.
+- **ITO SERVIU / administrador de contrato**: inspección de las obras que contrata el propio SERVIU (DS 236, DS 49/2022). Registra todo en el libro de obras. Fuente: CGR Antofagasta IF 746/2024.
+- **MITO**: Manual de Inspección Técnica de Obras, DS 85/2007 (V. y U.). Lo exige el ITC, con programa de ensayos. Fuente: Res. Ex. 764/2026; ITC.
+- **ITC**: Itemizado Técnico de Construcción del FSEV (Res. Ex. 6.624/2016, texto Res. Ex. 7.713/2017, modificada por la Res. Ex. 557/2025). Fija los requisitos mínimos por partida, no los precios. Fuente: LeyChile.
+- **ITC regional**: itemizado propuesto por el SERVIU y aprobado por la SEREMI para adaptar el nacional a la región. Fuente: DS 49 art. 44.
+- **Cuadro Normativo y Tabla de Espacios y Usos Mínimos para el Mobiliario**: Res. Ex. 6.625/2016. Fija dimensiones y mobiliario mínimo por recinto. Fuente: Res. Ex. 764/2026.
+- **Recinto conformado**: recinto cerrado por paramentos de piso a cielo, con piso, cielo, puertas y ventanas. Fuente: DS 49 art. 43.
+- **Registro de Contratistas MINVU (DS 127)**: registro nacional por rubros (A1 viviendas, A2, B1-B3, C1-C3) y categorías 1.ª a 4.ª según capital, experiencia y monto máximo por obra. Caduca a los 6 años. Fuente: DS 127 arts. 6, 15 y 29.
+- **Registro de Constructores de Viviendas Sociales, Modalidad Privada (DS 63)**: registro con categorías por UF de subsidios cobrados (60.000, 15.000, 2.500 y 0). La 4.ª tiene una CMC de 6.600 UF. Fuente: folleto MINVU 2017.
+- **CMC (capacidad máxima de contratación)**: tope de obra simultánea de la 4.ª categoría del DS 63. Se recupera con recepciones finales DOM. Fuente: folleto MINVU 2017.
+- **Registro de Consultores (DS 135/1978)**: registro donde se inscriben, entre otros, los FTO externos. Fuente: Res. Ex. 764/2026.
+- **DITEC**: División Técnica de Estudio y Fomento Habitacional del MINVU. Administra los registros técnicos y el índice de postventa. Fuente: Res. Ex. 764/2026.
+- **Índice de postventa**: Índice de Desempeño de Empresas Constructoras en Etapa de Postventa (Res. Ex. 764/2026). Es trimestral y mide 4 categorías de falla. Fuente: Diario Oficial 29-may-2026.
+- **Supervisor Técnico de Obras (DS 19)**: profesional que designa el SERVIU por orden de servicio para verificar el avance mensual en proyectos de integración social. Fuente: Res. Ex. 764/2026.
+- **Recontratación**: nuevo contrato con otra constructora tras el término anticipado. El SERVIU puede sumar hasta 5 % del monto contratado. Fuente: DS 49 art. 29.
+- **Confirming SERVIU-BancoEstado**: mecanismo de 2025 en que el banco adelanta el pago a las constructoras y el SERVIU paga con el presupuesto del año siguiente. Fuente: Cooperativa 3-oct-2025 (T2).
+- **Termofusión PP-R**: unión por calor de tuberías de polipropileno. Desde la Res. Ex. 557/2025 solo la puede ejecutar mano de obra certificada por OTEC/Sence y según la ficha del fabricante. Fuente: ITC 4.1.1.

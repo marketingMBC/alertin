@@ -1,0 +1,14 @@
+# Glosario · CEV y eficiencia energética en subsidios MINVU
+- **DS 27 (Mejoramiento de Viviendas y Barrios)**: programa MINVU de 2016 que reemplazó al PPPF (DS 255); su capítulo cuarto financia acondicionamiento térmico, solar térmico y fotovoltaico en viviendas existentes. DS 27 (V. y U.) 2016.
+- **Capítulo IV / «térmico»**: forma corta en terreno de los Proyectos de Eficiencia Energética e Hídrica del DS 27; se abre por llamados anuales en condiciones especiales. Res. Ex. 1.048/2026.
+- **PPPF**: Programa de Protección del Patrimonio Familiar (DS 255/2006), antecesor del DS 27; quien recibió térmico PPPF hasta 2009 puede volver a postular. Página MINVU llamado 2026.
+- **Térmico Regular / Térmico PDA**: las dos líneas del subsidio térmico; PDA = comunas con Plan de Descontaminación Atmosférica, donde mandan las exigencias del PDA. Res. Ex. 1.048/2026.
+- **Informe Técnico (Survey123)**: diagnóstico de la vivienda que la EP levanta en terreno con la app Survey123 de ESRI, con coordenadas; reemplazó al Diagnóstico Técnico Constructivo. Instructivo IT cap. IV 2026.
+- **Incremento por vulnerabilidad (art. 99)**: UF adicionales del DS 27 para hogares hasta el 70 % del RSH cuando hay que corregir deficiencias para cumplir el estándar. DS 27 art. 99; Res. Ex. 1.048 resuelvo 5.5.
+- **Incremento por regularización**: UF para legalizar ampliaciones que toca el proyecto; se paga solo contra la resolución DOM. Res. Ex. 1.048 resuelvo 5.2.
+- **Ficha PDA MINVU**: solución constructiva tipo de muro, techo o piso por PDA (Talca, Concepción, Chillán, Valdivia, Coyhaique, Osorno para hermeticidad) que sirve para acreditar el estándar. Res. Ex. 1.048 Anexo 3.
+- **Informe Final (DS 27)**: documento de la EP o fiscalizador visado por el SERVIU, con archivo fotográfico, que habilita el cobro del subsidio. DS 27 art. 52.
+- **Higrostato**: control que enciende el extractor según humedad relativa; el DS 27 lo exige regulado al 65 % HR en baño y cocina. Res. Ex. 1.048 Anexo 2.
+- **TE1 / TE4 / TC6**: declaraciones SEC de instalación eléctrica, de generación (fotovoltaico) y de gas; el SERVIU las pide para recibir obras solares. Res. Ex. 1.048 resuelvos 7.7 y 12.
+- **Sello Verde**: certificado de instalación de gas conforme; condición de recepción en SST con calefont a gas. Res. Ex. 1.048 resuelvo 7.7.
+- **Calificación (del SERVIU)**: etapa de revisión en la que el SERVIU aprueba o rechaza un proyecto postulado; no es la Calificación Energética (CEV). DS 27 y Res. Ex. 1.048 resuelvo 14.5.

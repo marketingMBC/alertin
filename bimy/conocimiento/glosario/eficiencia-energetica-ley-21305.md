@@ -1,0 +1,32 @@
+# Glosario · Ley 21.305 de eficiencia energética, CEV y reglamentación térmica en obra
+Fuente base: Ley 21.305 (LeyChile idLey 21305); DS 5/2022 MINVU (DO 5-oct-2024); DS 15 MINVU (DO 27-may-2024, OGUC 4.1.10); Res. Ex. 1.339/2025 MINVU; calificacionenergetica.cl. Consultado 27-nov-2026.
+
+- **CEV (Calificación Energética de Viviendas)**: procedimiento del MINVU que evalúa la vivienda construida y entrega una etiqueta y un informe de calificación; obligatoria para recepción definitiva de viviendas de constructoras e inmobiliarias con permiso ingresado desde oct-2025; vale 10 años. DS 5/2022 art. 3-4.
+- **Precalificación energética**: evaluación del proyecto de arquitectura (antes de construir); etiqueta e informe transitorios que valen hasta la calificación y son los que van en la publicidad previa a la recepción. Ley 21.305 art. 3; DS 5 art. 5.
+- **Etiqueta provisoria**: la que se obtiene si la precalificación se pide antes del permiso de edificación; vale hasta obtenerlo. DS 5 art. 5.
+- **Etiqueta de eficiencia energética**: gráfico con la letra de la vivienda (A+ a G) según su % de ahorro de demanda frente a una vivienda de referencia que cumple el mínimo térmico. calificacionenergetica.cl.
+- **Vivienda de referencia (vivienda base)**: vivienda igual en diseño a la evaluada pero que cumple solo las exigencias mínimas de la reglamentación térmica; contra ella se mide el ahorro. calificacionenergetica.cl.
+- **Demanda de energía**: energía que necesita la vivienda para calefacción, enfriamiento e iluminación en condiciones estándar de uso, en kWh/m² año; no es el consumo real del habitante. DS 5 art. 17; calificacionenergetica.cl.
+- **Evaluador energético**: profesional acreditado por el MINVU (llamados anuales, prueba de conocimientos y convenio) que hace la precalificación y calificación; responde personalmente por la información cargada. Ley 21.305 art. 4; Res. Ex. 178/2026.
+- **Evaluador energético interno**: funcionario de MINVU, SEREMI o SERVIU habilitado para evaluar vivienda social. DS 5 art. 3.
+- **Fiscalizador CEV**: evaluador interno que audita evaluaciones de otros evaluadores. DS 5 art. 3 y 10.
+- **Mandante (CEV)**: propietario de la vivienda o del proyecto (en obra nueva, la inmobiliaria) que contrata al evaluador y firma declaración jurada simple de veracidad. DS 5 art. 8.
+- **Registro Nacional de Evaluadores Energéticos (RNEE)**: registro público del MINVU creado por la ley para quienes pueden calificar; las infracciones se sancionan con suspensión y multas de hasta 20 UTA. Ley 21.305 art. 4.
+- **Información básica comercial**: categoría de la Ley 19.496 del consumidor; la etiqueta y el informe CEV lo son y se entregan al comprador o promitente comprador. Ley 21.305 art. 3 inc. 4.
+- **Manual Técnico CEV**: metodología de cálculo de la CEV aprobada por Res. Ex. 1.339/2025; reemplaza al manual de 2019 desde el 31-dic-2026. DO 8-oct-2025.
+- **CCGE (Consumidor con Capacidad de Gestión de Energía)**: empresa con consumo ≥ 50 Tcal/año que debe tener un Sistema de Gestión de Energía y reportar. Ley 21.305 art. 2.
+- **RT / «la térmica»**: forma de obra de llamar a la reglamentación térmica del art. 4.1.10 OGUC; «la térmica nueva» es el texto del DS 15, vigente desde el 28-nov-2025. MINVU nov-2025.
+- **Zona térmica A-I**: las 9 zonas climáticas de la reglamentación nueva (antes 1-7), definidas en los planos de NCh 1079; fijan U, R100 e infiltración exigidos. DS 15.
+- **Envolvente térmica**: techumbre, muros perimetrales, piso ventilado, puertas y ventanas que separan recintos acondicionados del exterior o de recintos no acondicionados. OGUC 4.1.10.
+- **Transmitancia térmica (U)**: flujo de calor a través de un elemento por m² y por grado de diferencia, en W/m²K; la norma fija U máxima por zona. OGUC 4.1.10 Tabla 1.
+- **R100**: resistencia térmica del aislante multiplicada por 100 (m²K/W × 100), tal como viene rotulado según NCh 2251; la norma fija R100 mínimo. OGUC 4.1.10 Tabla 2 y 6.
+- **Puente térmico**: zona de la envolvente donde la resistencia térmica baja por un elemento estructural o por la geometría (canto de losa, viga, dintel, encuentro muro-losa); debe entrar en el análisis de condensación. DS 15 definiciones y num. 1 B.
+- **Condensación superficial / intersticial**: agua que aparece en la cara interior del muro (superficial) o dentro del complejo (intersticial) cuando la temperatura baja del punto de rocío; se verifica con NCh 1973. OGUC 4.1.10 num. 1 B.
+- **Infiltración de aire**: entrada no controlada de aire por rendijas de la envolvente por diferencia de presión; se limita por clase a 50 Pa según provincia. DS 15 definiciones y Tabla 7.
+- **Ensayo de hermeticidad / blower door / puerta ventiladora**: ensayo en terreno NCh 3295 que presuriza la vivienda para medir sus infiltraciones; exigido con la obra terminada sobre muestra por lote. OGUC 4.1.10 num. 1 C.
+- **ach / renovaciones por hora a 50 Pa (n50)**: unidad de la clase de infiltración: volúmenes de aire de la vivienda que se renuevan por hora con 50 Pa de diferencia (Santiago 5,00). OGUC 4.1.10 Tabla 7.
+- **Clase de permeabilidad al aire**: clasificación de ventanas y puertas según su paso de aire a 100 Pa (clase 1, 2 o 3 según zona), acreditada con NCh 3296/3297. OGUC 4.1.10 Tabla 9.
+- **Partida de sellos**: ítem de EETT con los sellos de marcos, uniones, pasadas de instalaciones y soleras; alternativa al ensayo solo en lotes ≤ 10 sin ensayadores en la región. OGUC 4.1.10 num. 1 C.
+- **Aislación de sobrecimiento**: aislante por el exterior del sobrecimiento, desde el piso terminado hasta el hombro de la fundación o 30 cm bajo terreno; exigencia nueva del DS 15. OGUC 4.1.10 num. 1 A.6.
+- **Listado Oficial de Soluciones Constructivas para Acondicionamiento Térmico**: catálogo MINVU de soluciones ya acreditadas que se pueden citar en EETT en vez de ensayo o memoria. OGUC 4.1.10.
+- **Informe de Precalificación Energética (como vía térmica)**: alternativa, solo para vivienda, para acreditar las exigencias de envolvente mostrando una demanda menor o igual al valor que fije el MINVU (rige ~27-may-2027); no reemplaza condensación, infiltración ni ventilación. DS 15, OGUC 4.1.10 inc. 5 y art. 2.º transitorio.

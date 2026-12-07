@@ -1,0 +1,26 @@
+# Glosario · Ruido de obras (DS 38/2011, DS 14/2024, ordenanzas, DS 594)
+
+- **Receptor**: persona que habita, reside o permanece en un recinto (casa o lugar de trabajo) expuesta al ruido de una fuente externa. El ruido de la obra se mide en su propiedad. DS 38/2011 MMA art. 6 n.º 19.
+- **Fuente emisora de ruido / fuente fija**: actividad que emite ruido hacia la comunidad. Las faenas constructivas lo son por definición (DS 38 art. 6 n.º 13). En el DS 14/2024, «fuente fija» incluye los vehículos que operan dentro de la obra (art. 3).
+- **Faenas constructivas**: construcción, reparación, modificación, alteración, reconstrucción o demolición; el DS 14 agrega las excavaciones. DS 38 art. 6 n.º 12; DS 14 art. 4 n).
+- **NPC (nivel de presión sonora corregido)**: el valor en dB(A) que se compara con el límite, después de aplicar las correcciones de la norma (fondo, ventana). DS 38 arts. 6 n.º 16 y 18.
+- **NPSeq / Leq**: nivel continuo equivalente; nivel constante con la misma energía que el ruido medido en el intervalo. DS 38 art. 6 n.º 15; DS 594 art. 73.
+- **NPSmáx / NPSmín**: nivel más alto y más bajo registrados con respuesta lenta. En el DS 38 se usa «NPSmáx − 5» para calcular el NPC; en el DS 14, «NPSmáx − NPSeq» para la corrección impulsiva nocturna.
+- **dB(A) lento**: decibeles con filtro de ponderación A y respuesta temporal lenta (1 s). DS 38 art. 6 n.º 7 y 21.
+- **dB(C) peak**: nivel peak con ponderación C; se usa para el ruido impulsivo ocupacional (golpes, clavadoras). DS 594 art. 78.
+- **Zona I a IV**: clasificación según los usos de suelo del Plan Regulador en la ubicación del receptor. Zona I residencial exclusiva (55/45 dB(A)); Zona IV solo productiva o infraestructura (70/70). DS 38 art. 6 n.º 28-31 y art. 7.
+- **Ruido de fondo / ruido residual (NRR)**: ruido presente sin la fuente. Si la diferencia con la fuente es menor que 3 dB, la medición es nula. DS 38 art. 19; DS 14 arts. 19-20.
+- **Medición nula**: la fuente no se distingue del fondo. Si los valores sin corregir están bajo el límite, la fuente cumple. DS 38 art. 19 f; DS 14 art. 20 b.
+- **Sonómetro integrador-promediador clase 1 o 2**: instrumento exigido para medir legalmente (IEC 61672-1), con calibrador IEC 60942 y certificado de calibración del ISP. Un sensor IoT sirve como alerta, no como prueba normativa. DS 38 arts. 11-12.
+- **SMA**: Superintendencia del Medio Ambiente. Fiscaliza la norma de ruido y sanciona con multas de hasta 10.000 UTA. LOSMA art. 39.
+- **Programa de Cumplimiento (PdC)**: compromiso de acciones que el infractor presenta a la SMA en un procedimiento sancionatorio para corregir la infracción. La SMA tiene una guía de 2025 para ruido (referida en la Res. Ex. SMA 2.163/2026).
+- **Plan de Condiciones de Operación**: documento voluntario de la obra con fuentes, horarios, receptores, cronograma de etapas ruidosas, medidas de control y gestión y seguimiento de denuncias. Res. Ex. SMA 2.163/2026, por mandato del DS 14 art. 21.
+- **Programa de trabajo (OGUC)**: documento que el constructor entrega a la DOM antes de iniciar la obra con horarios, equipos ruidosos con su horario de uso, medidas y responsable. OGUC art. 5.8.3 n.º 4.
+- **Pantalla o biombo acústico**: panel móvil junto a la fuente (martillo, piloteo). En Ñuñoa se exige con densidad ≥ 10 kg/m² y absorción NRC ≥ 0,6 en la cara interior. Ord. 45 Ñuñoa art. 147.
+- **Encierro o semiencierro acústico**: cerramiento total o parcial (muros y techo) de una faena ruidosa, como el taller de corte, la bomba de hormigón o el camión hormigonero. Ord. 45 Ñuñoa arts. 148-149.
+- **Chute de escombros**: ducto de bajada de escombros. La OGUC lo exige cerrado desde más de 3 m (art. 5.8.5); Ñuñoa lo pide no metálico para reducir el ruido (art. 150).
+- **Dosis de ruido diaria (D)**: suma de los cocientes entre el tiempo expuesto y el tiempo permitido para cada nivel ≥ 80 dB(A); debe ser ≤ 1 (100 %). DS 594 art. 76.
+- **PREXOR**: Protocolo de Exposición Ocupacional a Ruido de MINSAL (Norma Técnica 156, D.E. 1.052/2013). Fija la vigilancia auditiva con nivel de acción de 82 dB(A) y audiometrías cada 3, 2 o 1 año, o cada 6 meses con ruido impulsivo.
+- **Nivel de acción**: 82 dB(A) (dosis del 50 %) o 135 dB(C) peak para ruido impulsivo. Desde ahí el trabajador entra a vigilancia y la empresa debe aplicar medidas de control. PREXOR.
+- **HSNL**: hipoacusia sensorioneural laboral, pérdida auditiva por exposición a ruido en el trabajo. PREXOR.
+- **JPL**: Juzgado de Policía Local. Aplica las multas de las ordenanzas municipales (en UTM), a partir de la denuncia de un inspector municipal o de Carabineros.

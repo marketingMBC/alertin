@@ -1,0 +1,27 @@
+# Glosario · Velocidad de venta e indicadores inmobiliarios
+
+- **velocidad de venta**: unidades (o UF) vendidas por mes en un proyecto o mercado; la CChC la publica como meses para agotar oferta. Fuente: CChC INI 2T 2026.
+- **meses para agotar oferta (MAO)**: oferta disponible al cierre / venta mensual promedio del trimestre (bruta, en la CChC). Equilibrio CChC 14-19 meses. Fuente: CChC INI 2T 2026 p. 5.
+- **absorción (tasa de absorción)**: ventas del mes / oferta disponible, en %; inverso de los MAO (3,9 % ≈ 26 meses). Fuente: Memoria Socovesa 2025.
+- **oferta disponible / stock**: unidades a la venta sin promesa, en blanco, en verde o terminadas. Fuente: CChC.
+- **en blanco**: proyecto que se vende antes de iniciar obra (con permiso). Fuente: CChC 3T 2026.
+- **en verde**: proyecto que se vende con la obra en ejecución. Fuente: CChC 3T 2026.
+- **terminado / entrega inmediata**: unidad con recepción municipal, lista para escriturar. Fuente: CChC; EEFF Socovesa.
+- **promesa (bruta)**: contrato de promesa de compraventa firmado en el período; base de la «venta bruta» CChC. Fuente: CChC.
+- **desistimiento**: promesa que se resuelve sin escriturar (comprador sin crédito, tasación baja, arrepentimiento); tasa = desistidas / brutas. Fuente: EEFF Socovesa 30-sep-2026.
+- **venta neta / cierre neto**: promesas brutas menos desistimientos. Fuente: EEFF Socovesa; Toctoc.
+- **saldo vendido por facturar (backlog)**: promesas vigentes aún no escrituradas, en UF. Fuente: EEFF Socovesa.
+- **escrituración**: firma de la escritura de compraventa; momento en que se reconoce el ingreso (IFRS 15). Fuente: EEFF Socovesa nota 2.17.
+- **preventa (exigida por la banca)**: promesas mínimas que el banco pide antes de girar el crédito de construcción; umbral no publicado. Fuente: Memoria Socovesa 2025 [umbral I].
+- **lanzamiento**: puesta en venta de un proyecto o etapa, medido en venta potencial (MUF) y unidades. Fuente: EEFF Socovesa.
+- **venta potencial**: valor total en UF de las unidades de un proyecto o etapa lanzada. Fuente: EEFF Socovesa.
+- **precio UF/m²**: precio de promesa o lista sin estacionamiento ni bodega / superficie útil OGUC (interior + 50 % terraza, logia 100 %). Fuente: CChC INI Anexo C.
+- **IRPV**: Índice Real de Precios de Vivienda de la CChC (variación real, sin subsidios). Fuente: CChC 3T 2026.
+- **margen bruto**: (ingresos − costo de venta) / ingresos; en inmobiliario, sobre unidades escrituradas. Fuente: EEFF Socovesa.
+- **tasa de capitalización de intereses**: porción del gasto financiero que se activa al costo de la obra en ejecución. Fuente: EEFF Socovesa.
+- **rotación de inventario**: costo de venta 12 meses / (inventario corriente − terrenos). Fuente: EEFF Socovesa.
+- **permanencia de inventario**: días del período / rotación; Socovesa 428 días a sep-2026. Fuente: EEFF Socovesa.
+- **valor neto realizable (VNR)**: precio estimado de venta menos costos para terminar y vender; si es menor que el costo se castiga el inventario. Fuente: EEFF Socovesa nota 2.
+- **TIR del proyecto**: tasa que hace cero el VAN de los flujos mensuales del proyecto; calcular con fechas reales (XIRR). Fuente: [I] oficio, sin benchmark público.
+- **múltiplo de capital**: flujos devueltos al inversionista / capital aportado. Fuente: [I] oficio.
+- **equilibrios inmobiliarios**: tablero de gestión de una inmobiliaria (promesas netas, oferta promedio, terminadas, MAO, lanzamientos, backlog). Fuente: Memoria Socovesa 2025.

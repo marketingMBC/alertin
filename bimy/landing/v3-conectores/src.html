@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es-CL" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BIMY · conectores</title>
+<meta name="description" content="Conectores de BIMY, el agente de obra de Meta Build City: cómo se conecta con el software que tu obra ya usa. En desarrollo para el Hack CChC; los primeros son Metabuild BIM, IFC/BCF y Calidad Cloud.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* VOICE  página de conectores · BIMY de Meta Build City · para constructoras chilenas; honesta: en desarrollo, nada «integrado»
+   IDEA   BIMY al centro y el software de la obra en órbita; cada conector es una línea de luz con su estilo (en vivo, por archivo, por acuerdo)
+   COLOUR negro Metabuild BIM, ámbar #FFB551 = BIMY y «en vivo», arena #FFD99E = «por archivo», naranja fuerte #FF7A34 = «por acuerdo» y aprobación
+   TYPE   Montserrat 800-900 titulares, 400-600 texto
+   MOTION three.js r181 por CDN; un renderer, una escena activa, pausa fuera de vista; prefers-reduced-motion = cuadros fijos
+   DATOS  research/08-mapa-contech-integraciones.md (27-nov-2026): APIs verificadas por proveedor; monogramas, no logos */
+:root{
+  color-scheme:dark;
+  --bg:#0a0908;--bg2:#13110e;--bg3:#1a1713;--ink:#ffffff;--mut:#bdb3a5;--dim:#8a8073;
+  --amb:#FFB551;--or:#FE9A48;--sand:#FFD99E;--hot:#FF7A34;
+  --line:rgba(255,217,158,.14);--line2:rgba(255,217,158,.28);
+  --glass:rgba(16,14,11,.84);--on-amb:#140b02;
+  --r:14px;--pad:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:clamp(40px,5.8vw,86px);font-weight:900}
+h2{font-size:clamp(28px,3.6vw,50px);font-weight:800;max-width:18ch;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:60ch}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:14px}
+.kick:before{content:"";width:22px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:1.5px solid var(--or);white-space:nowrap;cursor:pointer;background:none;color:inherit;pointer-events:auto;transition:background .2s,color .2s,border-color .2s}
+.btn.fill{background:var(--or);color:var(--on-amb)}
+.btn.fill:hover{background:var(--amb)}
+.btn.line:hover{background:rgba(254,154,72,.12)}
+.btn:focus-visible,.flt button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.av{border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 2px var(--amb)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#gl{position:fixed;inset:0;width:100%;height:100lvh;display:block;z-index:0;transition:opacity .25s}
+.load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;color:var(--mut);font-weight:600;font-size:14px;transition:opacity .8s;pointer-events:none}
+.load.gone{opacity:0}
+
+nav.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 12px) max(var(--pad),env(safe-area-inset-right,0px)) 12px max(var(--pad),env(safe-area-inset-left,0px));background:linear-gradient(to bottom,rgba(10,9,8,.88),rgba(10,9,8,.55));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--mut);line-height:1.1}
+.links{display:flex;gap:22px;font-weight:600;font-size:14px}
+.links a{text-decoration:none;color:var(--mut)}
+.links a:hover{color:var(--amb)}
+
+/* escenas 3D */
+.sc{position:relative;z-index:2}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;pointer-events:none}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(10,9,8,.92) 0%,rgba(10,9,8,.55) 30%,transparent 54%)}
+.hero .veil{background:linear-gradient(to right,rgba(10,9,8,.9) 0%,rgba(10,9,8,.45) 32%,transparent 58%),linear-gradient(to top,rgba(10,9,8,.92) 0%,transparent 30%)}
+.hcopy{position:absolute;z-index:3;left:max(var(--pad),env(safe-area-inset-left,0px));bottom:clamp(40px,9vh,100px);max-width:min(620px,46vw);pointer-events:auto;transition:opacity .3s}
+.hcopy p{font-size:clamp(17px,1.35vw,19.5px);color:#ece4d8;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sand);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;margin-bottom:16px;background:rgba(16,14,11,.7)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--amb);animation:live 1.8s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,181,81,.6)}70%{box-shadow:0 0 0 9px rgba(255,181,81,0)}100%{box-shadow:0 0 0 0 rgba(255,181,81,0)}}
+.copy{position:absolute;z-index:3;left:max(var(--pad),env(safe-area-inset-left,0px));top:50%;transform:translateY(-44%);width:min(450px,40vw);pointer-events:auto;transition:opacity .3s}
+.cards{position:relative;min-height:250px}
+.card{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;border-left:3px solid var(--amb);padding:4px 0 4px 18px}
+.card.on{opacity:1;transform:none}
+.card .n{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--amb);text-transform:uppercase}
+.card .n svg{flex:none}
+.card h3{font-size:clamp(21px,2vw,29px);font-weight:800;margin:6px 0 10px}
+.card p{color:#e6ded2;font-size:16px}
+.card.c1{border-color:var(--sand)}.card.c1 .n{color:var(--sand)}
+.card.c2{border-color:var(--hot)}.card.c2 .n{color:var(--hot)}
+.card.c3{border-color:var(--or)}.card.c3 .n{color:var(--or)}
+.dots{display:flex;gap:8px;margin-top:18px}
+.dots i{height:4px;flex:1;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
+.dots i b{position:absolute;inset:0;background:var(--amb);transform-origin:left;transform:scaleX(0)}
+.legend{position:absolute;z-index:3;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:clamp(28px,6vh,60px);display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:700;opacity:0;transition:opacity .4s}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend span{color:var(--dim);font-weight:600}
+
+/* lista estilo Instinct */
+.lst{position:relative;z-index:2;background:linear-gradient(180deg,var(--bg) 0%,#0f0c09 100%);padding:clamp(90px,11vw,150px) var(--pad) clamp(70px,8vw,110px);border-top:1px solid var(--line)}
+.lst .wrap{max-width:1080px;margin:0 auto}
+.lst h2{max-width:20ch}
+.lst .lead{color:var(--mut);font-size:17.5px}
+.note{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(255,181,81,.35);background:rgba(255,181,81,.06);border-radius:12px;padding:14px 18px;margin:26px 0 30px;font-size:15px;line-height:1.5;max-width:780px}
+.note i{flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--amb);animation:live 1.8s infinite}
+.note b{color:var(--amb)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.flt button{font:700 13.5px Montserrat,sans-serif;color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.flt button[aria-pressed="true"]{color:var(--on-amb);background:var(--sand);border-color:var(--sand)}
+.flt button em{font-style:normal;opacity:.7;font-weight:600}
+.rows{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f0d0b;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 150px 160px;grid-template-areas:"i m k b";gap:6px 20px;align-items:center;padding:18px 22px;border-top:1px solid var(--line);transition:background .2s}
+.row:first-child{border-top:0}
+.row:hover{background:rgba(255,217,158,.035)}
+.row[hidden]{display:none}
+.ico{grid-area:i;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:-.03em;background:#1c1814;border:1.5px solid var(--line2);color:#f4ece0}
+.ico.k-api{border-color:rgba(255,181,81,.55)}
+.ico.k-file{border-color:rgba(255,217,158,.5)}
+.ico.k-deal{border-color:rgba(255,122,52,.55)}
+.ico.home{background:var(--amb);color:var(--on-amb);border-color:var(--amb)}
+.ico.sm{font-size:14px}
+.main{grid-area:m}
+.nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:800;font-size:17px;line-height:1.3}
+.nm small{font-weight:600;color:var(--dim);font-size:13px}
+.st{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:2px 9px;align-self:center}
+.st.first{background:var(--amb);color:var(--on-amb)}
+.st.road{color:var(--dim);border:1px solid var(--line2)}
+.rd{color:var(--mut);font-size:14.5px;margin:4px 0 0;max-width:62ch;line-height:1.5}
+.rd b{color:#e6ded2;font-weight:700}
+.kind{grid-area:k;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.kind.api{color:var(--amb)}.kind.file{color:var(--sand)}.kind.deal{color:var(--hot)}
+.kind small{display:block;font-size:10.5px;letter-spacing:.04em;color:var(--dim);font-weight:700}
+.row .btn{grid-area:b;justify-self:end;min-height:40px;padding:0 18px;font-size:14px;min-width:138px}
+.row .btn.line{border-color:var(--line2)}
+.row .btn.line:hover{border-color:var(--or)}
+.fine{margin-top:16px;font-size:13px;color:var(--dim);max-width:none}
+
+/* cómo funciona */
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.flow span{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.flow span.on{color:var(--on-amb);background:var(--amb);border-color:var(--amb)}
+
+/* contacto estilo Instinct */
+.talk{position:relative;z-index:2;background:var(--bg2);padding:clamp(80px,10vw,140px) var(--pad);border-top:1px solid var(--line);overflow:hidden}
+.talk .wrap{max-width:1080px;margin:0 auto}
+.talk .head{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.talk .head img{width:88px;height:88px;flex:none}
+.talk .head h2{margin:0 0 6px}
+.talk .head p{margin:0;color:var(--mut)}
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ch{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:24px;min-height:260px;transition:border-color .2s,transform .2s}
+.ch:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ch .ci{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#1c1814;border:1.5px solid var(--line2)}
+.ch .ci svg{width:24px;height:24px}
+.ch h3{font-size:21px;font-weight:800;margin:6px 0 0}
+.ch .big{font-size:34px;font-weight:900;letter-spacing:-.02em;color:var(--amb);line-height:1}
+.ch p{color:var(--mut);font-size:15px;margin:0}
+.ch .btn{margin-top:auto;align-self:flex-start;min-height:42px;font-size:14px}
+.ch .tagline{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+footer{position:relative;z-index:2;background:var(--bg);font-size:13.5px;color:var(--mut);padding:28px var(--pad);border-top:1px solid var(--line)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px}
+footer a{color:var(--sand)}
+
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:860px){
+  .veil{background:linear-gradient(to top,rgba(10,9,8,.97) 0%,rgba(10,9,8,.9) 36%,transparent 62%)}
+  .hero .veil{background:linear-gradient(to top,rgba(10,9,8,.97) 0%,rgba(10,9,8,.88) 38%,transparent 64%)}
+  .copy{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .copy h2{font-size:24px;margin-bottom:10px}
+  .copy .kick{margin-bottom:8px}
+  .cards{min-height:190px}
+  .card h3{font-size:20px;margin:4px 0 6px}
+  .card p{font-size:14px}
+  .hcopy{left:0;right:0;bottom:0;max-width:none;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 22px)}
+  .hcopy h1{font-size:36px}
+  .hcopy p{font-size:15px}
+  .legend{display:none}
+  .flow{display:none}
+  .row{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"i m" "i k" "i b";padding:16px;gap:8px 14px;align-items:start}
+  .ico{width:44px;height:44px;border-radius:12px;font-size:15px}
+  .ico.sm{font-size:12px}
+  .row .btn{justify-self:start;min-width:0}
+  .nm{font-size:16px}
+  .rd{font-size:14px}
+  .chan{grid-template-columns:minmax(0,1fr)}
+  .ch{min-height:0}
+  .talk .head{flex-direction:column;align-items:flex-start;gap:14px}
+  .talk .head img{width:64px;height:64px}
+}
+@media(max-width:560px){nav .btn{display:none}}
+
+/* movimiento reducido o sin 3D: todo visible, sin sticky */
+.rm .sc{height:auto!important}
+.rm .stick{position:relative;height:auto;min-height:100svh;overflow:visible}
+.rm .hcopy{position:relative;left:auto;bottom:auto;max-width:min(620px,92vw);padding:130px 0 20px;margin-left:var(--pad);opacity:1!important}
+.rm .copy{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;width:min(520px,92vw);margin-left:var(--pad);padding:40px 0 70px;opacity:1!important}
+.rm .cards{min-height:0}
+.rm .card{position:relative;opacity:1;transform:none;margin-bottom:22px;background:rgba(10,9,8,.62)}
+.rm .dots,.rm .legend{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill i,.note i{animation:none}.card,.ch{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="load" id="load">Conectando a BIMY…</div>
+
+<nav class="top"><div class="in">
+  <a class="brand" href="#top"><img class="av" data-av="1" alt=""><span>BIMY<small>Metabuild BIM</small></span></a>
+  <div class="links"><a href="#top">Órbita</a><a href="#conectores">Conectores</a><a href="#como">Cómo funciona</a><a href="#contacto">Habla con BIMY</a></div>
+  <a class="btn fill" href="#conectores">Ver conectores</a>
+</div></nav>
+
+<!-- 1 · ÓRBITA -->
+<header class="sc hero" id="top" data-s="orbit" style="height:620vh" aria-label="BIMY y el software de la obra en órbita">
+  <div class="stick">
+    <div class="veil"></div>
+    <div class="hcopy" id="hcopy">
+      <div class="pill"><i aria-hidden="true"></i>Conectores en desarrollo · Hack CChC 2026</div>
+      <h1>BIMY conversa con el software de tu obra</h1>
+      <p>Lee el modelo, la calidad, las compras y la asistencia desde donde ya están, y pregunta antes de escribir en cualquiera. Cada línea de luz es un conector: en vivo, por archivo o por acuerdo con el proveedor.</p>
+      <div class="ctas"><a class="btn fill" href="#conectores">Ver los conectores</a><a class="btn line" href="#como">Cómo funciona</a></div>
+    </div>
+    <div class="copy" id="ocopy" style="opacity:0">
+      <div class="kick">Tres formas de conectarse</div>
+      <h2>Cada línea dice cómo llega el dato</h2>
+      <div class="cards">
+        <div class="card"><div class="n"><svg width="34" height="8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFB551" stroke-width="3" stroke-linecap="round"/></svg>En vivo</div><h3>Por API, con la clave de tu constructora</h3><p>Donde el software publica su API, BIMY consulta directo y se entera cuando algo cambia: Metabuild BIM, Calidad Cloud, iConstruye, Autodesk, Procore, Dalux, Talana y GeoVictoria.</p></div>
+        <div class="card c1"><div class="n"><svg width="34" height="8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFD99E" stroke-width="3" stroke-dasharray="7 4"/></svg>Por archivo</div><h3>Con estándar abierto</h3><p>Un IFC de Revit o ArchiCAD, un NWC de Navisworks. BIMY lee el modelo y devuelve cada hallazgo como BCF, que abre cualquier visor openBIM.</p></div>
+        <div class="card c2"><div class="n"><svg width="34" height="8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="#FF7A34" stroke-width="3" stroke-dasharray="0.5 5" stroke-linecap="round"/></svg>Por acuerdo</div><h3>Cuando el proveedor abre la puerta</h3><p>Foco en Obra, iBuilder y Buk no tienen documentación pública que hayamos podido verificar. Se conectan cuando el proveedor y tu constructora lo acuerdan.</p></div>
+        <div class="card c3"><div class="n">Para el Hack CChC</div><h3>Los primeros tres</h3><p>Metabuild BIM, IFC/BCF y Calidad Cloud. El resto es hoja de ruta, y lo decimos así: ninguno está integrado todavía.</p></div>
+      </div>
+      <div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <div class="legend" id="legend" aria-hidden="true">
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFB551" stroke-width="3" stroke-linecap="round"/></svg>En vivo <span>API</span></div>
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFD99E" stroke-width="3" stroke-dasharray="7 4"/></svg>Por archivo <span>IFC · BCF · NWC</span></div>
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FF7A34" stroke-width="3" stroke-dasharray="0.5 5" stroke-linecap="round"/></svg>Por acuerdo <span>con el proveedor</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · LISTA -->
+<section class="lst" id="conectores" aria-labelledby="lst-h">
+  <div class="wrap">
+    <div class="kick">Conectores</div>
+    <h2 id="lst-h">Conecta BIMY a lo que tu obra ya usa</h2>
+    <p class="lead">Tu obra no cambia de sistema. BIMY lee lo que necesita para medir el avance, y cada conector se activa obra por obra con la clave de tu constructora.</p>
+    <div class="note" role="note"><i aria-hidden="true"></i><span><b>Conectores en desarrollo para el Hack CChC; los primeros: Metabuild BIM, IFC/BCF y Calidad Cloud.</b> Los demás están en hoja de ruta: sabemos cómo se conectarían porque revisamos su documentación pública, pero todavía no los hemos llamado.</span></div>
+    <div class="flt" role="group" aria-label="Filtrar por cómo se conecta">
+      <button type="button" data-f="all" aria-pressed="true">Todos <em id="nAll"></em></button>
+      <button type="button" data-f="api" aria-pressed="false">En vivo <em id="nApi"></em></button>
+      <button type="button" data-f="file" aria-pressed="false">Por archivo <em id="nFile"></em></button>
+      <button type="button" data-f="deal" aria-pressed="false">Por acuerdo <em id="nDeal"></em></button>
+    </div>
+    <div class="rows" id="rows"></div>
+    <p class="fine">Los botones abren una conversación con nuestro equipo: ningún conector se activa solo desde esta página. Las marcas pertenecen a sus dueños; los monogramas no son sus logos ni indican una alianza. Fuente: revisión de documentación pública de cada proveedor, 27-nov-2026.</p>
+  </div>
+</section>
+
+<!-- 3 · CÓMO FUNCIONA -->
+<section class="sc" id="como" data-s="gate" style="height:520vh" aria-label="Cómo funciona">
+  <div class="stick">
+    <div class="veil"></div>
+    <div class="copy">
+      <div class="kick">Cómo funciona</div>
+      <h2>Entre BIMY y tu software hay una pasarela</h2>
+      <div class="cards">
+        <div class="card"><div class="n">1 · Pregunta</div><h3>BIMY pide, nunca entra directo</h3><p>BIMY no guarda las llaves de tu software. Cada consulta pasa por una pasarela segura que sabe qué puede pedir y a quién.</p></div>
+        <div class="card c1"><div class="n">2 · Solo lectura</div><h3>Por defecto, solo lee</h3><p>Partidas, recepciones, el modelo, las horas por cuadrilla. Con lo que lee mide y compara; no puede cambiar nada en tu sistema.</p></div>
+        <div class="card c2"><div class="n">3 · Aprobación</div><h3>Para escribir, una persona dice «sí»</h3><p>Subir una observación o devolver un BCF queda en borrador hasta que lo aprueba el jefe de terreno o el administrador de obra.</p></div>
+        <div class="card c3"><div class="n">4 · Bitácora</div><h3>Todo queda anotado</h3><p>Quién pidió, qué dato, a qué software, cuándo y quién aprobó. Si algo no cuadra, se revisa la bitácora.</p></div>
+        <div class="card"><div class="n">5 · Enchufe estándar</div><h3>Un protocolo abierto de conectores</h3><p>Los conectores usan MCP, un protocolo abierto para conectar agentes con software. Sumar un sistema nuevo es agregar un conector, no rehacer a BIMY.</p></div>
+      </div>
+      <div class="flow" aria-hidden="true"><span>BIMY</span><span class="on">Pasarela</span><span>Tu software</span></div>
+      <div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CONTACTO -->
+<section class="talk" id="contacto" aria-labelledby="talk-h">
+  <div class="wrap">
+    <div class="head"><img class="av" data-av="1" alt="BIMY"><div><h2 id="talk-h">Habla con BIMY</h2><p>Por donde ya habla tu obra. Si tu constructora usa alguno de estos sistemas, cuéntanos cuál y armamos el conector con tu oficina técnica.</p></div></div>
+    <div class="chan">
+      <div class="ch">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB551" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="12" height="15" rx="2"/><path d="M15 7V2M9 12h6M9 16h6"/></svg></div>
+        <h3>Radio</h3>
+        <div class="big">Canal 7</div>
+        <p>En una obra con piloto, cambia tu radio al canal 7 y di «BIMY». Responde por el mismo canal y te manda el plano al WhatsApp.</p>
+        <div class="tagline">En obras con piloto</div>
+      </div>
+      <div class="ch">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD99E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 9.5c.3 2 2.4 4.2 4.6 4.6"/></svg></div>
+        <h3>WhatsApp</h3>
+        <p>Mándale una foto de la losa y te pregunta dónde es antes de anotarla. El número de BIMY se activa con el piloto de tu obra.</p>
+        <a class="btn fill" href="mailto:contacto@metabuildcity.com?subject=BIMY%20%C2%B7%20n%C3%BAmero%20de%20WhatsApp%20para%20mi%20obra">Pedir el número</a>
+      </div>
+      <div class="ch">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h3>Correo</h3>
+        <p>contacto@metabuildcity.com. Cuéntanos qué software usa tu obra y qué partidas quieres medir.</p>
+        <a class="btn line" href="mailto:contacto@metabuildcity.com?subject=BIMY%20%C2%B7%20conectores%20para%20mi%20obra">Escribir</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="in"><span>BIMY es un agente de Meta Build City · Funciona sobre Metabuild BIM</span><span>Santiago de Chile</span></div></footer>
+
+<script>
+window.AV1='data:image/webp;base64,__AV1__';
+window.AV2='data:image/webp;base64,__AV2__';
+document.querySelectorAll('[data-av="1"]').forEach(i=>i.src=AV1);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');
+/* Conectores: fuente research/08-mapa-contech-integraciones.md (27-nov-2026). k = cómo se conecta; first = los primeros del Hack */
+window.CONN=[
+ {n:'Metabuild BIM',sub:'La casa de BIMY',m:'MB',k:['api'],first:1,home:1,btn:'Conectar',kn:'API propia',
+  rd:'<b>Lee</b> el modelo IFC de la obra, las cantidades por partida, el programa y el itemizado.'},
+ {n:'Calidad Cloud',sub:'Calidad y hormigón',m:'CC',k:['api'],first:1,btn:'Conectar',kn:'Solo lectura',
+  rd:'<b>Lee</b> partidas, fichas y revisiones de calidad, recepción de unidades, guías y ensayos de hormigón, con la clave de tu constructora.'},
+ {n:'iConstruye',sub:'Compras y bodega',m:'iC',k:['api'],btn:'Conectar',kn:'Clave por empresa',
+  rd:'<b>Lee</b> recepciones, pedidos de materiales, órdenes de compra y facturas, para cruzar el material con el avance.'},
+ {n:'Autodesk',sub:'Revit · AutoCAD · Navisworks',m:'A',k:['api','file'],btn:'Conectar',kn:'y por archivo',
+  rd:'<b>Lee</b> observaciones, documentos y ubicaciones desde la nube de Autodesk; modelos de Revit, planos de AutoCAD y NWC de Navisworks por archivo.'},
+ {n:'Procore',sub:'Gestión de obra',m:'Pc',k:['api'],btn:'Conectar',kn:'Con avisos',
+  rd:'<b>Lee</b> observaciones, bitácoras diarias, RFI e inspecciones, y recibe un aviso cuando algo cambia.'},
+ {n:'Dalux',sub:'BIM en terreno',m:'Dx',k:['api'],btn:'Pedir acceso',kn:'Licencia empresa',
+  rd:'<b>Lee</b> observaciones y documentos de obra cuando tu constructora tiene licencia empresa de Dalux; los hallazgos vuelven por BCF.'},
+ {n:'Talana',sub:'Asistencia y turnos',m:'Ta',k:['api'],btn:'Conectar',kn:'Clave por empresa',
+  rd:'<b>Lee</b> turnos y reloj control para calcular horas por cuadrilla y partida. Solo totales por cuadrilla, nunca por persona.'},
+ {n:'GeoVictoria',sub:'Asistencia en obra',m:'GV',k:['api'],btn:'Conectar',kn:'Versión por confirmar',
+  rd:'<b>Lee</b> marcas de asistencia de las cuadrillas en obra, en totales por cuadrilla.'},
+ {n:'IFC · BCF',sub:'Estándar abierto',m:'IFC',k:['file'],first:1,btn:'Subir archivo',kn:'openBIM',
+  rd:'<b>Lee</b> modelos IFC de cualquier software y <b>devuelve</b> cada hallazgo como BCF, que abren Dalux, Trimble Connect, Catenda y Aconex.'},
+ {n:'ArchiCAD',sub:'Modelado BIM',m:'AC',k:['file'],btn:'Subir archivo',kn:'Exporta IFC',
+  rd:'<b>Lee</b> el modelo exportado a IFC, con sus elementos y cantidades.'},
+ {n:'Foco en Obra',sub:'Planificación y avance',m:'FO',k:['deal'],btn:'Pedir acceso',kn:'Sin docs públicas',
+  rd:'<b>Leería</b> avance, Last Planner, calidad y prevención. Se conecta por acuerdo con Foco en Obra.'},
+ {n:'iBuilder',sub:'Gestión de obra',m:'iB',k:['deal'],btn:'Pedir acceso',kn:'Por confirmar',
+  rd:'Qué datos expone está por confirmar con el proveedor. Se conecta por acuerdo.'},
+ {n:'Buk',sub:'Remuneraciones y asistencia',m:'Bk',k:['deal'],btn:'Pedir acceso',kn:'Confirmar con Buk',
+  rd:'<b>Leería</b> marcaciones, turnos e inasistencias, en totales por cuadrilla. Sin documentación oficial visible: se confirma con Buk.'}
+];
+(function(){
+  const KN={api:'En vivo',file:'Por archivo',deal:'Por acuerdo'};
+  const SV={api:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FFB551" stroke-width="3" stroke-linecap="round"/>',file:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FFD99E" stroke-width="3" stroke-dasharray="7 4"/>',deal:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FF7A34" stroke-width="3" stroke-dasharray="0.5 5" stroke-linecap="round"/>'};
+  const rows=document.getElementById('rows');
+  [...CONN].sort((a,b)=>(b.first||0)-(a.first||0)).forEach(c=>{const k=c.k[0],d=document.createElement('div');d.className='row';d.dataset.k=c.k.join(' ');
+    const sub=encodeURIComponent(`BIMY · ${c.btn} ${c.n}`);
+    d.innerHTML=`<div class="ico k-${k}${c.home?' home':''}${c.m.length>2?' sm':''}" aria-hidden="true">${c.m}</div>
+      <div class="main"><div class="nm">${c.n}<small>${c.sub}</small><span class="st ${c.first?'first':'road'}">${c.first?'Primero · Hack CChC':'Hoja de ruta'}</span></div><p class="rd">${c.rd}</p></div>
+      <div class="kind ${k}"><svg width="34" height="8" aria-hidden="true">${SV[k]}</svg><span>${KN[k]}<small>${c.kn}</small></span></div>
+      <a class="btn ${c.first?'fill':'line'}" href="mailto:contacto@metabuildcity.com?subject=${sub}" aria-label="${c.btn}: ${c.n}">${c.btn}</a>`;
+    rows.appendChild(d)});
+  const cnt=f=>CONN.filter(c=>f==='all'||c.k.includes(f)).length;
+  [['nAll','all'],['nApi','api'],['nFile','file'],['nDeal','deal']].forEach(([i,f])=>document.getElementById(i).textContent=cnt(f));
+  document.querySelectorAll('.flt button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
+    document.querySelectorAll('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    rows.querySelectorAll('.row').forEach(r=>r.hidden=!(f==='all'||r.dataset.k.split(' ').includes(f)))}));
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Line2} from 'three/addons/lines/Line2.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-(1-t)**3,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const COL={amb:0xFFB551,or:0xFE9A48,sand:0xFFD99E,hot:0xFF7A34};
+const KC={api:'#FFB551',file:'#FFD99E',deal:'#FF7A34'};
+const BOX=new THREE.BoxGeometry(1,1,1);
+const SRGB=t=>(t.colorSpace=THREE.SRGBColorSpace,t);
+const LED=new THREE.MeshBasicMaterial({color:COL.amb});
+
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,c);const t=SRGB(new THREE.CanvasTexture(c));t.anisotropy=8;return t}
+function sky(scene){
+  const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+    vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec3 v;void main(){float h=clamp(v.y,-.2,1.);vec3 top=vec3(.02,.018,.016);vec3 hor=vec3(.2,.1,.04);vec3 c=mix(hor,top,pow(clamp(h*2.2,0.,1.),.55));c+=vec3(.18,.07,.02)*pow(max(0.,1.-abs(h)*7.),3.)*.8;gl_FragColor=vec4(c,1.);}'});
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(900,32,16),m));
+}
+function city(scene,n=120,r0=150,r1=420){
+  const c=document.createElement('canvas');c.width=64;c.height=128;const cg=c.getContext('2d');cg.fillStyle='#000';cg.fillRect(0,0,64,128);let q=9;const rq=()=>(q=q*16807%2147483647)/2147483647;
+  for(let y=0;y<16;y++)for(let x=0;x<6;x++){if(rq()<.2){cg.fillStyle=`rgba(255,${160+(rq()*50|0)},90,${.5+rq()*.5})`;cg.fillRect(3+x*10,3+y*8,6,4)}}
+  const t=SRGB(new THREE.CanvasTexture(c));
+  const m=new THREE.MeshStandardMaterial({color:0x15120e,roughness:.9,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.38});
+  const im=new THREE.InstancedMesh(BOX,m,n),d=new THREE.Object3D();let s=5;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const a=r()*Math.PI*2,R=lerp(r0,r1,r()),h=8+r()**2*55,w=12+r()*18;
+    d.position.set(Math.cos(a)*R,h/2,Math.sin(a)*R);d.scale.set(w,h,w*(.6+r()*.8));d.rotation.y=r()*Math.PI;d.updateMatrix();im.setMatrixAt(i,d.matrix)}
+  scene.add(im);
+}
+function floor(scene,R=26,rings=6,rays=13){
+  const gp=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshStandardMaterial({color:0x100d0a,roughness:1}));gp.rotation.x=-Math.PI/2;scene.add(gp);
+  const pg=new THREE.PolarGridHelper(R,rays,rings,72,0x4a3420,0x2c2117);pg.position.y=.02;pg.material.transparent=true;pg.material.opacity=.7;scene.add(pg);
+}
+function lights(scene){
+  scene.add(new THREE.HemisphereLight(0xf0e4d6,0x1a130c,1.1));
+  const d=new THREE.DirectionalLight(0xffc690,1.8);d.position.set(-60,70,50);scene.add(d);
+}
+function newScene(){
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d0a08,70,330);sky(scene);city(scene);lights(scene);
+  const cam=new THREE.PerspectiveCamera(38,1,.5,1600);return {scene,cam};
+}
+function avatarTex(){
+  return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+    g.beginPath();g.arc(128,128,118,0,7);g.fillStyle='#fff';g.fill();g.save();g.clip();g.drawImage(img,0,0,256,256);g.restore();
+    g.lineWidth=10;g.strokeStyle='#FFB551';g.beginPath();g.arc(128,128,118,0,7);g.stroke();res(SRGB(new THREE.CanvasTexture(c)))};img.src=window.AV1});
+}
+function glowTex(){return canvasTex(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,181,81,.9)');r.addColorStop(.4,'rgba(255,140,60,.25)');r.addColorStop(1,'rgba(255,122,52,0)');g.fillStyle=r;g.fillRect(0,0,128,128)})}
+function labelSprite(title,sub,color='#FFB551',s=1){
+  const t=canvasTex(560,170,g=>{g.fillStyle='rgba(16,14,11,.92)';g.beginPath();g.roundRect(6,6,548,158,26);g.fill();g.lineWidth=5;g.strokeStyle=color;g.stroke();
+    g.fillStyle='#ece3d6';g.font='800 50px Montserrat, sans-serif';g.textAlign='center';g.fillText(title,280,sub?78:100);
+    if(sub){g.fillStyle=color;g.font='800 28px Montserrat, sans-serif';g.fillText(sub.toUpperCase(),280,128)}});
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,color:0xd9d1c5,transparent:true,depthWrite:false,fog:false}));sp.scale.set(3.3*s,1*s,1);sp.renderOrder=6;return sp;
+}
+/* nodo de software: monograma (no logo) + nombre */
+const TW=256,TH=320,TS=2.5;
+function tileSprite(c){
+  const col=KC[c.k[0]];
+  const t=canvasTex(TW,TH,g=>{
+    g.fillStyle=c.home?'#FFB551':'rgba(24,20,16,.97)';g.beginPath();g.roundRect(30,10,196,196,46);g.fill();
+    g.lineWidth=8;g.strokeStyle=c.home?'#FFD99E':col;g.stroke();
+    g.fillStyle=c.home?'#140b02':'#f6eee2';g.textAlign='center';g.textBaseline='middle';
+    g.font=`900 ${c.m.length>2?66:c.m.length>1?84:100}px Montserrat, sans-serif`;g.fillText(c.m,128,112);
+    let fs=33;g.font=`800 ${fs}px Montserrat, sans-serif`;while(g.measureText(c.n).width>248&&fs>20){fs--;g.font=`800 ${fs}px Montserrat, sans-serif`}
+    g.textBaseline='alphabetic';g.fillStyle='rgba(10,9,8,.75)';const w=g.measureText(c.n).width;g.beginPath();g.roundRect(128-w/2-8,240,w+16,48,12);g.fill();
+    g.fillStyle='#efe6d8';g.fillText(c.n,128,275)});
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false}));sp.scale.set(TS,TS*TH/TW,1);sp.renderOrder=5;return sp;
+}
+const TILE_UP=(TH/2-108)/TH*TS*TH/TW; // centro del monograma respecto del centro del sprite
+const LMS=[];
+function fatLine(points,color,w,dash){
+  const geo=new LineGeometry();geo.setPositions(points.flatMap(v=>[v.x,v.y,v.z]));
+  const mat=new LineMaterial({color,linewidth:w,transparent:true,opacity:0,worldUnits:false,dashed:!!dash,dashSize:dash?dash[0]:1,gapSize:dash?dash[1]:1,depthWrite:false,toneMapped:false});
+  LMS.push(mat);const l=new Line2(geo,mat);l.computeLineDistances();l.userData.n=points.length-1;geo.instanceCount=0;return l;
+}
+function makeLine(curve,kind,n=64){
+  const d=kind==='api'?null:kind==='file'?[.8,.5]:[.07,.36];
+  return fatLine(curve.getPoints(n),KC[kind],kind==='api'?2.6:kind==='file'?2.6:4.2,d);
+}
+function makePackets(scene,color,n,geo){
+  const im=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color}),n),d=new THREE.Object3D(),q=new THREE.Vector3();im.frustumCulled=false;scene.add(im);
+  return (curve,t,strength,size=1,speed=.45,rev=false)=>{for(let i=0;i<n;i++){if(strength>.01&&curve){const u=(t*speed+i/n)%1;curve.getPoint(rev?1-u:u,d.position);d.scale.setScalar(strength*size);d.lookAt(curve.getPoint(cl(rev?1-u-.02:u+.02),q))}else d.scale.setScalar(0);d.updateMatrix();im.setMatrixAt(i,d.matrix)}im.instanceMatrix.needsUpdate=true};
+}
+function makeWaves(scene,color,n=5){
+  const geo=new THREE.RingGeometry(.94,1,72),rings=[];
+  for(let i=0;i<n;i++){const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));m.visible=false;m.renderOrder=1;scene.add(m);rings.push(m)}
+  return (pos,t,strength,maxR,cam,rate=.5)=>{rings.forEach((m,i)=>{const u=(t*rate+i/n)%1;m.visible=strength>.01;if(!m.visible)return;m.position.copy(pos);m.scale.setScalar(.3+u*maxR);m.material.opacity=(1-u)*strength*.8;m.quaternion.copy(cam.quaternion)})};
+}
+function cardsCtl(sec,B){const cards=[...sec.querySelectorAll('.card')],dots=[...sec.querySelectorAll('.dots i b')];let cur=-1;
+  return p=>{let i=0;for(let k=0;k<B.length-1;k++)if(p>=B[k])i=k;i=Math.min(i,cards.length-1);if(i!==cur){cur=i;cards.forEach((c,j)=>c.classList.toggle('on',j===i))}
+    dots.forEach((d,k)=>d.style.transform=`scaleX(${cl((p-B[k])/(B[k+1]-B[k]))})`);return i}}
+function bimyCore(scene,AVT,pos){
+  const plat=new THREE.Mesh(new THREE.CylinderGeometry(3,3.4,.6,6),new THREE.MeshStandardMaterial({color:0x2a2018,roughness:.6}));plat.position.set(pos.x,.3,pos.z);scene.add(plat);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.06,8,64),LED);ring.rotation.x=Math.PI/2;ring.position.set(pos.x,.62,pos.z);scene.add(ring);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(10,10,1);halo.position.copy(pos);scene.add(halo);
+  const av=new THREE.Sprite(new THREE.SpriteMaterial({map:AVT,transparent:true,depthWrite:false,fog:false}));av.scale.set(3.6,3.6,1);av.position.copy(pos);av.renderOrder=7;scene.add(av);
+  return {halo,av};
+}
+
+const gl=$('#gl');let renderer=null;
+try{renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,powerPreference:'high-performance'})}catch(e){renderer=null}
+if(!renderer){$('#load').textContent='Tu navegador no muestra 3D: el contenido sigue disponible.';document.documentElement.classList.add('rm');$('#ocopy').style.opacity=1}
+else{
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const SMALL=innerWidth<700;
+renderer.setPixelRatio(Math.min(devicePixelRatio,SMALL?1.5:1.75));
+let composer,rp;
+if(!SMALL){composer=new EffectComposer(renderer);rp=new RenderPass(new THREE.Scene(),new THREE.PerspectiveCamera());composer.addPass(rp);composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.75,.5,.92));composer.addPass(new OutputPass())}
+const VW={w:1,h:1};
+const SC=[];
+function resize(){VW.w=gl.clientWidth||innerWidth;VW.h=gl.clientHeight||innerHeight;renderer.setSize(VW.w,VW.h,false);LMS.forEach(m=>m.resolution.set(VW.w,VW.h));composer&&composer.setSize(VW.w,VW.h);SC.forEach(S=>{S.fk='';S.last=-1})}
+const mob=()=>VW.w<860;
+function fit(S){const [ox,oy]=S.off();const k=`${VW.w}x${VW.h}:${ox}:${oy}`;if(S.fk===k)return;S.fk=k;const {cam}=S,w=VW.w,h=VW.h;
+  const fw=w*(1+2*Math.abs(ox)),fh=h*(1+2*Math.abs(oy));cam.aspect=fw/fh;if(ox||oy)cam.setViewOffset(fw,fh,fw/2-w*(.5+ox),fh/2-h*(.5+oy),w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+const portrait=(base=1.25,pw=.8)=>Math.max(1,Math.pow(base/(VW.w/VW.h),pw));
+
+await document.fonts.ready.catch(()=>{});
+const AVT=await avatarTex();
+const CONN=window.CONN;
+
+/* ====== 1 · ÓRBITA ====== */
+{
+const sec=$('#top');const {scene,cam}=newScene();floor(scene,22,5,CONN.length);
+const CEN=new THREE.Vector3(0,4.2,0);
+const core=bimyCore(scene,AVT,CEN);
+const orbitRing=new THREE.Mesh(new THREE.TorusGeometry(14,.03,6,160),new THREE.MeshBasicMaterial({color:0x6a4a2a,transparent:true,opacity:.5}));orbitRing.rotation.x=Math.PI/2;orbitRing.position.y=.05;scene.add(orbitRing);
+const N=CONN.length,R=14,A0=-Math.PI/2;
+const G=new THREE.Group();scene.add(G);
+const nodes=CONN.map((c,i)=>{const a=A0+i/N*Math.PI*2,y=3.4+1.5*Math.sin(i*2.1);
+  const pos=new THREE.Vector3(Math.cos(a)*R,y,Math.sin(a)*R);
+  const sp=tileSprite(c);sp.position.copy(pos);G.add(sp);
+  const gw=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,color:new THREE.Color(KC[c.k[0]])}));gw.scale.set(3.6,3.6,1);gw.position.copy(pos).add(new THREE.Vector3(0,TILE_UP,0));G.add(gw);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,y-1.3,6),new THREE.MeshBasicMaterial({color:0x5a3f25}));stem.position.set(pos.x,(y-1.3)/2,pos.z);G.add(stem);
+  const foot=new THREE.Mesh(new THREE.CylinderGeometry(.55,.6,.16,24),new THREE.MeshStandardMaterial({color:0x241b14,emissive:new THREE.Color(KC[c.k[0]]),emissiveIntensity:0}));foot.position.set(pos.x,.08,pos.z);G.add(foot);
+  return {c,a,pos,sp,gw,foot,end:pos.clone().add(new THREE.Vector3(0,TILE_UP,0))}});
+// enlaces: uno por estilo de conexión (Autodesk tiene dos)
+const links=[];const order={api:[],file:[],deal:[]};
+nodes.forEach((nd,i)=>nd.c.k.forEach(k=>order[k].push({nd,i,k})));
+const WIN={api:[.12,.38],file:[.42,.56],deal:[.62,.76]};
+for(const k of ['api','file','deal']){const [a,b]=WIN[k],L=order[k];
+  L.forEach((o,j)=>{const lift=k==='file'?6:k==='deal'?1.2:3.2;const m=CEN.clone().lerp(o.nd.end,.5);m.y+=lift;
+    const cv=new THREE.QuadraticBezierCurve3(CEN.clone(),m,o.nd.end.clone());const ln=makeLine(cv,k);G.add(ln);
+    const span=(b-a)/L.length,t0=a+j*span;
+    links.push({...o,cv,ln,t0,t1:t0+span*1.6,pk:k==='api'?makePackets(G,COL.amb,5,new THREE.SphereGeometry(.17,10,8)):k==='file'?makePackets(G,COL.sand,3,new THREE.BoxGeometry(.55,.07,.4)):makePackets(G,COL.hot,1,new THREE.SphereGeometry(.13,8,6))})})}
+const firstW=nodes.filter(n=>n.c.first).map(n=>({n,w:makeWaves(scene,COL.amb,4)}));
+// ángulo activo según el avance: la cámara mira el arco que se está conectando
+const active=p=>{for(const k of ['api','file','deal']){const L=order[k],[a,b]=WIN[k];if(p<=b+.04){const u=cl((p-a)/(b-a));const i0=L[0].i,i1=L[L.length-1].i;return lerp(i0,i1,u)}}return N-1};
+const ctl=cardsCtl(sec,[.1,.4,.6,.8,1.0001]);
+const hc=$('#hcopy'),oc=$('#ocopy'),lg=$('#legend');
+SC.push({sec,scene,cam,rmP:1,
+  off:()=>mob()?[0,-.24]:[.2,0],
+  update(p,dt,t){
+    if(!RM){hc.style.opacity=1-ss(.04,.09,p);hc.style.visibility=p>.1?'hidden':'visible';oc.style.opacity=ss(.08,.12,p);lg.style.opacity=ss(.1,.14,p)}
+    ctl(p);
+    const fin=ss(.8,.88,p);
+    links.forEach(L=>{const g=ss(L.t0,L.t1,p),n=Math.round(L.ln.userData.n*eo(g));L.ln.geometry.instanceCount=n;L.ln.visible=n>0;
+      const isF=L.nd.c.first,dim=isF?1:1-fin*.55;
+      const breathe=L.k==='deal'&&!RM?.75+.25*Math.sin(t*2+L.i):1;
+      L.ln.material.opacity=(L.k==='api'?.85:L.k==='file'?.9:.95)*g*dim*breathe;
+      const s=g>=.98?1:0;L.pk(L.cv,t+L.i*.37,s*(RM?0:1)*dim,L.k==='file'?1:1,L.k==='api'?.5:L.k==='file'?.28:.18,L.k==='deal'&&Math.floor(t*.18+L.i)%2===1)});
+    nodes.forEach((nd,i)=>{const on=Math.max(...links.filter(L=>L.nd===nd).map(L=>ss(L.t0+.03,L.t1,p)));
+      const dim=nd.c.first?1:1-fin*.45;nd.sp.material.opacity=(.38+.62*on)*dim;nd.gw.material.opacity=on*(nd.c.first?.3+.3*fin:.22*(1-fin*.6));nd.foot.material.emissiveIntensity=on*.6*dim;
+      const s=(nd.c.first?1+fin*.18:1)*(mob()?1.35:1);nd.sp.scale.set(TS*s,TS*s*TH/TW,1)});
+    firstW.forEach(({n,w})=>w(n.end,t,fin*(RM?.6:1),3.2,cam));
+    core.halo.material.opacity=.55+.25*Math.sin(t*1.6)*(RM?0:1)+.2*ss(.1,.4,p);
+    // cámara
+    const s=active(p),aNode=A0+s/N*Math.PI*2;
+    const hero=1-ss(.05,.16,p),wide=ss(.8,.95,p);
+    let az=aNode+Math.PI+.55;const azHero=A0+Math.PI*.5+.35+(RM?0:t*.03);
+    az=lerp(az,azHero,hero);
+    const dist=(44+hero*4+wide*8)*portrait(1.15,mob()?1.02:.85),hgt=18+hero*3+wide*7;
+    cam.position.set(Math.cos(az)*dist,hgt,Math.sin(az)*dist);cam.lookAt(0,3.2,0);
+  }});
+}
+
+/* ====== 3 · CÓMO FUNCIONA ====== */
+{
+const sec=$('#como');const {scene,cam}=newScene();
+const gp=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshStandardMaterial({color:0x100d0a,roughness:1}));gp.rotation.x=-Math.PI/2;scene.add(gp);
+const grid=new THREE.GridHelper(80,40,0x4a3420,0x241b13);grid.position.y=.02;scene.add(grid);
+// carriles apilados en altura: se leen de frente sin taparse
+const LY=[12.2,9.6,7,4.4,1.8],W=2,YC=7;
+const BP=new THREE.Vector3(-14,YC,0);const core=bimyCore(scene,AVT,BP);
+const col=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,YC-2.2,8),LED);col.position.set(BP.x,(YC-2.2)/2+.6,0);scene.add(col);
+// pasarela: marco con LED
+const gm=new THREE.MeshStandardMaterial({color:0x2a2119,roughness:.5,metalness:.4});
+{const q=new THREE.Mesh(BOX,gm);q.scale.set(.9,13,.9);q.position.set(0,6.5,-3);scene.add(q);const st=new THREE.Mesh(BOX,LED);st.scale.set(.08,12.4,.08);st.position.set(0,6.5,-2.5);scene.add(st)}
+const beam=new THREE.Mesh(BOX,gm);beam.scale.set(1.1,.9,4);beam.position.set(0,13.4,-1.4);scene.add(beam);
+const sill=new THREE.Mesh(BOX,gm);sill.scale.set(1.6,.5,4);sill.position.set(0,.25,-1.4);scene.add(sill);
+for(const y of [12.9,.55]){const e=new THREE.Mesh(BOX,LED);e.scale.set(.08,.08,3.6);e.position.set(0,y,-1.2);scene.add(e)}
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(4.2,12.4),new THREE.MeshBasicMaterial({color:COL.amb,transparent:true,opacity:.05,side:THREE.DoubleSide,depthWrite:false}));glass.rotation.y=Math.PI/2;glass.position.set(0,6.6,-.9);scene.add(glass);
+const gL=labelSprite('Pasarela segura','solo lectura por defecto','#FFB551',2.1);gL.position.set(0,15.4,0);scene.add(gL);
+const mcpL=labelSprite('MCP','protocolo abierto','#FFB551',2.1);mcpL.position.set(0,15.4,0);scene.add(mcpL);
+const pick=['Metabuild BIM','Calidad Cloud','IFC · BCF','iConstruye'];
+const extra={n:'Tu software',m:'+',k:['api']};
+const tiles=[],lanes=[],sockets=[],TK=.85;
+[...pick.map(n=>CONN.find(c=>c.n===n)),extra].forEach((c,j)=>{const y=LY[j];
+  const sp=tileSprite(c);sp.scale.multiplyScalar(TK);sp.position.set(15,y-TILE_UP*TK,0);scene.add(sp);tiles.push(sp);
+  const cv=new THREE.CatmullRomCurve3([BP.clone(),new THREE.Vector3(-8,lerp(YC,y,.6),0),new THREE.Vector3(-1.5,y,0),new THREE.Vector3(1.5,y,0),new THREE.Vector3(8,y,0),new THREE.Vector3(15,y,0)]);
+  const ln=fatLine(cv.getPoints(90),KC[c.k[0]],1.6);scene.add(ln);ln.geometry.instanceCount=90;
+  const so=new THREE.Mesh(new THREE.TorusGeometry(.55,.09,10,32),new THREE.MeshStandardMaterial({color:0x2a2018,emissive:COL.amb,emissiveIntensity:.2}));so.rotation.y=Math.PI/2;so.position.set(0,y,0);scene.add(so);sockets.push(so);
+  lanes.push({cv,ln,req:makePackets(scene,COL.sand,3,new THREE.SphereGeometry(.14,8,6)),res:makePackets(scene,COL.amb,4,new THREE.BoxGeometry(.4,.4,.4))})});
+// pluma de acceso en el carril de escritura (IFC · BCF)
+const boom=new THREE.Group();boom.position.set(-1.7,LY[W]-1.25,.7);scene.add(boom);
+for(let i=0;i<4;i++){const bb=new THREE.Mesh(BOX,new THREE.MeshStandardMaterial({color:i%2?0xf4ece0:COL.hot,emissive:i%2?0x000000:0x441400}));bb.scale.set(.3,.62,.3);bb.position.set(0,.31+i*.62,0);boom.add(bb)}
+const wpk=new THREE.Mesh(new THREE.BoxGeometry(.75,.55,.55),new THREE.MeshStandardMaterial({color:COL.hot,emissive:COL.hot,emissiveIntensity:.7}));scene.add(wpk);
+const waitL=labelSprite('Escribir BCF','espera el «sí»','#FF7A34',1.4);waitL.position.set(-6,LY[W]+1.3,1.4);scene.add(waitL);
+const okL=labelSprite('«Sí»','jefe de terreno','#FFD99E',1.4);okL.position.set(-6,LY[W]+1.3,1.4);scene.add(okL);
+// bitácora
+const book=new THREE.InstancedMesh(BOX,new THREE.MeshStandardMaterial({color:0xe9dfcf,roughness:.8}),18);const bd=new THREE.Object3D();
+for(let i=0;i<18;i++){bd.position.set(6,.34+i*.2,5);bd.rotation.y=(i%3-1)*.07;bd.scale.set(2.2,.16,1.6);bd.updateMatrix();book.setMatrixAt(i,bd.matrix)}book.count=2;scene.add(book);
+const bookC=new THREE.Mesh(BOX,new THREE.MeshStandardMaterial({color:COL.or}));bookC.scale.set(2.5,.24,1.9);bookC.position.set(6,.12,5);scene.add(bookC);
+const bookL=labelSprite('Bitácora','quién, qué, cuándo','#FFD99E',1.4);scene.add(bookL);
+const logLn=fatLine([new THREE.Vector3(0,2,0),new THREE.Vector3(2.5,1.6,3),new THREE.Vector3(6,1.2,5)],COL.sand,1.4,[.25,.25]);scene.add(logLn);logLn.geometry.instanceCount=2;
+const ctl=cardsCtl(sec,[0,.2,.4,.6,.8,1.0001]);
+const flow=[...sec.querySelectorAll('.flow span')];
+const K=[{p:0,pos:[-12,10,50],at:[0,YC,0]},{p:.2,pos:[-5,11,52],at:[1,YC,0]},{p:.4,pos:[-9,9,37],at:[-3,YC,0]},{p:.6,pos:[2,9,49],at:[2,5.6,1.5]},{p:.8,pos:[4,10,52],at:[1.5,YC,0]},{p:1,pos:[5,11,53],at:[1.5,YC,0]}];
+const PA=new THREE.Vector3(),PB=new THREE.Vector3(),AT=new THREE.Vector3(),AB=new THREE.Vector3();
+SC.push({sec,scene,cam,rmP:.72,
+  off:()=>mob()?[0,-.22]:[.19,0],
+  update(p,dt,t){
+    const ci=ctl(p);flow.forEach((f,i)=>f.classList.toggle('on',(ci===0&&i===0)||(ci===1&&i===2)||(ci>=2&&ci<4&&i===1)||ci===4));
+    const mv=RM?0:1,read=ss(.17,.25,p),ext=ss(.84,.95,p);
+    lanes.forEach((L,j)=>{const vis=j===4?ext:1;
+      L.ln.material.opacity=(.3+.35*read)*vis;
+      L.req(L.cv,t+j*.31,mv*vis*(1-read*.5),1,.32);
+      L.res(L.cv,t+j*.23,mv*read*vis*(j===W&&p>.4&&p<.6?0:1),1,.28,true)});
+    tiles[4].position.x=15+(1-ext)*14;tiles[4].material.opacity=ext;
+    // escribir: espera en la pluma hasta el «sí»
+    const wIn=ss(.4,.48,p),ok=ss(.5,.53,p),wOut=ss(.53,.6,p),u=wOut>0?.44+.56*wOut:.44*wIn;
+    lanes[W].cv.getPoint(u,wpk.position);wpk.visible=p>.39&&p<.61;wpk.rotation.x=RM?0:t*.8;
+    boom.rotation.z=ok*1.45;
+    waitL.material.opacity=ss(.43,.46,p)*(1-ok)*(p<.61?1:0);okL.material.opacity=ok*(1-ss(.58,.62,p));
+    // bitácora crece con cada paso
+    const nb=2+Math.round(ss(.42,.78,p)*15);book.count=nb;bookL.position.set(6,2.1+nb*.2,5);
+    bookL.material.opacity=.35+.65*ss(.58,.63,p);logLn.material.opacity=ss(.6,.66,p)*.9;
+    // enchufe estándar
+    const mcp=ss(.8,.86,p);sockets.forEach((so,i)=>{so.material.emissiveIntensity=.2+mcp*(1.3+.4*Math.sin(t*3+i)*mv);so.visible=i<4||ext>.05});
+    mcpL.material.opacity=mcp;gL.material.opacity=1-mcp;glass.material.opacity=.04+.06*mcp;
+    core.halo.material.opacity=.55+.2*Math.sin(t*1.6)*mv;
+    let i=0;while(i<K.length-2&&p>K[i+1].p)i++;const a=K[i],b=K[i+1],tt=eio(cl((p-a.p)/(b.p-a.p)));
+    PA.fromArray(a.pos).lerp(PB.fromArray(b.pos),tt);AT.fromArray(a.at).lerp(AB.fromArray(b.at),tt);
+    PA.sub(AT).multiplyScalar(portrait(1.2,mob()?1.12:.9)).add(AT);cam.position.copy(PA);cam.lookAt(AT);
+  }});
+}
+
+// brillo: solo luces, líneas y paquetes cruzan el umbral del bloom
+SC.forEach(S=>S.scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(m.blending===THREE.AdditiveBlending||m===LED||m.isLineBasicMaterial&&m.transparent)m.toneMapped=false})}));
+
+resize();new ResizeObserver(resize).observe(gl);addEventListener('resize',resize);
+SC.forEach(S=>{S.p=RM?S.rmP:0;S.last=-1});
+let active=null,last=performance.now(),clock=0,first=true;
+function pick(){const c=innerHeight/2;for(const S of SC){const r=S.sec.getBoundingClientRect();if(r.top<=c&&r.bottom>c)return [S,r]}return [null,null]}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+  const [S,r]=pick();
+  if(!S){gl.style.opacity=0;if(first){first=false;$('#load').classList.add('gone')}return} // fuera de vista: no se renderiza
+  const H=innerHeight,c=H/2,edge=Math.min((c-r.top)/H,(r.bottom-c)/H);gl.style.opacity=S.sec.id==='top'?1:cl(edge/.22);
+  if(S!==active){active=S;S.fk='';S.last=-1;if(rp){rp.scene=S.scene;rp.camera=S.cam}}
+  fit(S);
+  const target=RM?S.rmP:cl(-r.top/Math.max(1,r.height-H));S.p+=(target-S.p)*(RM?1:.12);
+  if(RM&&S.last===S.p&&!first)return;S.last=S.p;
+  clock+=dt;S.update(S.p,dt,RM?3:clock);
+  composer?composer.render():renderer.render(S.scene,S.cam);
+  if(first){first=false;$('#load').classList.add('gone')}
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

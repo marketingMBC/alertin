@@ -1,0 +1,19 @@
+# Glosario · Mercado de vivienda nueva en regiones
+Fecha: 2026-11-28 · Fuente base: CChC (INI 1T y 2T 2026, minuta INACOR sep-2026), CChC Concepción y Antofagasta y Tinsa by Accumin/USS vía prensa T2. Términos de venta bruta, neta, oferta y stock terminado: ver `glosario/mercado-inmobiliario-santiago.md`.
+
+- **Zona Norte / Centro / Sur (CChC)**: agrupación regional del Informe Nacional Inmobiliario: Norte = Arica a Coquimbo; Centro = Valparaíso, RM, O'Higgins y Maule; Sur = Biobío a Magallanes. La muestra solo incluye La Serena, Valparaíso, Santiago, Talca, Concepción y Los Ángeles. Fuente: CChC, presentación INI 1T 2026.
+- **Gran Valparaíso**: conurbación de Valparaíso, Viña del Mar, Concón, Quilpué y Villa Alemana; Tinsa suma Quillota en su informe. Fuente: Tinsa Incoin 2S 2025 vía DF.
+- **Gran Concepción / Área Metropolitana de Concepción**: Concepción, San Pedro de la Paz, Talcahuano, Hualpén, Chiguayante, Penco y otras; cada informe define su lista de comunas. Fuente: USS-Tinsa y CChC Concepción vía prensa.
+- **Incoin (Informe de Coyuntura Inmobiliaria)**: informe de Tinsa by Accumin por zona (Gran Valparaíso, norte, sur), semestral o trimestral, con ventas, stock, proyectos nuevos y precios de oferta. Fuente: DF y El Diario Inmobiliario (T2).
+- **Informe USS-Tinsa**: informe inmobiliario de la Universidad San Sebastián con Tinsa; agrega accesibilidad (PIR) y rentabilidad de arriendo. Fuente: Portal Innova y G5 Noticias (T2).
+- **Meses promedio para agotar (Tinsa)**: promedio que publica Tinsa por zona; no es oferta ÷ venta mensual y suele dar menos que la fórmula CChC (Gran Valparaíso 20,3 vs ≈ 31 calculado). Fuente: cálculo propio sobre Tinsa 2S 2025.
+- **Stock potencial**: indicador de la CChC Antofagasta que contrasta permisos otorgados con ventas efectivas; no es la oferta disponible en sala de ventas. Antofagasta: 1.754 unidades al 1S 2026. Fuente: CChC Antofagasta vía Portal Innova (T2).
+- **Absorción**: porcentaje de la oferta que se vende en un período; Gran Concepción subió de 15,2 % a 17,1 % en un año. Fuente: USS-Tinsa vía Portal Innova (T2).
+- **PIR (Price-to-Income Ratio)**: años de ingreso familiar para pagar una vivienda; sobre 5 se considera «severamente inalcanzable». Gran Concepción 8,3 (5,7 con subsidio); Puerto Varas ≈ 11. Fuente: USS-Tinsa vía prensa (T2).
+- **Sin DS 19**: forma en que la CChC Concepción informa ventas excluyendo la vivienda de integración social del DS 19, que tiene su propio ritmo (128 ventas en sep-2026). Fuente: CChC Concepción vía Radio UdeC (T2).
+- **Inscripciones CBR**: compraventas inscritas en el Conservador de Bienes Raíces; la CChC Antofagasta las usa como medida de demanda (679 en el 1S 2026, -32 %). Fuente: CChC Antofagasta vía Portal Innova (T2).
+- **INACOR**: Índice de Actividad de la Construcción Regional de la CChC, mensual, en variación anual con intervalo de confianza al 95 %. Fuente: CChC, minuta INACOR sep-2026.
+- **Finco**: feria inmobiliaria del Gran Concepción organizada por la CChC Concepción (2026: 26 inmobiliarias, 66 proyectos, 3.731 unidades). Fuente: Radio UdeC 16-nov-2026 (T2).
+- **Zona sísmica 1-2-3**: clasificación de comunas de la NCh 433 por aceleración efectiva (1 cordillera, 3 costa); se verifica comuna por comuna en la norma. Fuente: ficha nch433-sismica-metadatos.
+- **PDA (Plan de Descontaminación Atmosférica)**: plan del MMA para zonas saturadas (Temuco-Padre Las Casas, Concepción Metropolitano, Osorno, entre otras) que puede exigir más a la envolvente y a la calefacción que la OGUC. Fuente: ficha eficiencia-energetica-ley-21305 (exigencias no leídas).
+- **Asignación de zona**: pago adicional típico en obras del norte y austral por costo de vida y aislamiento; la CChC la cuenta entre las asignaciones. Fuente: CChC Informe de Remuneraciones vía ficha.

@@ -1,0 +1,25 @@
+# Glosario · Profesionales, ITO y revisores (OGUC Título 1 Cap. 2)
+
+- **Profesional competente**: arquitecto, ingeniero civil, ingeniero constructor o constructor civil, dentro de su ámbito; interviene con patente profesional vigente en la comuna. OGUC 1.1.2; LGUC art. 17.
+- **Profesional especialista**: profesional competente u otro profesional (ingeniero de tránsito, mecánico, agrónomo, químico, forestal, geógrafo, geólogo) cuya especialidad tenga relación directa con el estudio que firma; si no es arquitecto, ingeniero civil ni constructor civil, acredita 2 años de experiencia ante el DOM. OGUC 1.1.2, 1.2.16.
+- **Proyectista**: profesional competente a cargo de confeccionar el proyecto de una obra; responde de sus errores y de los cálculos de superficie, constructibilidad y ocupación que declara, que la DOM no verifica. OGUC 1.1.2, 1.2.4.
+- **Supervisor**: el arquitecto autor del proyecto (o quien lo reemplace) que vela por que la arquitectura se construya como fue aprobada; se identifica siempre en la solicitud de permiso. OGUC 1.1.2, 1.2.15.
+- **Constructor (a cargo de la obra)**: profesional competente que tiene a su cargo la ejecución, o la empresa que actúa a través de uno; responde por fallas de construcción, subcontratos y materiales; en obra se le dice «el profesional a cargo» o «residente» [I, jerga]. OGUC 1.1.2, 1.2.6.
+- **ITO (inspector técnico de obra)**: profesional competente o empresa independiente del constructor que supervisa que la obra cumpla normas, permiso, arquitectura, cálculo y especialidades; responde subsidiariamente con el constructor. LGUC 143; OGUC 1.2.8.
+- **Inspector fiscal (IF)**: funcionario del mandante público que, en obras del Estado, puede desempeñarse como ITO. OGUC 1.1.2 «Inspector técnico».
+- **Revisor independiente (RI)**: profesional competente inscrito en el registro MINVU de la Ley 20.071 que certifica que arquitectura y obras cumplen la normativa; obligatorio en edificios de uso público; solidario con el arquitecto. LGUC 116 bis.
+- **Revisor de proyecto de cálculo estructural (RPCE, «revisor de cálculo»)**: arquitecto o ingeniero civil en obras civiles inscrito en el registro MINVU (DS 134/2002) que revisa planos, memoria y EETT estructurales; solidario con el calculista. LGUC 116 bis A; OGUC 5.1.25.
+- **Calculista**: profesional competente autor del proyecto estructural; asiste al constructor y anota en el Libro de Obras la recepción conforme de las etapas de la estructura. LGUC 18 inc. 3; OGUC 1.2.14.
+- **Edificio de uso público**: edificio con destino equipamiento cuya carga de ocupación total supera las 100 personas; gatilla RI, RPCE e ITO inscrito. OGUC 1.1.2.
+- **Libro de Obras**: libro foliado (original + 2 copias) que mantiene el constructor en obra, con instrucciones y observaciones firmadas de arquitecto, calculista, constructor, ITO, inspectores municipales y Bomberos; el original queda en la DOM. OGUC 1.2.7; LGUC 143.
+- **Medidas de gestión y control de calidad («plan de calidad»)**: documento en obra con medidas técnicas y de seguridad, ensayes, ruido y polvo, acopios, aseo y programa; al terminar, el constructor declara bajo juramento que se aplicaron. LGUC 143; OGUC 1.2.9.
+- **Nómina de responsables**: lista de arquitecto, calculista, profesional a cargo, especialistas, ITO, RI, RPCE y autor del plan de emergencia que el primer vendedor incluye en la escritura de compraventa. LGUC 18.
+- **Propietario primer vendedor**: quien vende por primera vez lo construido; responde frente al comprador por todos los daños y puede repetir contra los responsables. LGUC 18; OGUC 1.2.3.
+- **Responsabilidad solidaria**: el afectado puede cobrar el total a cualquiera de los obligados (p. ej., RI con arquitecto, RPCE con calculista, empresa con su profesional). LGUC 18, 116 bis, 116 bis A.
+- **Responsabilidad subsidiaria**: se cobra al obligado subsidiario solo si el principal no paga (p. ej., ITO respecto del constructor). LGUC 143.
+- **Incompatibilidad**: prohibición de actuar como ITO o revisor en una obra por doble rol, participación societaria, parentesco o dependencia económica (incluida la habitualidad con el mismo contratante). Ley 20.703 arts. 5-6 y 11-13; Ley 20.071 art. 6.
+- **Inhabilidad**: impedimento para inscribirse o seguir en el registro (condena con pena aflictiva, sanción en otro registro MINVU, funcionario municipal o MINVU en el caso del RI). Ley 20.703 arts. 4 y 10; Ley 20.071 art. 5.
+- **Categoría de RI (1.ª, 2.ª, 3.ª)**: nivel de inscripción por experiencia; la 3.ª revisa hasta 2.500 m², la 2.ª hasta 5.000 m² y la 1.ª cualquier proyecto. Ley 20.071 art. 4.
+- **Certificado de inscripción vigente**: documento del registro MINVU que acredita al RI o RPCE ante la DOM; el del RPCE vale 60 días. OGUC 1.2.1; DS 134/2002 art. 21.
+- **Representar por escrito**: dejar constancia formal (Libro de Obras o carta) de un incumplimiento; para el ITO es la diferencia entre cumplir y cometer infracción grave o gravísima. Ley 20.703 art. 7.
+- **Cuasidelito**: delito culposo; en obra, homicidio o lesiones por imprudencia temeraria o por negligencia con infracción de reglamentos. Código Penal arts. 490 y 492.

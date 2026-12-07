@@ -1,0 +1,35 @@
+# Glosario: CDT, transformación digital y ecosistema contech chileno
+
+- **CDT (Corporación de Desarrollo Tecnológico)**: corporación privada sin fines de lucro creada en 1989 por la CChC. Articula la productividad y la sostenibilidad ambiental del gremio, es secretaría técnica de la Hoja de Ruta BIM y publica documentos técnicos. Fuente: cdt.cl/sobrecdt, 27-nov-2026.
+- **ITD-C (Índice de Transformación Digital de la Construcción)**: índice de 0 a 100 hecho por CDT y PMG en 2021 con 258 constructoras. Resultado: 46 puntos, 4 bajo el ITD nacional. Es la única medición sectorial de madurez digital. Fuente: ITD-C 2021, p. 11.
+- **ITD (Índice de Transformación Digital)**: modelo multisectorial creado en 2018 por la Cámara de Comercio de Santiago y PMG, base del ITD-C. Fuente: ITD-C 2021, p. 9.
+- **Niveles de madurez digital**: Analógico, Principiante, Intermedio, Avanzado y Líder Digital (escala ITD). Fuente: ITD-C 2021, p. 9.
+- **Cuadrantes ITD (Básicos, Tecnológicos, Evolucionados, Expertos)**: segmentos que cruzan el cambio organizacional con la adopción digital. «Tecnológicos» tiene tecnología sin cambio cultural; «Evolucionados» tiene cultura sin tecnología. Fuente: ITD-C 2021, pp. 18-19.
+- **Cambio organizacional / Adopción digital**: las dos dimensiones del ITD-C. La primera agrupa liderazgo, visión y cultura; la segunda, tecnología, datos y digitalización de procesos. Fuente: ITD-C 2021, p. 10.
+- **Rezago cultural**: conclusión central del ITD-C. La construcción adopta herramientas, pero sin el cambio de liderazgo y de organización que haría durar la transformación. Fuente: ITD-C 2021, p. 17.
+- **Construcción 4.0**: en la jerga del ITD-C, la combinación de transformación digital, transformación cultural e industrialización. Fuente: ITD-C 2021, p. 4.
+- **Áreas clave de digitalización en obra**: 11 áreas (gestión del diseño, planificación, logística, producción, RR. HH., control de calidad, contratos, seguridad en obra, seguridad general, impacto ambiental y gestión de información) según Wernicke et al. (2021), usadas por la CDT. Fuente: Reporte Digitalización en obra, may-2024.
+- **Piel digital (de la obra)**: expresión del ITD-C para la capacidad de una obra de generar datos confiables y en línea hacia la oficina central. Fuente: ITD-C 2021, p. 15.
+- **Escáner de autodiagnóstico (CDT)**: cuestionario con el que una empresa mide su estado en productividad, digitalización, BIM, industrialización o integración temprana. Se aplicaron más de 200 en 2024. Fuente: Memoria CDT 2024, p. 15.
+- **Construye2025**: Programa Estratégico Nacional de Corfo para la productividad y sustentabilidad de la construcción (2015-2025), administrado por el Instituto de la Construcción. Cerró el 24-abr-2026. Fuente: construye2025.cl, 27-ene y 28-abr-2026.
+- **Período «black out»**: término de Construye2025 para el intervalo entre el cierre del programa y la definición del siguiente, durante el cual la CChC sostiene la continuidad. Fuente: construye2025.cl, 28-abr-2026.
+- **Hoja de Ruta BIM (HdRBIM)**: plan intersectorial que lidera la CChC (Aceleradora BIM) con secretaría técnica de la CDT. Su meta es el 70 % de adopción BIM al 2028; tiene 15 acciones y 64 actividades en la propuesta v2 de 2026. Fuente: construye2025.cl, 17-abr-2026.
+- **Aceleradora BIM (CChC)**: instancia de la CChC que impulsa la Hoja de Ruta BIM. Fuente: Memoria CDT 2024, p. 12.
+- **CCI (Consejo de Construcción Industrializada)**: instancia técnica público-privada nacida de Construye2025 en 2017 para promover la construcción industrializada, prefabricada y modular; entrega el Premio BuildUP CCI. Fuente: construye2025.cl/iniciativa/cci.
+- **MMC (Métodos Modernos de Construcción)**: término paraguas para la industrialización (prefabricado, modular, volumétrico, panelizado). La CDT mantiene el Mapa MMC y la herramienta MMC Value. Fuente: Memoria CDT 2024, p. 14; resumen MMC Value 2026.
+- **Mapa MMC**: plataforma de Construir Innovando (CChC) con respaldo técnico de la CDT que conecta a proveedores de soluciones industrializadas con diseñadores. Fuente: Memoria CDT 2024, p. 14.
+- **Mapa Contech**: catálogo de soluciones tecnológicas para construcción impulsado por Construye2025. Las empresas lo usan para hacer benchmarks. Fuente: construye2025.cl, encuesta de percepción 27-ene-2026.
+- **Construir Innovando**: línea de la CChC que desafía a la industria a innovar (retos y desafíos abiertos). Fuente: cchc.cl/innovacion.
+- **Compromiso PRO**: iniciativa estratégica de la CChC para integrar la sostenibilidad (incluye el eje ambiental y los manuales de residuos y de agua). Fuente: Memoria CDT 2024, p. 18.
+- **Revi**: herramienta de la CChC con asistentes de IA para la pre-revisión de expedientes de permisos de edificación en municipios (Maipú con «Clara», Recoleta). Fuente: cchc.cl/noticias, 2026.
+- **CTEC**: Centro Tecnológico para la Innovación en la Construcción, creado con impulso de Construye2025. Lidera Construye Zero. Fuente: construye2025.cl, 27-ene-2026.
+- **CIPYCS**: Centro para la Productividad y la Sostenibilidad en la Construcción, también impulsado por Construye2025. Fuente: construye2025.cl, 27-ene-2026.
+- **Construye Zero**: programa tecnológico de Corfo de transformación productiva ante el cambio climático, liderado por CTEC y ejecutado por la CDT, con 10 proyectos. Fuente: Memoria CDT 2024, p. 24.
+- **APL (Acuerdo de Producción Limpia)**: convenio voluntario con metas ambientales certificables. En construcción hay APL de residuos y agua en Valparaíso, Antofagasta, Los Lagos y Magallanes. Fuente: Memoria CDT 2024, p. 18.
+- **CES (Certificación Edificio Sustentable)**: certificación voluntaria chilena para edificios de uso público, con versión de proyecto (precertificación), versión de edificio construido y sello de operación. Fuente: certificacionsustentable.cl, 27-nov-2026.
+- **CVS (Certificación de Vivienda Sustentable)**: certificación voluntaria para viviendas que administra el MINVU (SECS/DITEC). Se relanzó el 16-dic-2025. Fuente: construye2025.cl, 18-dic-2025.
+- **ENAPROD**: Encuentro Nacional de Productividad de la CChC/CDT. Sus presentaciones y talleres de 2026 (IA, BIM, MMC, gestión del cambio) están en la biblioteca CDT. Fuente: cdt.cl/bibliotecatecnica.
+- **Revista BiT**: revista técnica de la CDT. Fuente: footer de cdt.cl.
+- **Manual de Tolerancias para Edificaciones**: documento técnico de la CDT (1.ª edición 2009) con fichas de tolerancias por partida (losas, radieres, tabiques, estucos, cerámicos, puertas, ventanas, muebles). Es referencial y no reemplaza a las EETT. Fuente: copia archivada del PDF CDT.
+- **Grado G5/G6 (planeidad de pisos)**: clasificación del Manual de Tolerancias para la planeidad de losas y radieres según la longitud medida. Por ejemplo, G5 admite ±3 mm en L ≤ 1,5 m y ±10 mm en L > 6 m. Fuente: Manual de Tolerancias CDT, pp. 15-16.
+- **Normas Técnicas Obligatorias MINVU**: plataforma normastecnicas.minvu.cl con 210 NCh de revisión gratuita y los decretos que las oficializan. Fuente: construye2025.cl, 22-abr-2026.

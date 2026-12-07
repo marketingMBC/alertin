@@ -1,0 +1,25 @@
+# Glosario · RIDAA: texto vigente, tramitación, pruebas y SISS
+Fecha: 2026-11-28 · Autor: NIA · Investigador para Bimy · Ficha: `fichas/oficio/ridaa-texto-vigente-siss.md`
+Convención: [V iura] leído en la réplica de BCN de iura.cl (28-nov-2026) · [I] uso de obra en Chile sin fuente escrita verificada. No repite términos ya definidos en otros glosarios (RIDAA, SISS, prestador, factibilidad sanitaria, arranque, unión domiciliaria, arranque provisorio de faena, as built, prueba de bola/luz, prueba de humo).
+
+- **Certificado de Instalaciones de Agua Potable y de Alcantarillado**: documento de la empresa sanitaria que acredita que las instalaciones del inmueble están conectadas a sus redes e incorporadas a su registro comercial (o que la solución particular está autorizada por Salud); trae n.º de cliente, n.º y lectura inicial del medidor y caudal comprometido. Va al legajo de recepción DOM. RIDAA art. 2 n.º 18 y art. 24. [V iura]
+- **Certificado de instalaciones de agua potable y desagües**: nombre que, según el RIDAA, usa la OGUC para el mismo certificado. RIDAA art. 2 n.º 18. [V iura]
+- **«Certificado de dotación»**: nombre coloquial en obra para el certificado de instalaciones o para la factibilidad «de dación» de servicio; no es término del RIDAA. [I]
+- **Proyecto informativo**: proyecto de la instalación domiciliaria que el proyectista entrega en dos copias al prestador, que lo archiva provisoriamente (20 días hábiles sin observaciones; 27 en total con observaciones). RIDAA arts. 17-18. [V iura]
+- **Archivo provisorio**: aceptación del proyecto informativo por el prestador, sin observaciones o con ellas subsanadas; habilita el inicio de las obras. RIDAA arts. 18 y 20. [V iura]
+- **Proyecto definitivo (de la instalación construida)**: original y dos copias del proyecto tal como se construyó, con los cambios de obra incluidos, firmado por un profesional de los arts. 9 o 33; requisito para la conexión. RIDAA arts. 22 y 31. [V iura]
+- **Conexión**: unión física del arranque de agua potable con la tubería de la red pública de distribución. RIDAA art. 2 n.º 11. [V iura]
+- **Empalme (sanitario)**: unión física de la unión domiciliaria de alcantarillado con la tubería de la red pública de recolección (no confundir con el empalme eléctrico). RIDAA art. 2 n.º 12. [V iura]
+- **Última cámara domiciliaria (UC)**: cámara dentro del predio más cercana al colector público, la última en el sentido del flujo; hasta ella llega la instalación domiciliaria de alcantarillado. RIDAA art. 2 n.º 2 y 13. [V iura]
+- **Red privada de distribución / de recolección**: parte de la instalación domiciliaria que sirve a más de un inmueble o departamento, en vías o espacios comunes exteriores; cumple condiciones de red pública (NCh 691, 1105, 1104) pero la mantiene el usuario. RIDAA arts. 2 n.º 7-8 y 5. [V iura]
+- **Arranque interior / unión domiciliaria interior**: tramos de la red privada que conectan cada edificación del conjunto (hasta la llave después del medidor remarcador / hasta su última cámara). RIDAA art. 2 n.º 19-20. [V iura]
+- **Boca de admisión**: extremo más alto de una tubería o cámara de alcantarillado que recibe aguas servidas; la prueba hidráulica se mide desde ahí (1,60 m). RIDAA arts. 40 a) y 105 a. [V iura]
+- **Tubería de descompresión**: tubería que se agrega a las descargas de edificios de más de 8 pisos (obligatoria entre 9 y 14) para evitar sifonaje por presión de aire. RIDAA arts. 40 i) y 98. [V iura]
+- **Ventilación principal**: tubería de ventilación de ≥ 75 mm en el punto más alto de la red, al menos una por empalme. RIDAA art. 97 a y f. [V iura]
+- **Cierre hidráulico (sello de agua, sifón)**: accesorio que, ventilado, mantiene un sello líquido contra el retorno de gases; se verifica en la prueba de humo (el agua sube 3 cm). RIDAA arts. 40 d) y 105 f. [V iura]
+- **Revisor independiente sanitario**: profesional que el interesado puede contratar para certificar proyecto y obra; su informe puede adjuntarse al certificado de la sanitaria. RIDAA art. 25. [V iura]
+- **Listado de materiales autorizados SISS**: registro que mantiene la SISS de materiales y componentes que se pueden usar en instalaciones domiciliarias; base para aceptar o rechazar un lote en obra. RIDAA arts. 6 y 42. [V iura]
+- **Autorización provisoria SISS**: permiso de 12 meses (prorrogable hasta 18) para un producto certificado con norma extranjera mientras se tramita la NCh en el INN. RIDAA arts. 42-43. [V iura]
+- **Prueba de cámara de inspección**: llenado de la cámara hasta su profundidad con nivel constante por ≥ 5 min, más revisión de sopladuras y estucos. RIDAA art. 105 g. [V iura]
+- **Segunda prueba (post relleno)**: repetición de la prueba hidráulica y de bola o luz después de rellenar la zanja. RIDAA art. 105 e. [V iura]
+- **Días hábiles (RIDAA)**: todos los plazos del reglamento se cuentan en días hábiles, según el art. 25 de la Ley 19.880 (vigente desde el 10-feb-2009). RIDAA art. 108. [V iura]

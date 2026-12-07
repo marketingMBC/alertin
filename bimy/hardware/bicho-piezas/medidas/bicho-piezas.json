@@ -1,0 +1,395 @@
+{
+ "piezas": [
+  {
+   "id": "P70",
+   "nombre": "Zócalo del mástil",
+   "carpeta": "mastil-camara",
+   "material": "PETG (o PLA)",
+   "rot_impresion": [
+    0,
+    0,
+    0
+   ],
+   "soportes": "No (brida en la cama)",
+   "notas": "4 M3x12 + tuercas a la rejilla (x = 70/100, y = 0/30). Perno transversal M3x30 + tuerca autoblocante sujeta la columna.",
+   "perfil": "PETG 0,2 mm · 4 paredes · 40 % giroide",
+   "archivo": "P70-zocalo-mastil",
+   "triangulos": 2108,
+   "caja_impresion_mm": [
+    50.0,
+    50.0,
+    30.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 19.29,
+   "gramos_estimados": 13.5
+  },
+  {
+   "id": "P71",
+   "nombre": "Columna del mástil",
+   "carpeta": "mastil-camara",
+   "material": "PETG (o PLA)",
+   "rot_impresion": [
+    90,
+    0,
+    0
+   ],
+   "soportes": "No: ACOSTADA, cachete dentado sobre la cama",
+   "notas": "Acostada: las capas siguen el largo y aguanta un vuelco (el mástil de pie se corta). Canal frontal para el cable plano.",
+   "perfil": "PETG 0,2 mm · 4 paredes · 30 % giroide · brim 4 mm",
+   "archivo": "P71-columna-mastil",
+   "triangulos": 2530,
+   "caja_impresion_mm": [
+    26.0,
+    225.0,
+    18.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 77.76,
+   "gramos_estimados": 54.3
+  },
+  {
+   "id": "P72",
+   "nombre": "Cuna de cámara con bisagra",
+   "carpeta": "mastil-camara",
+   "material": "PETG (o PLA)",
+   "rot_impresion": [
+    0,
+    90,
+    0
+   ],
+   "soportes": "Sí, mínimos: árbol solo desde la cama bajo la punta del disco de la bisagra",
+   "notas": "Placa frontal sobre la cama. Pi Camera v1.3 con 4 M2x6 autorroscantes; 8 ojales: derecha o cabeza abajo. Bisagra: M3x25 + tuerca mariposa; 36 dientes = pasos de 10 grados.",
+   "perfil": "PETG 0,16 mm · 4 paredes · 40 % giroide",
+   "archivo": "P72-cuna-camara",
+   "triangulos": 2164,
+   "caja_impresion_mm": [
+    34.0,
+    32.0,
+    40.5
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 10.99,
+   "gramos_estimados": 7.7
+  },
+  {
+   "id": "P73",
+   "nombre": "Porta-marcador ArUco 48 (blanco)",
+   "carpeta": "porta-marcador",
+   "material": "PLA mate blanco",
+   "rot_impresion": [
+    180,
+    0,
+    0
+   ],
+   "soportes": "No (cara del marcador sobre la cama)",
+   "notas": "Cara del marcador sobre la cama lisa (sale plana y mate). Bicolor con P73N, o lisa + sticker de vinilo mate de 100 x 100. 4 M3x12 desde abajo de la placa a tuercas atrapadas en las patas.",
+   "perfil": "PLA mate 0,2 mm · 3 paredes · 20 % giroide",
+   "archivo": "P73-porta-marcador-aruco48",
+   "triangulos": 1634,
+   "caja_impresion_mm": [
+    100.0,
+    100.0,
+    15.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 30.59,
+   "gramos_estimados": 20.9
+  },
+  {
+   "id": "P73N",
+   "nombre": "Inserto negro ArUco 48",
+   "carpeta": "porta-marcador",
+   "material": "PLA mate negro",
+   "rot_impresion": [
+    180,
+    0,
+    0
+   ],
+   "soportes": "No",
+   "notas": "Solo para impresión bicolor (AMS): se imprime junto con P73 desde porta-marcador-bicolor.3mf. 0,6 mm = 3 capas de 0,2.",
+   "perfil": "PLA mate 0,2 mm",
+   "archivo": "P73N-inserto-negro-aruco48",
+   "triangulos": 204,
+   "caja_impresion_mm": [
+    80.0,
+    80.0,
+    0.6
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 3.2,
+   "gramos_estimados": 2.2
+  },
+  {
+   "id": "P74",
+   "nombre": "Bandeja de la radio WOKY Hack v0",
+   "carpeta": "bandeja-radio",
+   "material": "PETG (o PLA)",
+   "rot_impresion": [
+    0,
+    0,
+    0
+   ],
+   "soportes": "No",
+   "notas": "4 M3x10 + tuercas a la rejilla (x = 130/-30, y = -50/-60), bajo la radio. La radio va de espalda, pantalla y PTT arriba; la sujeta una correa de velcro de 20 mm por las ranuras. 207 x 88 mm: cama de 220 o más.",
+   "perfil": "PETG 0,2 mm · 3 paredes · 20 % giroide",
+   "archivo": "P74-bandeja-radio",
+   "triangulos": 712,
+   "caja_impresion_mm": [
+    207.0,
+    88.0,
+    29.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 149.66,
+   "gramos_estimados": 104.5
+  },
+  {
+   "id": "P75",
+   "nombre": "Parachoques frontal flexible",
+   "carpeta": "parachoques-flexible",
+   "material": "TPU 95A (o PETG)",
+   "rot_impresion": [
+    0,
+    0,
+    0
+   ],
+   "soportes": "No",
+   "notas": "Banda de 2,4 mm sobre 7 resortes en zigzag de 1,6 mm: cede ~6 mm y vuelve. Reemplaza al P05 en los mismos agujeros de la placa inferior (x = 140, y = +-60), por debajo: 2 M3x20 + tuercas.",
+   "perfil": "TPU 95A 0,24 mm · 3 paredes · 25 mm/s · sin retracción",
+   "archivo": "P75-parachoques-flexible",
+   "triangulos": 2508,
+   "caja_impresion_mm": [
+    49.0,
+    193.2,
+    30.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 48.34,
+   "gramos_estimados": 32.2
+  },
+  {
+   "id": "P76",
+   "nombre": "Bandeja de la Pi 3",
+   "carpeta": "pi3-bandeja-y-tapa",
+   "material": "PLA",
+   "rot_impresion": [
+    0,
+    0,
+    0
+   ],
+   "soportes": "No",
+   "notas": "Resuelve que los agujeros de la Pi (58 x 49) no calzan con la rejilla: 4 postes M2,5 (autorroscante M2,5x6) y 4 M3x10 a la rejilla (x = 30/90, y = -30/-50).",
+   "perfil": "PLA 0,2 mm · 3 paredes · 20 % giroide",
+   "archivo": "P76-bandeja-pi3",
+   "triangulos": 5142,
+   "caja_impresion_mm": [
+    108.0,
+    76.0,
+    8.0
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 21.4,
+   "gramos_estimados": 14.6
+  },
+  {
+   "id": "P77",
+   "nombre": "Tapa antipolvo de la Pi 3",
+   "carpeta": "pi3-bandeja-y-tapa",
+   "material": "PLA",
+   "rot_impresion": [
+    180,
+    0,
+    0
+   ],
+   "soportes": "No (techo sobre la cama)",
+   "notas": "Techo con 8 ranuras sobre el SoC + rejillas en dos costados; pasos para USB/Ethernet, HDMI, micro-USB, audio, cinta GPIO y cinta CSI. 4 M3x30 desde arriba a los postes de la bandeja. Alto 28 mm: cabe entre placas (34 mm libres).",
+   "perfil": "PLA 0,2 mm · 3 paredes · 15 % giroide",
+   "archivo": "P77-tapa-pi3",
+   "triangulos": 1736,
+   "caja_impresion_mm": [
+    108.0,
+    76.0,
+    27.8
+   ],
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "componentes": 1,
+   "volumen_cm3": 30.94,
+   "gramos_estimados": 21.1
+  }
+ ],
+ "fecha": "2026-11-28",
+ "autor": "ORBI · Desarrollador XR (agente de IA de MBC)",
+ "generador_base": "generar_bicho_v3.py @ cb79dcd (dev)",
+ "cotas": {
+  "cara_superior_placa_alta_mm": 93.0,
+  "cara_superior_placa_baja_mm": 49.0,
+  "lente_sobre_suelo_mm": 310.0,
+  "lente_x_mm": 115.3,
+  "columna_centro_xy_mm": [
+   85.0,
+   15.0
+  ],
+  "inclinaciones_grados": [
+   -20,
+   -10,
+   0,
+   10,
+   20,
+   30,
+   40
+  ],
+  "marcador": {
+   "id": 48,
+   "diccionario": "DICT_4X4_50",
+   "negro_mm": 80.0,
+   "total_con_borde_mm": 100.0,
+   "centro_xy_mm": [
+    6.0,
+    48.0
+   ],
+   "cara_superior_mm": 108.0,
+   "arriba_de_la_imagen": "+X (frente de Bicho)"
+  },
+  "radio": {
+   "espalda_sobre_mm": 106.0,
+   "cara_frontal_mm": 152.5,
+   "x_mm": [
+    -53.5,
+    146.5
+   ],
+   "y_centro_mm": -55.0
+  },
+  "parachoques": {
+   "z_mm": [
+    30.0,
+    60.0
+   ],
+   "x_frente_mm": 182,
+   "ancho_mm": 190
+  },
+  "pi": {
+   "centro_xy_mm": [
+    62.0,
+    -37.0
+   ],
+   "tapa_alto_sobre_placa_mm": 31.0,
+   "libre_entre_placas_mm": 34.0
+  }
+ },
+ "campo_vision_a_500mm": [
+  {
+   "inclinacion_grados": -20,
+   "ve_desde_mm": -120,
+   "ve_hasta_mm": 316,
+   "repisas": [
+    "B1 (25 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": -10,
+   "ve_desde_mm": 13,
+   "ve_hasta_mm": 404,
+   "repisas": [
+    "B1 (25 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": 0,
+   "ve_desde_mm": 121,
+   "ve_hasta_mm": 499,
+   "repisas": [
+    "B1 (25 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": 10,
+   "ve_desde_mm": 216,
+   "ve_hasta_mm": 607,
+   "repisas": [
+    "B1 (25 cm)",
+    "B2 (50 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": 20,
+   "ve_desde_mm": 304,
+   "ve_hasta_mm": 740,
+   "repisas": [
+    "B2 (50 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": 30,
+   "ve_desde_mm": 392,
+   "ve_hasta_mm": 921,
+   "repisas": [
+    "B2 (50 cm)",
+    "B3 (75 cm)"
+   ]
+  },
+  {
+   "inclinacion_grados": 40,
+   "ve_desde_mm": 485,
+   "ve_hasta_mm": 1201,
+   "repisas": [
+    "B2 (50 cm)",
+    "B3 (75 cm)"
+   ]
+  }
+ ],
+ "choques": {
+  "cuna vs columna a -20 grados": false,
+  "cámara vs columna a -20 grados": false,
+  "cuna vs columna a -10 grados": false,
+  "cámara vs columna a -10 grados": false,
+  "cuna vs columna a +0 grados": false,
+  "cámara vs columna a +0 grados": false,
+  "cuna vs columna a +10 grados": false,
+  "cámara vs columna a +10 grados": false,
+  "cuna vs columna a +20 grados": false,
+  "cámara vs columna a +20 grados": false,
+  "cuna vs columna a +30 grados": false,
+  "cámara vs columna a +30 grados": false,
+  "cuna vs columna a +40 grados": false,
+  "cámara vs columna a +40 grados": false,
+  "P70 vs P74": false,
+  "P70 vs P73": false,
+  "P73 vs P74": false,
+  "P74 vs P42": false,
+  "P73 vs P42": false,
+  "P74 vs P43": false,
+  "P76 vs P77": false,
+  "P75 vs P20 inferior": false,
+  "P75 vs P20 superior": false,
+  "P77 vs P20 inferior": false,
+  "P77 vs P20 superior": false,
+  "P75 vs Rueda 65 mm": false,
+  "P75 vs Rueda 65 mm.001": false,
+  "P75 vs Rueda 65 mm.002": false,
+  "P75 vs Rueda 65 mm.003": false,
+  "radio vs bandeja": false,
+  "radio vs mástil (zócalo)": false
+ },
+ "glb_mb": {
+  "armado": 4.94,
+  "explotada": 4.95
+ }
+}

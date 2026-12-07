@@ -1,0 +1,21 @@
+# Glosario · control-hormigon-ensayos-nch
+
+- **Guía de despacho (del camión)**: documento que trae cada camión mixer con grado, árido, cono, aditivos, m³, hora de carga y n.º de camión; se revisa antes de descargar y se archiva como evidencia. Práctica de obra [I]; sellos y tiempos como control de transporte en Pétreos/Polpaico (vendedor).
+- **Muestra / toma de muestras**: porción de hormigón fresco sacada del camión según NCh 171 para medir cono, temperatura y moldear probetas. MINVU-ICH Manual de Ensayos 2025.
+- **Probeta (cilindro)**: cilindro de 150 × 300 mm moldeado y curado según NCh 1017 y ensayado a compresión según NCh 1037. MINVU-ICH 2025.
+- **Probetas gemelas**: dos o más probetas de la misma muestra ensayadas a la misma edad; su promedio es el resultado de ensayo. MINVU 2018/2025; ACI FAQ.
+- **Refrentado**: capa que se pone en las caras de carga del cilindro o testigo para que queden planas (NCh 1172); mal hecho baja el resultado. MINVU-ICH 2025.
+- **Resistencia potencial**: la que mide la probeta curada en condiciones normalizadas; es la que se usa para aceptar. MINVU-ICH 2025; Holmgren 2002.
+- **Resistencia real (in situ)**: la que tiene el hormigón en el elemento, con su curado real; se estima con testigos. Holmgren 2002 (RIC UC).
+- **Probeta de obra**: probeta curada junto al elemento para decidir descimbre o tensado; no sirve para aceptación. NRMCA 2024.
+- **Fracción defectuosa**: proporción de resultados bajo f'c que la especificación acepta (enfoque de NCh 1998); se fija en las EETT. UCSC 2017 sobre NCh 1998:1989.
+- **Promedio móvil de 3 consecutivos**: criterio ACI 318: cada promedio de tres ensayos seguidos debe ser ≥ f'c. ACI FAQ.
+- **Investigación de baja resistencia**: secuencia que se abre cuando un resultado individual cae bajo el límite: revisar ensayo, cálculo, ensayos no destructivos, testigos, prueba de carga. NRMCA 2024.
+- **Testigo (core)**: cilindro extraído con sonda diamantada del hormigón endurecido (NCh 1171) y corregido por esbeltez para compararlo con la probeta normal. UCSC 2017; Holmgren 2002.
+- **Esbeltez (h/d)**: relación altura/diámetro de un testigo; si no es la normal, se aplica un factor de corrección. UCSC 2017 (NCh 1171).
+- **Esclerómetro / martillo Schmidt / índice esclerométrico**: instrumento de rebote para estimar dureza superficial (NCh 1565); solo orientativo, no acepta ni rechaza. UCSC 2017.
+- **Certificado de ensaye**: informe del laboratorio inscrito con los resultados de compresión; la DOM los pide para la recepción definitiva. OGUC 5.2.6 n.º 7.
+- **Laboratorio inscrito (laboratorio oficial)**: laboratorio en el Registro Oficial del MINVU (DS 10/2002) en el área Hormigón y Morteros, acreditado ante el INN. OGUC 5.5.1; MINVU 2025.
+- **Libro de Obras**: libro de hojas originales y dos copias numeradas donde se anotan, firmadas y fechadas, las instrucciones y no conformidades; el original va a la DOM con la recepción. OGUC 1.2.7.
+- **Volumen en fresco**: base de cobro del premezclado según NCh 1934; no se calcula por cubicación del hormigón colocado. Pétreos/Polpaico (vendedor).
+- **Sobreconsumo / sobreespesor**: hormigón usado de más por moldajes deformados, derrames, restos de bomba o excavación; ~7 % geométrico promedio en edificación según ICH 2006. Pétreos/Polpaico (vendedor citando ICH).

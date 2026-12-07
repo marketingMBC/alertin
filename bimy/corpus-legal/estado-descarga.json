@@ -1,0 +1,172 @@
+{
+ "lguc-dfl-458": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=13560",
+  "bytes": 496075,
+  "idNorma": "13560",
+  "fechaVersion": "2222-02-02",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "oguc-ds-47": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=8201",
+  "bytes": 5099942,
+  "idNorma": "8201",
+  "fechaVersion": "2026-10-02",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21718": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21718",
+  "bytes": 66503,
+  "idNorma": "1208743",
+  "fechaVersion": "2025-07-11",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21826": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21826",
+  "bytes": 22195,
+  "idNorma": "1225430",
+  "fechaVersion": "2026-06-24",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-20016": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=20016",
+  "bytes": 9675,
+  "idNorma": "238277",
+  "fechaVersion": "2005-05-27",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21442": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21442",
+  "bytes": 593767,
+  "idNorma": "1174663",
+  "fechaVersion": "2026-09-23",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21305": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21305",
+  "bytes": 45743,
+  "idNorma": "1155887",
+  "fechaVersion": "2021-02-13",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-16744": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=16744",
+  "bytes": 147079,
+  "idNorma": "28650",
+  "fechaVersion": "2021-12-10",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ds-44-2024-mintrab": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1205298",
+  "bytes": 275843,
+  "idNorma": "1205298",
+  "fechaVersion": "2024-07-27",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ds-594-minsal": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=167766",
+  "bytes": 4257771,
+  "idNorma": "167766",
+  "fechaVersion": "2026-01-16",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ds-76-mintrab": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=257601",
+  "bytes": 43409,
+  "idNorma": "257601",
+  "fechaVersion": "2007-01-18",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-20123": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=20123",
+  "bytes": 33177,
+  "idNorma": "254080",
+  "fechaVersion": "2006-10-16",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "codigo-del-trabajo": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=207436",
+  "bytes": 1208676,
+  "idNorma": "207436",
+  "fechaVersion": "2026-07-23",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21561": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21561",
+  "bytes": 33266,
+  "idNorma": "1191554",
+  "fechaVersion": "2025-07-11",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21719": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21719",
+  "bytes": 89912,
+  "idNorma": "1209272",
+  "fechaVersion": "2026-02-05",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-21855": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21855",
+  "bytes": 8884,
+  "idNorma": "1230520",
+  "fechaVersion": "2026-11-23",
+  "errores": [],
+  "descargado": "2026-11-27"
+ },
+ "ley-19628": {
+  "ok": true,
+  "formato": "xml",
+  "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=19628",
+  "bytes": 48999,
+  "idNorma": "141599",
+  "fechaVersion": "2022-11-10",
+  "errores": [],
+  "descargado": "2026-11-27"
+ }
+}

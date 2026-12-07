@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BIMY Radio por dentro</title>
+<meta name="description" content="Cómo se construye la radio inteligente de BIMY: piezas, identidad, el viaje de una pregunta, subterráneos, firmware, la familia de dispositivos y su costo estimado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* VOICE  explicativo técnico para Rodrigo (no sabe de robótica): cada término con su frase simple
+   IDEA   la radio se abre como un producto de Apple: vista explotada, luego el viaje de una pregunta, el subterráneo, el firmware
+   PICTURE un canvas three.js fijo; cada sección es una escena que avanza con el scroll (web-3d-scroll-mbc)
+   COLOUR crema cálido con manchas difusas de arena #FFD99E, ámbar #FFB551 y naranja #FE9A48; tinta #1D1D1F; vidrio blanco
+   TYPE   Montserrat (Metabuild BIM) 800 titulares, 300 números grandes, 400-500 texto
+   LAYOUT escritorio: placa de vidrio a la izquierda, objeto 3D a la derecha · celular: 3D arriba, placa abajo */
+@property --m1{syntax:'<color>';inherits:true;initial-value:#FFD99E}
+@property --m2{syntax:'<color>';inherits:true;initial-value:#FFC6A0}
+@property --m3{syntax:'<color>';inherits:true;initial-value:#FFB551}
+@property --m4{syntax:'<color>';inherits:true;initial-value:#DCEBFF}
+:root{color-scheme:light;
+  --bg:light-dark(#FFF7EE,#17110C);--bg2:light-dark(#FBEFE6,#1E150E);
+  --ink:light-dark(#1D1D1F,#FFF4E8);--ink2:light-dark(#55545A,#D9CBBB);--ink3:light-dark(#6D6B6F,#B6A797);
+  --acc:light-dark(#B45309,#FFB551);--nar:#FE9A48;--amb:#FFB551;--are:#FFD99E;
+  --line:light-dark(rgba(60,60,67,.12),rgba(255,230,200,.14));
+  --glass1:light-dark(rgba(255,255,255,.72),rgba(48,36,26,.72));--glass2:light-dark(rgba(255,255,255,.5),rgba(34,25,18,.6));
+  --glassB:light-dark(rgba(255,255,255,.9),rgba(255,220,180,.16));--sh:light-dark(rgba(190,110,50,.16),rgba(0,0,0,.45));
+  --fog:light-dark(#FFF3E6,#1B130D);--blob:1;
+  --pad:max(5vw,16px);--r:28px;--f:Montserrat,system-ui,-apple-system,sans-serif;
+  --m1:#FFD99E;--m2:#FFC6A0;--m3:#FFB551;--m4:#DCEBFF;
+  transition:--m1 1.2s,--m2 1.2s,--m3 1.2s,--m4 1.2s}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--blob:.28}
+:root[data-tono=identidad]{--m1:#FFC6A0;--m2:#FFE57A;--m3:#E6DAFF;--m4:#FFD99E}
+:root[data-tono=viaje]{--m1:#D4E9FF;--m2:#FFD99E;--m3:#FFB551;--m4:#FFE1C9}
+:root[data-tono=subte]{--m1:#F2D9B6;--m2:#FFB551;--m3:#E8DCCB;--m4:#FFD99E}
+:root[data-tono=firmware]{--m1:#CFF3E4;--m2:#FFD99E;--m3:#FFC6A0;--m4:#E2F0FF}
+:root[data-tono=catalogo]{--m1:#FFE57A;--m2:#FFC6A0;--m3:#FE9A48;--m4:#FFF0D6}
+:root[data-tono=materiales]{--m1:#FFD99E;--m2:#FFF0D6;--m3:#FFB551;--m4:#FFE1C9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.fondo{position:fixed;inset:-12%;z-index:-1;pointer-events:none;opacity:var(--blob);filter:blur(40px);
+  background:radial-gradient(38% 34% at 14% 22%,var(--m1),transparent 70%),radial-gradient(34% 30% at 86% 16%,var(--m2),transparent 70%),radial-gradient(42% 38% at 78% 82%,var(--m3),transparent 72%),radial-gradient(38% 34% at 18% 86%,var(--m4),transparent 70%),linear-gradient(155deg,var(--bg),var(--bg2));
+  animation:deriva 36s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(34px,4.4vw,56px)}
+h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:14px}
+h3{font-size:clamp(20px,1.7vw,24px);margin:10px 0 8px}
+p{margin:0 0 10px;max-width:62ch}
+a{color:inherit}
+.vidrio{background:linear-gradient(180deg,var(--glass1),var(--glass2));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--glassB);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 var(--glassB),inset 0 -1px 0 rgba(180,110,50,.08),0 2px 6px var(--sh),0 30px 70px var(--sh)}
+.estado{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--glass1);border:1px solid var(--glassB);font-weight:600;font-size:13px;white-space:nowrap}
+.estado:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#FF9F0A)}
+.e-dis{--c:#FF9F0A}.e-pro{--c:#34C759}.e-med{--c:#2F80FF}.e-est{--c:#FE9A48}
+#gl{position:fixed;inset:0;width:100%;height:100lvh;display:block;z-index:0;transition:opacity .25s;pointer-events:none}
+.load{position:fixed;inset:auto 0 24px 0;text-align:center;z-index:1;color:var(--ink3);font-weight:600;font-size:14px;transition:opacity .8s;pointer-events:none}
+.load.gone{opacity:0}
+nav.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 10px) var(--pad) 10px}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:8px 10px 8px 18px;border-radius:999px}
+.marca{font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.marca i{width:22px;height:22px;border-radius:7px;background:linear-gradient(140deg,var(--are),var(--nar));box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.links{display:flex;gap:4px;font-weight:600;font-size:13.5px}
+.links a{text-decoration:none;color:var(--ink2);padding:7px 11px;border-radius:999px}
+.links a:hover{background:var(--glass1);color:var(--ink)}
+.sc{position:relative;z-index:2}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;pointer-events:none}
+.copy{position:absolute;z-index:3;left:var(--pad);top:50%;transform:translateY(-46%);width:min(460px,38vw);padding:26px 28px 22px;pointer-events:auto}
+.tarjetas{display:grid}
+.tarjeta{grid-area:1/1;opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
+.tarjeta.on{opacity:1;transform:none;filter:none}
+.tarjeta p{color:var(--ink2);font-size:16px}
+.tarjeta p b{color:var(--ink);font-weight:700}
+.lead{font-size:17px}
+.que{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.que li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;color:var(--ink2)}
+.que li b{display:block;color:var(--ink);font-size:15px}
+.que li:before{content:"";width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--c,var(--nar));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--nar)) 25%,transparent)}
+.puntos{display:flex;gap:6px;margin-top:16px}
+.puntos i{height:4px;flex:1;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.puntos i b{position:absolute;inset:0;background:linear-gradient(90deg,var(--amb),var(--nar));transform-origin:left;transform:scaleX(0)}
+.rots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.rot{position:absolute;left:0;top:0;opacity:0;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--glass1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glassB);box-shadow:0 6px 18px var(--sh);transition:opacity .3s}
+.rot:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--nar))}
+.burbuja{white-space:normal;max-width:230px;border-radius:18px;font-weight:600;line-height:1.35}
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--glassB)}
+.firma{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);margin-top:8px}
+.firma img{width:34px;height:34px;border-radius:9px}
+/* sección de materiales: fluye sobre la escena */
+.flujo{position:relative;z-index:2;padding:clamp(90px,12vh,140px) var(--pad) 80px}
+.flujo .in{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.flujo .vidrio{padding:clamp(20px,3vw,34px)}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
+.cifra{padding:20px 22px}
+.cifra .n{font-weight:300;font-size:clamp(34px,4vw,50px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.cifra .n small{font-size:.45em;font-weight:500;letter-spacing:0}
+.cifra p{font-size:14.5px;color:var(--ink2);margin:8px 0 0}
+.cifra h3{font-size:16px;margin:0 0 10px}
+.dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:700;text-align:left;font-size:13.5px;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{color:var(--ink);font-weight:600}
+td.m{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+th.m{text-align:right}
+tr.tot td{border-bottom:0;font-weight:800;color:var(--ink)}
+.nota{font-size:14px;color:var(--ink3);margin-top:12px}
+footer{position:relative;z-index:2;padding:10px var(--pad) 40px}
+footer .in{max-width:1240px;margin:0 auto;padding:22px 26px;font-size:14px;color:var(--ink2)}
+footer p{max-width:none}
+@media(max-width:1000px){.links{display:none}.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .copy{left:16px;right:16px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:none;width:auto;padding:18px 18px 14px;border-radius:24px}
+  .copy h2{font-size:20px;margin-bottom:4px}
+  h1{font-size:28px}
+  .tarjeta h3{font-size:18px;margin:6px 0 6px}
+  .tarjeta p,.lead{font-size:14.5px;margin-bottom:6px}
+  .que{gap:5px}.que li,.que li b{font-size:14px}
+  .solo-esc{display:none}
+  .estado{white-space:normal}
+  .que li span{font-size:14px}
+  .fotos{grid-template-columns:repeat(3,64px)}
+  .puntos{margin-top:10px}
+  .rot{font-size:12.5px;padding:5px 10px 5px 8px}
+  .burbuja{max-width:170px}
+}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--ink3);font-weight:600;text-align:left;white-space:nowrap}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before{content:none}}
+.rm .sc{height:auto!important}
+.rm .stick{position:relative;height:auto;min-height:100svh;overflow:visible}
+.rm .copy{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;width:min(560px,calc(100% - 32px));margin:100px 0 60px var(--pad)}
+.rm .tarjetas{display:block}
+.rm .tarjeta{opacity:1;transform:none;filter:none;margin-bottom:18px}
+.rm .puntos,.rm .rots{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tarjeta{transition:none}.fondo{animation:none}}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="load" id="load">Armando la radio…</div>
+<i id="fogref" style="color:var(--fog);display:none"></i>
+
+<nav class="top"><div class="in vidrio">
+  <a class="marca" href="#radio"><i></i>BIMY Radio por dentro</a>
+  <div class="links"><a href="#radio">Piezas</a><a href="#identidad">Identidad</a><a href="#viaje">Una pregunta</a><a href="#subte">Subterráneo</a><a href="#firmware">Firmware</a><a href="#catalogo">Dispositivos</a><a href="#materiales">Costo</a></div>
+</div></nav>
+
+<!-- 1 · LA RADIO Y SU VISTA EXPLOTADA -->
+<header class="sc" id="radio" data-escena="radio" data-sin-fundido data-cortes="0,.16,.32,.49,.66,.83,1" style="height:620vh">
+  <div class="stick">
+    <div class="rots" id="rot-radio" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <span class="estado e-dis">En diseño · prototipo v0 para el Hack CChC, 18-20 dic</span>
+          <h1 style="margin-top:14px">Tu radio, con BIMY dentro</h1>
+          <p class="lead" style="margin-top:12px">Un walkie-talkie de obra: aprietas el botón, preguntas y BIMY te responde con los datos de <b>tu</b> obra. Bajá y la radio se abre, pieza por pieza.</p>
+          <p class="solo-esc">Diseño técnico de ORBI, 28-nov-2026. Cada término técnico viene con su explicación en una frase.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>La caja y su cara</h3>
+          <ul class="que">
+            <li style="--c:#FE9A48"><div><b>Carcasa</b><span>Plástico ASA o PETG impreso, con junta de goma: aguanta sol, polvo y caídas. Meta del prototipo: IP54 (polvo y salpicaduras).</span></div></li>
+            <li style="--c:#2F80FF"><div><b>Anillo de luz</b><span>Te dice qué hace la radio: respira en azul cuando escucha, gira cuando piensa, verde listo, naranja si la pregunta quedó en cola.</span></div></li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>El cerebro y la llave</h3>
+          <ul class="que">
+            <li style="--c:#3E8E7E"><div><b>ESP32-S3</b><span>Un computador diminuto (USD 3-5) con WiFi: graba tu voz, la comprime y habla con el servidor.</span></div></li>
+            <li style="--c:#1D1D1F"><div><b>Chip de identidad (ATECC608C)</b><span>Guarda la llave secreta de esta radio y nunca la deja salir: copiar el programa no copia la identidad.</span></div></li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Oído y voz</h3>
+          <ul class="que">
+            <li style="--c:#FFB551"><div><b>Dos micrófonos</b><span>Separados 2-4 cm: comparando lo que oye cada uno, separan tu voz del ruido de la betonera. Es lo primero que hay que medir en obra.</span></div></li>
+            <li style="--c:#8A7F74"><div><b>Parlante de 40 mm</b><span>Por donde habla BIMY, con un amplificador de 2-3 W. Acepta audífono para lugares con ruido.</span></div></li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Lo que tocas</h3>
+          <ul class="que">
+            <li style="--c:#FE9A48"><div><b>Botón PTT</b><span>«Push-to-talk»: aprietas para hablar y sueltas para escuchar, como todo walkie. Grande, para usarlo con guantes.</span></div></li>
+            <li style="--c:#7FB7E8"><div><b>Lector NFC</b><span>Lee tu credencial de obra al empezar el turno, como cuando acercas la Bip! al torniquete.</span></div></li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Energía y señal</h3>
+          <ul class="que">
+            <li style="--c:#FFB551"><div><b>Batería 3.000 mAh</b><span>Litio con carga USB-C en un rack de la oficina de faena. Meta: un turno de 10 h (sin medir).</span></div></li>
+            <li style="--c:#34C759"><div><b>Antena y módem WiFi/4G</b><span>Usa el WiFi de la obra; si no hay, el 4G (Cat-1, el 4G normal de baja velocidad). LoRa opcional para mensajes cortos.</span></div></li>
+          </ul>
+        </article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · IDENTIDAD -->
+<section class="sc" id="identidad" data-escena="identidad" data-cortes="0,.2,.42,.62,.8,1" style="height:520vh" aria-label="Identidad">
+  <div class="stick">
+    <div class="rots" id="rot-identidad" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <h2>Quién habla y qué puede saber</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>La radio es de la obra</h3><p>Cada radio sale con su certificado. La oficina técnica escanea su QR en Metabuild BIM y la asigna a la obra; se entrega con acta, como una herramienta. <b>Una radio robada no sirve en otra obra.</b></p></article>
+        <article class="tarjeta"><h3>Tarjeta o PIN al iniciar turno</h3><p>Acercas tu credencial NFC o marcas un PIN de 4 dígitos. Desde ahí la radio sabe quién la usa, con qué rol y en qué obra. La sesión vence al final del turno o al dejarla en el cargador.</p></article>
+        <article class="tarjeta"><h3>El capataz: lo de su frente</h3><p>Planos y especificaciones de su partida, programa de su frente y procedimientos de seguridad. <b>No ve costos, contratos ni estados de pago.</b></p></article>
+        <article class="tarjeta"><h3>El jefe de terreno: además, avance y pago</h3><p>La misma pregunta le trae más: avance por elemento y el borrador del estado de pago. Lo sensible no se dice en voz alta: «te lo mandé al WhatsApp».</p></article>
+        <article class="tarjeta"><h3>Sin huella ni voz: la radio es tuya</h3><p>Durante tu turno, la radio y tu tarjeta dicen quién eres. <b>Sin biometría.</b> Los permisos los aplica la pasarela de BIMY, nunca el modelo de IA, y el registro de la radio no sirve como asistencia.</p></article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · EL VIAJE DE UNA PREGUNTA -->
+<section class="sc" id="viaje" data-escena="viaje" data-cortes="0,.2,.4,.6,.78,1" style="height:540vh" aria-label="El viaje de una pregunta">
+  <div class="stick">
+    <div class="rots" id="rot-viaje" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <h2>El viaje de una pregunta</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>1 · Aprietas y hablas</h3><p>«¿Qué dice el detalle de la viga del eje B, piso 8?» El anillo respira en azul y la radio graba mientras sostienes el botón (tope de 30 s). Al soltar suena un tono de «recibido» en menos de 0,3 s.</p></article>
+        <article class="tarjeta"><h3>2 · Sube por la obra</h3><p>El audio va comprimido (5 s de voz pesan ≈ 10 KB) y firmado por la radio, por WiFi o 4G, hasta el <b>gateway de obra</b>: un equipo en la oficina de faena que repite la señal y guarda una cola.</p></article>
+        <article class="tarjeta"><h3>3 · Una sola puerta</h3><p>Metabuild Agents verifica la radio y el turno y pasa la voz a texto. <b>El audio se borra al transcribir.</b> La pasarela de BIMY le entrega solo las herramientas que tu rol permite.</p></article>
+        <article class="tarjeta"><h3>4 · BIMY busca en tu obra</h3><p>Consulta Metabuild BIM y los datos de la obra a los que tienes acceso. Si la respuesta lleva cifras, repite lo que entendió antes de contestar.</p></article>
+        <article class="tarjeta"><h3>5 · Vuelve en dos partes</h3><p>Lo corto, con la voz de BIMY por la radio. Lo largo o el plano, al WhatsApp de BIMY en Metabuild Agents. De soltar el botón a la primera palabra: <b>≈ 3-7 s, estimado sin medir.</b></p></article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SUBTERRÁNEO -->
+<section class="sc" id="subte" data-escena="subte" data-cortes="0,.24,.48,.7,1" style="height:440vh" aria-label="Subterráneo">
+  <div class="stick">
+    <div class="rots" id="rot-subte" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <h2>Responde hasta donde llega la señal</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>El hormigón se come la señal</h3><p>Ninguna señal atraviesa bien cinco losas. Por eso no decimos «siempre conectado» bajo tierra: decimos qué pasa cuando no hay señal.</p></article>
+        <article class="tarjeta"><h3>Repetidores WiFi por piso</h3><p>La obra pone un repetidor por nivel, en <b>malla</b>: cada uno le pasa la señal al siguiente hasta llegar al gateway de la oficina de faena.</p></article>
+        <article class="tarjeta"><h3>LoRa, solo para texto</h3><p>Una radio de muy largo alcance y muy poca velocidad (915 MHz). Lleva avisos cortos, como «tengo una pregunta en cola». <b>Nunca voz.</b></p></article>
+        <article class="tarjeta"><h3>La cola sin conexión</h3><p>Sin nada, la radio guarda hasta ≈ 50 preguntas cifradas con su hora y el anillo se pone naranja. Al volver la señal las envía; si pasaron más de 5 min, la respuesta llega al WhatsApp.</p></article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · FIRMWARE -->
+<section class="sc" id="firmware" data-escena="firmware" data-cortes="0,.22,.48,.72,1" style="height:440vh" aria-label="Firmware">
+  <div class="stick">
+    <div class="rots" id="rot-firmware" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <h2>Firmware: el programa de adentro</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>Qué es</h3><p>El <b>firmware</b> es el programa que vive dentro de la radio y la hace funcionar: graba, comprime, maneja la batería y la conexión. Se mejora con el tiempo, así que hay que poder cambiarlo sin abrir la radio.</p></article>
+        <article class="tarjeta"><h3>Llega por el aire, firmado</h3><p>La versión nueva baja por WiFi o 4G («OTA»). Con <b>arranque seguro</b>, el chip solo arranca firmware firmado por MBC y aprobado por una persona: si alguien carga otro, no prende.</p></article>
+        <article class="tarjeta"><h3>Se instala en la mitad libre</h3><p>La memoria tiene dos mitades, A y B. La versión nueva entra en B y arranca <b>a prueba</b>: tiene 60 s para conectarse al servidor y confirmar que todo anda.</p></article>
+        <article class="tarjeta"><h3>Si falla, vuelve sola</h3><p>Si no se conecta o se reinicia 3 veces sin confirmar, vuelve a A, la que funcionaba. Cada versión llega primero al 5 % de las radios. <b>La radio nunca se reprograma sola.</b></p></article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CATÁLOGO -->
+<section class="sc" id="catalogo" data-escena="catalogo" data-cortes="0,.2,.4,.6,.8,1" style="height:540vh" aria-label="Dispositivos">
+  <div class="stick">
+    <div class="rots" id="rot-catalogo" aria-hidden="true"></div>
+    <div class="copy vidrio">
+      <h2>La voz y los ojos de BIMY</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><span class="estado e-dis">En diseño</span><h3>BIMY Radio</h3><p>El walkie-talkie que sabe con quién habla. Prototipo v0 en preparación para el Hack CChC sobre una placa de desarrollo; versión de obra en 2027. No reemplaza la radio de la grúa ni el canal de emergencia.</p></article>
+        <article class="tarjeta"><span class="estado e-dis">En diseño · demo en preparación</span><h3>BIMY Cam Pluma</h3><p>Una cámara en la pluma de la grúa torre mira la losa: cuánto tiene moldaje, fierro y hormigón, comparado con el modelo BIM. Energía solar propia; la instala la empresa de la grúa, con la grúa detenida.</p></article>
+        <article class="tarjeta"><span class="estado e-dis">En diseño · bodega en demo</span><h3>BIMY Cam Terreno</h3><p>Cámara 360° en el casco para revisar terminaciones antes de cerrar cielos, cámaras fijas en bodega y accesos, fotos por WhatsApp. Mide zonas, no personas, y difumina rostros.</p></article>
+        <article class="tarjeta"><span class="estado e-pro">Prototipo funcional de hackatón</span><h3>Bicho</h3><p>Robot de cuatro ruedas que escribe su propio código con Claude, se lo instala por WiFi y vuelve atrás si falla. <b>Es del equipo team-39 de Platanus Hack 26</b>, con su propia marca; en la demo del Hack CChC es un ojo extra.</p>
+          <div class="fotos"><img src="__FOTO:bicho-terminado__" alt="Bicho terminado: chasis naranja impreso de dos pisos, parlante y micrófono"><img src="__FOTO:bicho-lado__" alt="Bicho de lado: ruedas amarillas y micrófono omnidireccional"><img src="__FOTO:bicho-montaje__" alt="Montaje de la electrónica de Bicho sobre la placa amarilla"></div>
+          <div class="firma solo-esc"><img src="__FOTO:bicho-icono__" alt="Ícono de Bicho">Fotos y logo del repo del equipo, sin rostros.</div></article>
+        <article class="tarjeta"><span class="estado e-est">A medida · sin unidades en obra</span><h3>Robots a medida</h3><p>Si una tarea se repite, se puede automatizar: recorrer y fotografiar, medir temperatura de losas, contar en bodega. Diagnóstico, prototipo, prueba en obra y recién ahí se decide escalar.</p></article>
+      </div>
+      <div class="puntos"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · MATERIALES Y COSTO -->
+<section class="flujo" id="materiales" data-escena="materiales" aria-label="Materiales y costo">
+  <div class="in">
+    <div class="vidrio">
+      <span class="estado e-est">Todo estimado al 28-nov-2026</span>
+      <h2 style="margin-top:14px">Cuánto cuesta armar una, en piezas</h2>
+      <p>Rangos por unidad, sin ensamble del producto final ni precio de venta. Tipo de cambio de trabajo USD 1 = CLP 950 e importación puesta en Chile = precio de lista × 1,35. Ningún precio sale a un cliente sin reconfirmar.</p>
+    </div>
+    <div class="cifras">
+      <div class="cifra vidrio"><h3>v0 · Hack, dic 2026</h3><div class="n">USD 85-120</div><p>≈ CLP 110-155 mil puesto. Placa de desarrollo con micrófonos y parlante ya integrados.</p></div>
+      <div class="cifra vidrio"><h3>v1 · enero 2027</h3><div class="n">USD 100-150</div><p>≈ CLP 130-190 mil. Placa con módem celular, chip de identidad, OTA firmada y cola.</p></div>
+      <div class="cifra vidrio"><h3>Serie de 500 unidades</h3><div class="n">USD 65-115</div><p>Costo industrial: materiales USD 45-70 + ensamble, carcasa inyectada y certificación.</p></div>
+    </div>
+    <div class="dos">
+      <div class="vidrio">
+        <h3 style="margin-top:0">Lista de materiales v1, por unidad</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Pieza</th><th>Qué es</th><th class="m">USD</th></tr></thead>
+          <tbody>
+            <tr><td>LilyGO T-SIM7080G-S3</td><td data-l="Qué es">ESP32-S3 + módem LTE-M/NB-IoT + GPS (apagado)</td><td class="m" data-l="USD">30-45</td></tr>
+            <tr><td>o módem Cat-1 (SIMCom A7670)</td><td data-l="Qué es">4G normal, bandas por verificar</td><td class="m" data-l="USD">10-20</td></tr>
+            <tr><td>2 micrófonos MEMS</td><td data-l="Qué es">Micrófonos digitales del tamaño de un grano</td><td class="m" data-l="USD">4-10</td></tr>
+            <tr><td>Amplificador + parlante 40 mm</td><td data-l="Qué es">La voz de BIMY, 3 W</td><td class="m" data-l="USD">6-10</td></tr>
+            <tr><td>Chip de identidad ATECC608C</td><td data-l="Qué es">Guarda la llave de la radio</td><td class="m" data-l="USD">2-8</td></tr>
+            <tr><td>LoRa SX1262 (opcional)</td><td data-l="Qué es">Mensajes cortos bajo tierra</td><td class="m" data-l="USD">18-20</td></tr>
+            <tr><td>Batería 3.000 mAh + cargador</td><td data-l="Qué es">Un turno, con carga USB-C</td><td class="m" data-l="USD">12-18</td></tr>
+            <tr><td>Botón, anillo, NFC, carcasa</td><td data-l="Qué es">Lo que se toca y se ve</td><td class="m" data-l="USD">25-40</td></tr>
+            <tr class="tot"><td>Total por unidad</td><td data-l="">≈ CLP 130-190 mil puesto</td><td class="m" data-l="USD">100-150</td></tr>
+          </tbody>
+        </table></div>
+        <p class="nota">Referencia del camino comercial: radio Inrico T320 USD 190-250 + licencia Zello Work USD 8 por usuario al mes (snippets de tienda, sin abrir la fuente).</p>
+      </div>
+      <div class="vidrio">
+        <h3 style="margin-top:0">Qué se compra para el hack</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Compra</th><th class="m">CLP</th></tr></thead>
+          <tbody>
+            <tr><td>Chip prepago nuevo, para el WhatsApp de BIMY<br><span class="nota">Nunca usado en WhatsApp</span></td><td class="m">2-5 mil</td></tr>
+            <tr><td>2 × ESP32-S3-BOX-3<br><span class="nota">Las dos radios v0</span></td><td class="m">140-200 mil</td></tr>
+            <tr><td>2 lectores NFC, 10 tarjetas, 2 botones, 2 anillos</td><td class="m">40-60 mil</td></tr>
+            <tr><td>Router 4G con WiFi de 2,4 GHz<br><span class="nota">La red del evento puede ser solo 5 GHz</span></td><td class="m">40-70 mil</td></tr>
+            <tr><td>1 LilyGO T-SIM7080G-S3 + SIM<br><span class="nota">Medir 4G en un subterráneo real</span></td><td class="m">45-60 mil</td></tr>
+            <tr><td>2 × Heltec LoRa 32 V3<br><span class="nota">Medir cuántas losas atraviesa</span></td><td class="m">≈ 45 mil</td></tr>
+            <tr class="tot"><td>Total nuevo</td><td class="m">315-440 mil</td></tr>
+          </tbody>
+        </table></div>
+        <p class="nota">Cada compra la aprueba Rodrigo, una por una. Las radios FRS de respaldo ya están en el plan del hack.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in vidrio">
+  <p><b>Fuentes:</b> bimy/hardware/RADIO-INTELIGENTE.md v0.1, CATALOGO-DISPOSITIVOS.md v0.1 y GUION-EXPLICATIVO.md v0.1 (ORBI, 28-nov-2026); research/10-identidad-radio-biometria-legal.md (WALLS · Legal, agente de IA, no es asesoría legal). Fotos y logo de Bicho: repo del equipo team-39 de Platanus Hack 26, vistas sin rostros.</p>
+  <p><b>Sin medir todavía:</b> latencias, autonomía, transcripción con ruido de obra, cobertura en subterráneos y todos los precios. Borrador interno: no es una promesa a clientes.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script type="module">
+const THREE=window.THREE;
+/*__MOTOR__*/
+/*__RECETA__*/
+
+const $=s=>document.querySelector(s);
+const PI=Math.PI;
+const st=crearEscenario({THREE,canvas:$('#gl'),fundido:.18,onListo:()=>$('#load').classList.add('gone')});
+if(st.renderer){st.renderer.toneMapping=THREE.NoToneMapping}
+await document.fonts.ready.catch(()=>{});
+const FOG=getComputedStyle($('#fogref')).color;
+const C={crema:0xFFFBF5,hueso:0xF3EBE1,are:0xFFD99E,amb:0xFFB551,nar:0xFE9A48,ink:0x2A2A2E,pcb:0x3E7A6E,plata:0xD7DADF,azul:0x2F80FF,verde:0x34C759,naranjo:0xFF9F0A,rojo:0xFF5A4E,ama:0xFFC700,cel:0x9CCBF0,gris:0xE6DFD7};
+
+/* ---------- piezas comunes ---------- */
+function rb(w,h,d,r=.4,b=.08){
+  const s=new THREE.Shape(),W=w-2*b,H=h-2*b,x=-W/2,y=-H/2,q=Math.min(r,W/2-.001,H/2-.001);
+  s.moveTo(x+q,y);s.lineTo(x+W-q,y);s.quadraticCurveTo(x+W,y,x+W,y+q);s.lineTo(x+W,y+H-q);s.quadraticCurveTo(x+W,y+H,x+W-q,y+H);
+  s.lineTo(x+q,y+H);s.quadraticCurveTo(x,y+H,x,y+H-q);s.lineTo(x,y+q);s.quadraticCurveTo(x,y,x+q,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.01,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:8});
+  g.center();return g;
+}
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:0,...o});
+const mesh=(g,m)=>new THREE.Mesh(g,m);
+function escena(){const scene=new THREE.Scene();scene.fog=new THREE.Fog(new THREE.Color(FOG),70,190);const camera=new THREE.PerspectiveCamera(36,1,.3,800);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xffe3c8,2.1));const d=new THREE.DirectionalLight(0xfff3e6,2.2);d.position.set(10,16,12);scene.add(d);
+  const d2=new THREE.DirectionalLight(0xffc89a,.9);d2.position.set(-12,6,-10);scene.add(d2);return {scene,camera}}
+let SOMB=null;
+function sombra(r=6){if(!SOMB)SOMB=texCanvas(THREE,128,128,g=>{const x=g.createRadialGradient(64,64,0,64,64,64);x.addColorStop(0,'rgba(150,85,30,.28)');x.addColorStop(1,'rgba(150,85,30,0)');g.fillStyle=x;g.fillRect(0,0,128,128)});
+  const m=mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:SOMB,transparent:true,depthWrite:false}));m.rotation.x=-PI/2;return m}
+function placa(lineas,w,h,{bg='#FFFFFF',fg='#1D1D1F',sub='#6D6B6F',px=512}={}){
+  const ph=Math.round(px*h/w);
+  const t=texCanvas(THREE,px,ph,g=>{g.fillStyle=bg;g.fillRect(0,0,px,ph);g.textBaseline='middle';
+    const [a,b]=lineas,mx=px-ph*.36,fit=(w,sz)=>{g.font=`${w} ${sz}px Montserrat, sans-serif`;const m=g.measureText(a).width;if(m>mx)g.font=`${w} ${Math.floor(sz*mx/m)}px Montserrat, sans-serif`};g.fillStyle=fg;fit(800,Math.round(ph*(b?.3:.38)));g.fillText(a,ph*.18,b?ph*.36:ph*.52);
+    if(b){g.fillStyle=sub;g.font=`600 ${Math.round(ph*.2)}px Montserrat, sans-serif`;g.fillText(b,ph*.18,ph*.72)}});
+  return mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));
+}
+function rots(id,lista){const box=document.getElementById(id);box.innerHTML=lista.map(([k,t,c,cls])=>`<span class="rot ${cls||''}" data-k="${k}" style="--c:${c||'#FE9A48'}">${t}</span>`).join('');
+  const o={};box.querySelectorAll('.rot').forEach(e=>o[e.dataset.k]=e);return o}
+const V=new THREE.Vector3();
+const wp=(o,dx=0,dy=0,dz=0)=>o.getWorldPosition(V).add(new THREE.Vector3(dx,dy,dz)).clone();
+
+/* ---------- la radio ---------- */
+function hacerRadio(){
+  const g=new THREE.Group(),P={};
+  const add=(id,o,pos,ex)=>{o.position.set(...pos);o.userData.p0=o.position.clone();o.userData.ex=new THREE.Vector3(...ex);g.add(o);P[id]=o;return o};
+  add('carcasa',mesh(rb(6,11,1.5,1.6,.3),M(C.hueso,{roughness:.75})),[0,0,-.55],[0,0,-7.5]);
+  const fr=new THREE.Group();fr.add(mesh(rb(6,11,.9,1.6,.3),M(C.crema,{roughness:.6})));
+  const rej=texCanvas(THREE,128,128,x=>{x.fillStyle='#D9CFC4';x.beginPath();x.arc(64,64,64,0,7);x.fill();x.fillStyle='#8C8178';for(let i=0;i<9;i++)for(let j=0;j<9;j++){const a=14+i*12.5,b=14+j*12.5;if((a-64)**2+(b-64)**2<2600){x.beginPath();x.arc(a,b,3.2,0,7);x.fill()}}});
+  const rj=mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshStandardMaterial({map:rej,transparent:true,roughness:.9}));rj.position.set(0,-2.6,.46);fr.add(rj);
+  const logo=placa(['BIMY'],2.2,.55,{bg:'rgba(0,0,0,0)',fg:'#B45309',px:256});logo.position.set(0,-4.6,.46);fr.add(logo);
+  add('frente',fr,[0,0,.85],[0,0,5.2]);
+  const an=new THREE.Group();const ringM=new THREE.MeshStandardMaterial({color:C.azul,emissive:C.azul,emissiveIntensity:1.1,roughness:.3});
+  const ring=mesh(new THREE.TorusGeometry(1.5,.17,16,72),ringM);an.add(ring);
+  const vid=mesh(new THREE.CircleGeometry(1.8,48),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.08,transparent:true,opacity:.5,clearcoat:1}));vid.position.z=-.05;an.add(vid);
+  add('anillo',an,[0,2.4,1.36],[0,1.2,8]);
+  const esp=new THREE.Group();esp.add(mesh(rb(4.4,6.6,.16,.35,.04),M(C.pcb,{roughness:.7})));
+  const sh=mesh(rb(2.3,2.7,.32,.18,.05),M(C.plata,{metalness:.6,roughness:.35}));sh.position.set(0,.9,.24);esp.add(sh);
+  const et=placa(['ESP32-S3'],2,.5,{bg:'rgba(0,0,0,0)',fg:'#3A3A3E',px:256});et.position.set(0,.9,.41);esp.add(et);
+  add('esp',esp,[0,.4,.1],[0,0,1.4]);
+  add('chip',mesh(rb(1,1,.3,.12,.04),M(0x26262A,{roughness:.4})),[1.3,-1.9,.3],[5.2,-2.4,2.2]);
+  const mics=new THREE.Group();[-1.3,1.3].forEach(x=>{const m=mesh(new THREE.CylinderGeometry(.24,.24,.55,20),M(0x3A3A3E));m.position.x=x;mics.add(m);const f=mesh(new THREE.SphereGeometry(.34,16,12),M(C.amb,{roughness:1}));f.position.set(x,.38,0);mics.add(f)});
+  add('mics',mics,[0,5.5,0],[-.8,3.4,.8]);
+  const sp=new THREE.Group();const cono=mesh(new THREE.CylinderGeometry(1.35,.6,.7,36),M(0x8A7F74,{roughness:.6}));cono.rotation.x=PI/2;sp.add(cono);
+  const im=mesh(new THREE.CylinderGeometry(.55,.55,.5,24),M(C.plata,{metalness:.7,roughness:.3}));im.rotation.x=PI/2;im.position.z=-.5;sp.add(im);
+  add('parlante',sp,[0,-2.6,.2],[-5.4,-2.6,2.4]);
+  add('ptt',mesh(rb(.7,2.8,.9,.32,.12),M(C.nar,{roughness:.45})),[-3.15,1.6,0],[-2,4.5,4]);
+  const nfc=new THREE.Group();const nt=texCanvas(THREE,128,128,x=>{x.fillStyle='#F7F2EC';x.fillRect(0,0,128,128);x.strokeStyle='#C77A2A';x.lineWidth=3;for(let i=0;i<6;i++)x.strokeRect(14+i*7,14+i*7,100-i*14,100-i*14)});
+  nfc.add(mesh(new THREE.BoxGeometry(3,3,.1),new THREE.MeshStandardMaterial({map:nt,roughness:.6})));
+  add('nfc',nfc,[0,2.4,.55],[3.6,2.6,3.2]);
+  const bat=new THREE.Group();bat.add(mesh(rb(4.6,5,.9,.4,.1),M(C.amb,{roughness:.5})));const bl=placa(['3.000 mAh'],2.6,.6,{bg:'rgba(0,0,0,0)',fg:'#5A3200',px:256});bl.position.z=.46;bat.add(bl);
+  add('bateria',bat,[0,-1.7,-.75],[0,-1.2,-4.6]);
+  const ant=new THREE.Group();const st1=mesh(new THREE.CylinderGeometry(.34,.42,2.4,20),M(0x3A3A3E,{roughness:.8}));st1.position.y=1.1;ant.add(st1);
+  const tip=mesh(new THREE.SphereGeometry(.34,16,12),M(0x3A3A3E,{roughness:.8}));tip.position.y=2.3;ant.add(tip);
+  const mod=mesh(rb(1.8,1.3,.18,.12,.03),M(C.pcb));mod.position.set(-.4,-.9,0);ant.add(mod);
+  add('antena',ant,[1.9,5.2,-.3],[4,3.6,-1.4]);
+  const setAnillo=(c,i=1.1)=>{ringM.color.setHex(c);ringM.emissive.setHex(c);ringM.emissiveIntensity=i};
+  const abrir=e=>{for(const k in P){const o=P[k];o.position.copy(o.userData.p0).addScaledVector(o.userData.ex,e)}};
+  return {g,P,setAnillo,abrir,ring};
+}
+
+/* ---------- 1 · radio explotada ---------- */
+const NOMBRES=[['carcasa','Carcasa','#FE9A48'],['anillo','Anillo de luz','#2F80FF'],['esp','ESP32-S3','#3E8E7E'],['chip','Chip de identidad','#1D1D1F'],['mics','Micrófonos','#FFB551'],['parlante','Parlante','#8A7F74'],['ptt','Botón PTT','#FE9A48'],['nfc','Lector NFC','#7FB7E8'],['bateria','Batería','#FFB551'],['antena','Antena WiFi/4G','#34C759']];
+const GRUPOS=[[],['carcasa','anillo','frente'],['esp','chip'],['mics','parlante'],['ptt','nfc'],['bateria','antena']];
+st.registrar('radio',({movil})=>{
+  const {scene,camera}=escena();const R=hacerRadio();scene.add(R.g);const sb=sombra(9);sb.position.y=-7.5;scene.add(sb);
+  const L=rots('rot-radio',NOMBRES);
+  return {scene,camera,rmP:.4,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      const e=eio(ss(.1,.26,p));R.abrir(e);
+      const giro=(1-ss(.08,.2,p))*(t*.5)+ss(.08,.2,p)*(-.62+Math.sin(t*.25)*.06);
+      R.g.rotation.y=giro;R.g.rotation.x=.08*e;
+      R.setAnillo(C.azul,.7+.5*Math.sin(t*1.4)**2);
+      const f=st.retrato(1.45,.9),d=(18+22*e)*f;
+      camera.position.set(Math.sin(.5)*d*.55,3+4*e,Math.cos(.5)*d);camera.lookAt(0,.2+.6*e,0);
+      const CT=[0,.16,.32,.49,.66,.83,1];let card=0;for(let k=0;k<6;k++)if(p>=CT[k])card=k;const act=GRUPOS[card]||[];
+      NOMBRES.forEach(([k])=>{const el=L[k];const on=act.includes(k);
+        const o=ss(.22,.28,p)*(st.esMovil()&&!on?0:1)*(act.length>0&&!on?.4:1);
+        st.rotular(el,wp(R.P[k],0,k==='mics'||k==='antena'?2.2:1.4,0),camera,-20,-14,o)});
+    }};
+});
+
+/* ---------- 2 · identidad ---------- */
+st.registrar('identidad',()=>{
+  const {scene,camera}=escena();
+  const A=hacerRadio(),B=hacerRadio();A.g.scale.setScalar(.62);B.g.scale.setScalar(.62);scene.add(A.g,B.g);
+  const sa=sombra(5),sbb=sombra(5);scene.add(sa,sbb);
+  const tt=texCanvas(THREE,512,320,g=>{g.fillStyle='#FFFFFF';g.fillRect(0,0,512,320);g.fillStyle='#FE9A48';g.fillRect(0,0,512,70);g.fillStyle='#1D1D1F';g.font='800 46px Montserrat, sans-serif';g.fillText('Credencial de obra',28,150);g.fillStyle='#6D6B6F';g.font='600 32px Montserrat, sans-serif';g.fillText('Capataz · Frente B',28,210);g.fillText('NFC',28,270)});
+  const tarj=new THREE.Group();tarj.add(mesh(rb(3.6,2.3,.1,.28,.03),M(0xffffff,{roughness:.4})));const tf=mesh(new THREE.PlaneGeometry(3.3,2.06),new THREE.MeshBasicMaterial({map:tt}));tf.position.z=.06;tarj.add(tf);scene.add(tarj);
+  const BASES=['Planos del frente','Programa del frente','Seguridad','Avance por elemento','Estado de pago (borrador)'];
+  const col=(x)=>BASES.map((b,i)=>{const m=placa([b],5,1,{px:640});m.material.color.setHex(0xffffff);
+    const fondo=mesh(rb(5.3,1.2,.2,.3,.05),M(C.gris,{roughness:.6}));fondo.position.z=-.12;const g=new THREE.Group();g.add(fondo,m);g.position.set(x,5.6+i*1.45,0);g.userData.f=fondo;scene.add(g);return g});
+  const cA=col(-5.5),cB=col(5.5);
+  const tel=new THREE.Group();const ts=texCanvas(THREE,256,480,g=>{g.fillStyle='#F2EDE6';g.fillRect(0,0,256,480);g.fillStyle='#34C759';g.fillRect(0,0,256,64);g.fillStyle='#fff';g.font='700 26px Montserrat, sans-serif';g.fillText('BIMY',20,42);
+    g.fillStyle='#fff';g.fillRect(18,96,210,150);g.strokeStyle='#FE9A48';g.lineWidth=3;for(let i=0;i<5;i++){g.strokeRect(34+i*8,112+i*6,178-i*16,118-i*12)}
+    g.fillStyle='#DCF8C6';g.fillRect(18,264,210,80);g.fillStyle='#1D1D1F';g.font='600 18px Montserrat, sans-serif';g.fillText('Estado de pago',30,296);g.fillText('borrador · piso 8',30,324)});
+  tel.add(mesh(rb(2,3.8,.25,.35,.06),M(0x2A2A2E,{roughness:.3})));const pant=mesh(new THREE.PlaneGeometry(1.75,3.3),new THREE.MeshBasicMaterial({map:ts}));pant.position.z=.14;tel.add(pant);scene.add(tel);
+  const L=rots('rot-identidad',[['a','Capataz · Frente B','#FE9A48'],['b','Jefe de terreno','#B45309'],['ok','Turno iniciado','#34C759'],['wa','«Te lo mandé al WhatsApp»','#34C759','burbuja'],['sb','Sin huella ni voz','#2F80FF']]);
+  return {scene,camera,rmP:.7,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      const sp=ss(.4,.55,p);
+      A.g.position.set(-5.5*sp,0,0);B.g.position.set(5.5,0,0);B.g.scale.setScalar(.62*ss(.42,.56,p)+.001);
+      sa.position.set(A.g.position.x,-3.6,0);sbb.position.set(5.5,-3.6,0);sbb.scale.setScalar(ss(.42,.56,p)+.001);
+      A.g.rotation.y=-.25+Math.sin(t*.4)*.05;B.g.rotation.y=.25;
+      const tk=ss(.2,.34,p);tarj.position.set(lerp(7,A.g.position.x,tk),lerp(5,1.5,tk),lerp(5,1.6,tk));tarj.rotation.set(lerp(-.4,0,tk),lerp(-.7,-.25,tk),lerp(.3,0,tk));
+      tarj.visible=p<.5;tarj.scale.setScalar(1-ss(.4,.5,p)+.001);
+      const ok=p>.33;A.setAnillo(ok?C.verde:C.azul,.8+.4*Math.sin(t*1.5)**2);B.setAnillo(C.verde,.9);
+      const vis=ss(.52,.6,p);
+      cA.forEach((g,i)=>{g.scale.setScalar(vis+.001);const on=i<3&&p>.56;g.userData.f.material.color.setHex(on?C.amb:C.gris);g.children[1].material.opacity=on?1:.45});
+      cB.forEach((g,i)=>{g.scale.setScalar(ss(.6,.66,p)+.001);const on=p>(i<3?.64:.68+i*.015);g.userData.f.material.color.setHex(on?C.amb:C.gris);g.children[1].material.opacity=on?1:.45});
+      const tw=ss(.72,.8,p);tel.position.set(9.6,.6+Math.sin(t)*.15,2.4);tel.scale.setScalar(tw+.001);tel.rotation.y=-.35;
+      const f=st.retrato(1.25,.9);
+      const pos=[lerp(5,1.5,sp),lerp(2,7,sp),lerp(15,38,sp)*f],at=[lerp(0,1.5,sp),lerp(1,5.5,sp),0];
+      camera.position.set(...pos);camera.lookAt(...at);
+      st.rotular(L.ok,wp(A.g,0,4.6,0),camera,-50,-20,win(.33,.37,.48,.52,p));
+      st.rotular(L.a,new THREE.Vector3(-5.5,13.4,0),camera,-70,-10,ss(.55,.6,p));
+      st.rotular(L.b,new THREE.Vector3(5.5,13.4,0),camera,-60,-10,ss(.62,.66,p));
+      st.rotular(L.wa,wp(tel,0,2.6,0),camera,-90,-40,ss(.76,.8,p));
+      st.rotular(L.sb,new THREE.Vector3(0,-3.4,0),camera,-60,10,ss(.8,.84,p));
+    }};
+});
+
+/* ---------- 3 · viaje de una pregunta ---------- */
+st.registrar('viaje',()=>{
+  const {scene,camera}=escena();
+  const R=hacerRadio();R.g.scale.setScalar(.42);R.g.position.set(-15,2.3,4);R.g.rotation.y=.4;scene.add(R.g);
+  const gw=new THREE.Group();const cont=mesh(rb(6,3,3.2,.5,.15),M(C.crema));cont.position.y=1.5;gw.add(cont);const fr=mesh(rb(6.1,.4,3.3,.15,.05),M(C.nar));fr.position.y=2.4;gw.add(fr);
+  const mast=mesh(new THREE.CylinderGeometry(.09,.09,4,8),M(0x6A6A70));mast.position.set(2,5,0);gw.add(mast);const rt=mesh(rb(1.4,.4,.9,.15,.05),M(0xFFFFFF));rt.position.set(-1.6,3.3,0);gw.add(rt);
+  gw.position.set(-6,0,-2);scene.add(gw);
+  const pas=new THREE.Group();const arco=mesh(new THREE.TorusGeometry(3.4,.45,16,48,PI),M(C.nar,{roughness:.4}));arco.position.y=3;pas.add(arco);
+  [-3.4,3.4].forEach(x=>{const c=mesh(new THREE.CylinderGeometry(.45,.45,3,20),M(C.nar,{roughness:.4}));c.position.set(x,1.5,0);pas.add(c)});
+  const lock=new THREE.Group();lock.add(mesh(rb(1.3,1.1,.5,.2,.06),M(C.ink)));const asa=mesh(new THREE.TorusGeometry(.42,.1,10,24,PI),M(C.plata,{metalness:.6}));asa.position.y=.55;lock.add(asa);lock.position.set(0,6.9,0);pas.add(lock);
+  pas.position.set(3,0,-4);scene.add(pas);
+  const bim=new THREE.Group();for(let i=0;i<7;i++){const s=mesh(rb(6,.35,5,.4,.08),M(C.crema));s.position.y=i*1.5;bim.add(s);if(i<6){const v=mesh(new THREE.BoxGeometry(5.4,1.15,4.4),new THREE.MeshPhysicalMaterial({color:i%2?C.are:C.amb,transparent:true,opacity:.55,roughness:.2}));v.position.y=i*1.5+.75;bim.add(v)}}
+  bim.position.set(12,0,0);scene.add(bim);
+  const tel=new THREE.Group();tel.add(mesh(rb(1.6,3.1,.22,.3,.05),M(0x2A2A2E,{roughness:.3})));const ts=texCanvas(THREE,200,390,g=>{g.fillStyle='#F2EDE6';g.fillRect(0,0,200,390);g.fillStyle='#34C759';g.fillRect(0,0,200,50);g.fillStyle='#fff';g.font='700 22px Montserrat, sans-serif';g.fillText('BIMY',16,33);g.fillStyle='#fff';g.fillRect(14,70,172,130);g.strokeStyle='#FE9A48';g.lineWidth=3;g.strokeRect(30,84,140,100);g.beginPath();g.moveTo(30,134);g.lineTo(170,134);g.moveTo(100,84);g.lineTo(100,184);g.stroke();g.fillStyle='#DCF8C6';g.fillRect(14,214,172,60);g.fillStyle='#1D1D1F';g.font='600 16px Montserrat, sans-serif';g.fillText('Detalle viga eje B',24,250)});
+  const tp=mesh(new THREE.PlaneGeometry(1.4,2.75),new THREE.MeshBasicMaterial({map:ts}));tp.position.z=.12;tel.add(tp);tel.position.set(-8,2.4,9);tel.rotation.y=.35;scene.add(tel);
+  [R.g.position,gw.position,pas.position,bim.position,tel.position].forEach(p=>{const s=sombra(5);s.position.set(p.x,.02,p.z);scene.add(s)});
+  const ida=new THREE.CatmullRomCurve3([[-15,3,4],[-10.5,4,1.5],[-6,4.6,-2],[-1.5,5.5,-3.5],[3,4.5,-4],[7.5,5,-2],[12,6,0]].map(a=>new THREE.Vector3(...a)));
+  const voz=new THREE.CatmullRomCurve3([[12,8,0],[5,10,3],[-5,9.5,5],[-15,6.5,4]].map(a=>new THREE.Vector3(...a)));
+  const wa=new THREE.CatmullRomCurve3([[12,6,0],[6,4,7],[0,3.5,9.5],[-8,4.6,9]].map(a=>new THREE.Vector3(...a)));
+  const tubo=(c,col,o)=>{const m=mesh(new THREE.TubeGeometry(c,90,.07,8,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:o}));scene.add(m);return m};
+  tubo(ida,0x9CCBF0,.8);const tv=tubo(voz,C.nar,.7);const tw=tubo(wa,C.verde,.6);
+  const audio=mesh(new THREE.SphereGeometry(.6,24,16),new THREE.MeshStandardMaterial({color:C.azul,emissive:C.azul,emissiveIntensity:.8}));scene.add(audio);
+  const texto=mesh(rb(1.4,1,.12,.15,.03),M(0xffffff));scene.add(texto);
+  const resp=mesh(new THREE.SphereGeometry(.55,24,16),new THREE.MeshStandardMaterial({color:C.nar,emissive:C.nar,emissiveIntensity:.7}));scene.add(resp);
+  const doc=mesh(rb(1.2,1.5,.12,.15,.03),M(C.verde));scene.add(doc);
+  const L=rots('rot-viaje',[['r','Tu radio','#2F80FF'],['g','Gateway de obra','#FE9A48'],['p','Metabuild Agents · pasarela de BIMY','#B45309'],['b','Metabuild BIM','#FFB551'],['t','WhatsApp','#34C759'],['x','Audio borrado al transcribir','#FF5A4E']]);
+  const K=[{p:0,pos:[-13,7,20],at:[-14,3,2]},{p:.22,pos:[-6,9,22],at:[-7,3,0]},{p:.42,pos:[3,10,22],at:[2,3,-2]},{p:.62,pos:[11,11,24],at:[10,4,0]},{p:.82,pos:[2,16,46],at:[1,4,2]},{p:1,pos:[2,18,50],at:[1,4,2]}];
+  return {scene,camera,rmP:.9,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      const u=ss(.08,.58,p),pt=ida.getPointAt(Math.min(1,u));
+      const borrar=ss(.4,.46,p);
+      audio.position.copy(pt);audio.scale.setScalar((1-borrar)*(1+.15*Math.sin(t*6))*ss(.02,.08,p)+.001);
+      texto.position.copy(pt);texto.scale.setScalar(1.7*borrar*(1-ss(.58,.62,p))+.001);texto.rotation.y=t;
+      const r=ss(.66,.92,p);resp.position.copy(voz.getPointAt(r));resp.scale.setScalar(ss(.64,.68,p)*(1-ss(.93,.97,p))+.001);
+      doc.position.copy(wa.getPointAt(r));doc.scale.setScalar(ss(.64,.68,p)*(1-ss(.93,.97,p))+.001);doc.rotation.y=t*1.3;
+      tv.material.opacity=.15+.6*ss(.62,.7,p);tw.material.opacity=.15+.55*ss(.62,.7,p);
+      R.setAnillo(p<.1?C.azul:p>.92?C.verde:0x5AC8FA,.6+.5*Math.sin(t*2)**2);lock.rotation.y=Math.sin(t*.8)*.3;
+      camPath(camera,K,p,st.retrato(1.3,.9));
+      st.rotular(L.r,wp(R.g,0,3.4,0),camera,-30,-10,1);st.rotular(L.g,wp(gw,0,4.8,0),camera,-50,-10,ss(.15,.22,p));
+      st.rotular(L.p,wp(pas,0,8.4,0),camera,-110,-14,ss(.32,.4,p));st.rotular(L.b,wp(bim,0,11,0),camera,-50,-10,ss(.5,.58,p));
+      st.rotular(L.t,wp(tel,0,2.4,0),camera,-30,-10,ss(.76,.84,p));st.rotular(L.x,wp(pas,0,-1.4,2),camera,-90,6,win(.43,.47,.62,.66,p));
+    }};
+});
+
+/* ---------- 4 · subterráneo ---------- */
+st.registrar('subte',()=>{
+  const {scene,camera}=escena();
+  const tierra=mesh(new THREE.PlaneGeometry(70,11),M(0xEED3AA,{roughness:1}));tierra.position.set(0,-5.5,-4);scene.add(tierra);
+  [-1,1].forEach(s=>{const b=mesh(new THREE.BoxGeometry(24,11,4),M(0xF2DCBA,{roughness:1}));b.position.set(s*20,-5.5,-2.6);scene.add(b)});
+  const linea=mesh(new THREE.BoxGeometry(70,.25,9),M(C.amb));linea.position.set(0,.1,-.5);scene.add(linea);
+  const nucleo=mesh(new THREE.BoxGeometry(1.6,26,2),M(C.hueso));nucleo.position.set(-5.4,4,-1.5);scene.add(nucleo);
+  const rep=[],ondas=[];
+  for(let L=-3;L<=5;L++){const y=L*3;const s=mesh(rb(16,.5,6,.3,.08),M(L<0?0xE6D8C6:C.crema));s.position.set(0,y-.25,0);scene.add(s);
+    const et=placa([L<0?'Nivel '+'\u2212'+(-L):L===0?'Calle':'Piso '+L],3,.75,{bg:'rgba(0,0,0,0)',fg:L<0?'#7A4A12':'#55545A',px:256});et.position.set(9.6,y+.7,3.05);scene.add(et);
+    if(L>-3){const r=new THREE.Group();r.add(mesh(rb(1.2,.8,.6,.2,.06),M(0xffffff)));const led=mesh(new THREE.SphereGeometry(.15,10,8),new THREE.MeshBasicMaterial({color:C.verde}));led.position.set(.3,.15,.32);r.add(led);
+      r.position.set(-3.6,y+.8,.8);scene.add(r);rep.push(r);
+      const o=mesh(new THREE.TorusGeometry(1,.06,6,40),new THREE.MeshBasicMaterial({color:C.verde,transparent:true,opacity:.4}));o.position.copy(r.position);scene.add(o);ondas.push(o)}}
+  const gw=new THREE.Group();gw.add(mesh(rb(4.4,2.4,3,.4,.12),M(C.crema)));const gs=mesh(rb(4.5,.35,3.1,.12,.04),M(C.nar));gs.position.y=.8;gw.add(gs);
+  const ma=mesh(new THREE.CylinderGeometry(.08,.08,3,8),M(0x6A6A70));ma.position.set(1.4,2.6,0);gw.add(ma);gw.position.set(13,1.45,1);scene.add(gw);
+  const R=hacerRadio();R.g.scale.setScalar(.3);scene.add(R.g);
+  const lora=[];for(let i=0;i<8;i++){const s=mesh(new THREE.SphereGeometry(.24,12,8),new THREE.MeshBasicMaterial({color:C.nar}));scene.add(s);lora.push(s)}
+  const camino=new THREE.CatmullRomCurve3([[4.5,-6.6,1.6],[8.5,-5.5,1.6],[10.5,-2.5,1.5],[12,1,1.2],[13,2.8,1]].map(a=>new THREE.Vector3(...a)));
+  const L=rots('rot-subte',[['n','Nivel \u22123 · sin señal','#FF9F0A'],['c','3 preguntas en cola','#FF9F0A'],['e','Enviadas desde el \u22122','#34C759'],['g','Gateway de obra','#FE9A48'],['l','LoRa · solo texto','#FE9A48'],['w','Repetidor WiFi','#34C759']]);
+  const K=[{p:0,pos:[4,5,50],at:[2,2.5,0]},{p:.3,pos:[1,2,40],at:[0,1,0]},{p:.55,pos:[9,-2,36],at:[7,-3,0]},{p:.8,pos:[6,-5,28],at:[5,-5.5,0]},{p:1,pos:[6,-4,30],at:[5,-5,0]}];
+  return {scene,camera,rmP:.85,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      const rv=ss(.22,.34,p);
+      rep.forEach((r,i)=>{r.scale.setScalar(rv+.001);const o=ondas[i],k=(t*.45+i*.17)%1;o.scale.setScalar(1+k*3.2);o.material.opacity=.45*(1-k)*rv});
+      const sube=ss(.86,.96,p);R.g.position.set(4,lerp(-7.3,-4.3,sube),1.8);R.g.rotation.y=-.3;
+      R.setAnillo(p<.6?C.azul:sube>.6?C.verde:C.naranjo,.7+.4*Math.sin(t*2)**2);
+      const lv=win(.48,.54,.72,.78,p);lora.forEach((s,i)=>{const k=(t*.25+i/8)%1;s.position.copy(camino.getPointAt(k));s.scale.setScalar(lv+.001)});
+      camPath(camera,K,p,st.retrato(1.3,.9));
+      st.rotular(L.n,new THREE.Vector3(4,-8.6,3),camera,-60,14,ss(.05,.12,p)*(1-sube));
+      st.rotular(L.c,wp(R.g,0,2,0),camera,-60,-34,win(.7,.75,.86,.9,p));
+      st.rotular(L.e,wp(R.g,0,2,0),camera,-60,-34,ss(.92,.96,p));
+      st.rotular(L.g,wp(gw,0,3.2,0),camera,-50,-10,ss(.3,.36,p));
+      st.rotular(L.w,wp(rep[3]||gw,0,1.2,0),camera,-50,-24,win(.26,.32,.46,.5,p));
+      st.rotular(L.l,new THREE.Vector3(10.5,-2.5,1.5),camera,14,0,lv);
+    }};
+});
+
+/* ---------- 5 · firmware ---------- */
+st.registrar('firmware',()=>{
+  const {scene,camera}=escena();
+  const base=new THREE.Group();scene.add(base);base.rotation.x=-.5;
+  base.add(mesh(rb(16,10,.5,.8,.12),M(C.pcb,{roughness:.7})));
+  for(let i=0;i<14;i++){const p=mesh(new THREE.BoxGeometry(.25,.08,.06),M(0xD9B24A,{metalness:.6,roughness:.3}));p.position.set(-6.5+i,-4.6,.27);base.add(p)}
+  const cpu=mesh(rb(3,3,.5,.25,.06),M(C.plata,{metalness:.6,roughness:.3}));cpu.position.set(0,2.6,.45);base.add(cpu);
+  const ce=placa(['ESP32-S3'],2.6,.6,{bg:'rgba(0,0,0,0)',fg:'#3A3A3E',px:256});ce.position.set(0,2.6,.72);base.add(ce);
+  const slot=(x,t1,t2)=>{const g=new THREE.Group();const b=mesh(rb(5.2,3.6,.6,.35,.08),M(0xffffff));g.add(b);const l=placa([t1,t2],4.6,1.6,{px:512});l.position.z=.32;g.add(l);g.position.set(x,-1.6,.55);base.add(g);g.userData.b=b;g.userData.l=l;return g};
+  const A=slot(-3.5,'Mitad A','v1.4 · funciona');const Bm=slot(3.5,'Mitad B','libre');
+  const lB2=placa(['Mitad B','v1.5 · a prueba'],4.6,1.6,{px:512});lB2.position.z=.33;lB2.visible=false;Bm.add(lB2);
+  const lB3=placa(['Mitad B','v1.5 · falló, se descarta'],4.6,1.6,{px:512});lB3.position.z=.34;lB3.visible=false;Bm.add(lB3);
+  const pk=new THREE.Group();pk.add(mesh(rb(3.6,2.4,1,.3,.1),M(C.amb)));const pl=placa(['v1.5','firmada por MBC'],3.2,1.4,{bg:'rgba(0,0,0,0)',fg:'#4A2A00',sub:'#6A4310',px:512});pl.position.z=.52;pk.add(pl);
+  const sello=mesh(new THREE.TorusGeometry(.5,.12,10,30),M(C.nar));sello.position.set(1.4,.9,.55);pk.add(sello);scene.add(pk);
+  const barra=mesh(new THREE.BoxGeometry(1,.3,.2),M(C.ama));barra.position.set(3.5,.6,.6);base.add(barra);
+  const flecha=mesh(new THREE.TorusGeometry(3.5,.18,10,48,PI),M(C.verde));flecha.position.set(0,.3,.9);base.add(flecha);
+  const R=hacerRadio();R.g.scale.setScalar(.3);R.g.position.set(7.6,-4.2,4.5);R.g.rotation.y=-.5;scene.add(R.g);
+  const L=rots('rot-firmware',[['f','Firmado por MBC','#FE9A48'],['t','60 s para confirmar','#FFC700'],['x','Falló: vuelve a A','#FF5A4E'],['o','5 % de las radios primero','#2F80FF']]);
+  return {scene,camera,rmP:.9,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      const baja=eio(ss(.22,.46,p));pk.position.set(lerp(3,4.4,baja),lerp(11,-.6,baja),lerp(1,1.6,baja));pk.rotation.set(lerp(.3,-.5,baja),lerp(-.4,0,baja),0);
+      pk.scale.setScalar((1-ss(.44,.5,p))*(p<.05?ss(0,.05,p):1)+.001);
+      const prueba=p>.48&&p<.78,falla=p>=.78;
+      lB2.visible=p>.48&&!falla;lB3.visible=falla;Bm.userData.l.visible=p<=.48;
+      Bm.userData.b.material.color.setHex(falla?0xFFD3CF:prueba?0xFFF1B8:0xffffff);
+      A.userData.b.material.color.setHex(falla?0xD5F5DE:0xffffff);
+      const tb=ss(.5,.72,p);barra.scale.x=4.8*tb+.001;barra.position.x=3.5-2.4+2.4*tb;barra.visible=p>.49&&p<.8;
+      flecha.scale.setScalar(ss(.78,.86,p)+.001);
+      R.setAnillo(falla?(p>.9?C.verde:C.rojo):prueba?C.ama:C.azul,.8+.4*Math.sin(t*2)**2);
+      const f=st.retrato(1.3,.9);camera.position.set(1+Math.sin(t*.2)*.5,5+3*(1-ss(.4,.6,p)),(31-3*ss(.4,.6,p))*f);camera.lookAt(1.5,1.5-1.5*ss(.4,.6,p),0);
+      st.rotular(L.f,wp(pk,0,1.8,0),camera,-60,-20,win(.24,.3,.42,.46,p));
+      st.rotular(L.t,wp(Bm,0,2.6,0),camera,-60,-20,win(.5,.54,.74,.78,p));
+      st.rotular(L.x,wp(A,0,4.2,0),camera,-60,-20,ss(.76,.8,p));
+      st.rotular(L.o,wp(R.g,0,2.4,0),camera,-90,-20,ss(.86,.9,p));
+    }};
+});
+
+/* ---------- 6 · catálogo ---------- */
+st.registrar('catalogo',({sec})=>{
+  const {scene,camera}=escena();const X=i=>i*15;
+  const ped=i=>{const g=new THREE.Group();const c=mesh(new THREE.CylinderGeometry(4,4.3,1,48),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.15,transmission:0,transparent:true,opacity:.75,clearcoat:1}));c.position.y=-.5;g.add(c);
+    const s=sombra(6);s.position.y=-1.02;g.add(s);g.position.x=X(i);scene.add(g);return g};
+  for(let i=0;i<5;i++)ped(i);
+  const R=hacerRadio();R.g.scale.setScalar(.5);R.g.position.set(X(0),2.8,0);scene.add(R.g);
+  const gr=new THREE.Group();const om=M(C.nar,{roughness:.5});
+  const mastil=mesh(new THREE.BoxGeometry(.8,10,.8),om);mastil.position.y=5;gr.add(mastil);
+  const pluma=mesh(new THREE.BoxGeometry(11,.5,.6),om);pluma.position.set(3,10.3,0);gr.add(pluma);
+  const contra=mesh(new THREE.BoxGeometry(3.6,.5,.6),om);contra.position.set(-3.6,10.3,0);gr.add(contra);
+  const cw=mesh(rb(1.2,1.4,1,.2,.05),M(0x8A8A90));cw.position.set(-4.8,9.4,0);gr.add(cw);
+  const cab=mesh(rb(1.2,1,1,.2,.05),M(C.crema));cab.position.set(.9,9.5,0);gr.add(cab);
+  const cam=new THREE.Group();cam.add(mesh(rb(.9,.7,.7,.15,.04),M(0xffffff)));const len=mesh(new THREE.CylinderGeometry(.22,.22,.25,16),M(0x2A2A2E));len.position.y=-.45;cam.add(len);cam.position.set(6.5,9.6,0);gr.add(cam);
+  const sol=mesh(new THREE.BoxGeometry(1.6,.06,1),M(0x3A5A8A,{metalness:.3,roughness:.3}));sol.position.set(4,10.7,0);sol.rotation.z=.3;gr.add(sol);
+  const vista=mesh(new THREE.ConeGeometry(2.2,9,24,1,true),new THREE.MeshBasicMaterial({color:C.amb,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));vista.position.set(6.5,4.8,0);gr.add(vista);
+  const losa=mesh(rb(7,.3,4,.2,.05),M(0xD9D2CA));losa.position.set(6.5,.2,0);gr.add(losa);
+  gr.scale.setScalar(.62);gr.position.set(X(1)-1.5,0,0);scene.add(gr);
+  const ct=new THREE.Group();const casco=mesh(new THREE.SphereGeometry(1.8,36,18,0,PI*2,0,PI/2),M(C.crema,{roughness:.35}));ct.add(casco);
+  const ala=mesh(new THREE.CylinderGeometry(2.4,2.4,.12,40),M(C.crema,{roughness:.35}));ala.scale.z=.85;ct.add(ala);
+  const c360=new THREE.Group();c360.add(mesh(new THREE.CylinderGeometry(.35,.35,1.1,20),M(0x2A2A2E)));[-1,1].forEach(s=>{const l=mesh(new THREE.SphereGeometry(.3,16,10),M(0x5AC8FA,{roughness:.1}));l.position.set(0,.35,s*.3);c360.add(l)});c360.position.y=2.3;ct.add(c360);
+  ct.position.set(X(2)-1.3,.3,0);scene.add(ct);
+  const fija=new THREE.Group();const poste=mesh(new THREE.CylinderGeometry(.12,.12,5,10),M(0x9A9AA0));poste.position.y=2.5;fija.add(poste);const cj=mesh(rb(1.8,.9,.9,.2,.05),M(0xffffff));cj.position.set(.6,5,0);fija.add(cj);
+  const cl2=mesh(new THREE.CylinderGeometry(.3,.3,.3,16),M(0x2A2A2E));cl2.rotation.z=PI/2;cl2.position.set(1.6,5,0);fija.add(cl2);fija.position.set(X(2)+2.4,0,-.8);scene.add(fija);
+  const src=sec.querySelector('.fotos img').src;const foto=fotoPlano(THREE,src,{ancho:6.6,marco:.18,sombra:false});foto.position.set(X(3),4,0);scene.add(foto);
+  const rm=new THREE.Group();const lm=new THREE.LineBasicMaterial({color:C.nar});
+  const edge=(g,p)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),lm);l.position.set(...p);rm.add(l);return l};
+  edge(new THREE.BoxGeometry(6,1,4),[0,1.6,0]);edge(new THREE.BoxGeometry(5,.2,3.4),[0,2.6,0]);
+  [[-2.2,1.1,2.2],[2.2,1.1,2.2],[-2.2,1.1,-2.2],[2.2,1.1,-2.2]].forEach(p=>{const w=edge(new THREE.CylinderGeometry(1,1,.6,14),p);w.rotation.x=PI/2});
+  edge(new THREE.CylinderGeometry(.15,.15,3,6),[1.8,4.2,0]);edge(new THREE.BoxGeometry(1.2,.8,.8),[1.8,6,0]);
+  rm.position.set(X(4),0,0);scene.add(rm);
+  const L=rots('rot-catalogo',[['0','Radio · en diseño','#FF9F0A'],['1','Cam Pluma · en diseño','#FF9F0A'],['2','Cam Terreno · en diseño','#FF9F0A'],['3','Bicho · team-39','#34C759'],['4','A medida','#FE9A48']]);
+  const K=[0,1,2,3,4].map((i,k)=>({p:k*.2+.1,pos:[X(i)+6,7,20],at:[X(i),3.6,0]}));K.unshift({p:0,pos:[X(0)+6,7,20],at:[X(0),3.6,0]});K.push({p:1,pos:[X(4)+6,7,20],at:[X(4),3.6,0]});
+  return {scene,camera,rmP:.5,
+    off:()=>st.esMovil()?[0,-.13]:[.2,0],
+    update(p,dt,t){
+      R.g.rotation.y=t*.4;R.setAnillo(C.azul,.7+.4*Math.sin(t*1.4)**2);ct.rotation.y=Math.sin(t*.5)*.4;rm.rotation.y=t*.3;foto.rotation.y=Math.sin(t*.4)*.12-.1;
+      vista.material.opacity=.1+.08*Math.sin(t*2)**2;
+      camPath(camera,K,p,st.retrato(1.25,.95));
+      const ob=[[R.g,4],[gr,7.8],[ct,4.2],[foto,6.6],[rm,7.4]];
+      ob.forEach(([o,h],i)=>{const d=Math.abs(p-(i*.2+.1));st.rotular(L[i],wp(o,0,h,0),camera,-60,-10,1-ss(.05,.09,d))});
+    }};
+});
+
+/* ---------- 7 · materiales (fondo) ---------- */
+st.registrar('materiales',()=>{
+  const {scene,camera}=escena();const R=hacerRadio();scene.add(R.g);R.g.rotation.x=-PI/2;
+  const orden=['carcasa','frente','anillo','esp','chip','mics','parlante','ptt','nfc','bateria','antena'];
+  orden.forEach((k,i)=>{const o=R.P[k];o.position.set((i%6)*8-20,-(Math.floor(i/6))*12+5,0);o.userData.p0=o.position.clone();o.rotation.set(0,0,0)});
+  const piso=mesh(new THREE.PlaneGeometry(90,60),M(0xFFF1DE,{roughness:1}));piso.rotation.x=-PI/2;piso.position.y=-1.2;scene.add(piso);
+  return {scene,camera,rmP:.5,
+    update(p,dt,t){R.setAnillo(C.azul,.8);camera.position.set(lerp(-8,8,p),62,40);camera.lookAt(lerp(-4,4,p),0,-2)}};
+});
+
+st.iniciar();
+/* tono del fondo según la escena activa */
+let tono='';
+addEventListener('scroll',()=>{const e=st.estado&&st.estado();const a=e&&e.activa||'radio';if(a!==tono){tono=a;document.documentElement.dataset.tono=a}},{passive:true});
+</script>
+</body>
+</html>

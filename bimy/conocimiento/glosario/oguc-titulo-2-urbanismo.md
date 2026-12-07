@@ -1,0 +1,52 @@
+# Glosario · OGUC Título 2 «De la planificación» (normas urbanísticas)
+Fuente base: OGUC (DS 47/1992 MINVU), LeyChile idNorma 8201, versión 2026-10-02; DS 68 (V. y U.) 2026, DO 2-oct-2026; LGUC (DFL 458/1975). Consultado 27-nov-2026.
+
+- **Normas urbanísticas**: disposiciones técnicas de la LGUC, la OGUC y el plan regulador que fijan qué y cuánto se puede construir en un predio (usos, agrupamiento, coeficientes, alturas, rasantes, distanciamientos, densidad, estacionamientos, etc.). OGUC art. 1.1.2.
+- **IPT (Instrumento de Planificación Territorial)**: plan regulador intercomunal o metropolitano, plan regulador comunal, plan seccional o límite urbano. OGUC cap. 2.1.
+- **PRC (Plan Regulador Comunal)**: instrumento municipal (Memoria, Ordenanza Local y planos) que zonifica la comuna y fija sus normas urbanísticas. OGUC arts. 2.1.10 y 2.1.10 bis.
+- **Ordenanza Local**: parte normativa del PRC, con las normas por zona. OGUC art. 2.1.10.
+- **Zona / subzona**: porción de la comuna con un mismo paquete de normas; si un predio cae en dos, la densidad y los coeficientes se pueden promediar. OGUC arts. 2.1.10 bis y 2.1.21.
+- **Normas supletorias**: reglas de la OGUC que rigen cuando el PRC no regula una materia (rasantes, distanciamientos, adosamiento, ochavo). OGUC arts. 2.5.4, 2.6.1 a 2.6.3.
+- **CIP (Certificado de Informaciones Previas)**: certificado de la DOM con la zona y las normas urbanísticas aplicables al predio; vale mientras no cambien esas normas. OGUC art. 1.4.4; LGUC art. 116.
+- **Cabida**: estimación de cuántos m² o unidades caben en un terreno según el CIP (jerga inmobiliaria, no término legal). Uso de mercado.
+- **Coeficiente de constructibilidad**: número que, multiplicado por la superficie del predio menos la afectación a utilidad pública, da los m² máximos construibles sobre el terreno. OGUC art. 1.1.2.
+- **Coeficiente de ocupación del suelo**: lo mismo, pero da los m² máximos del primer piso. OGUC art. 1.1.2.
+- **Coeficiente de ocupación de los pisos superiores**: lo mismo para cada piso sobre el primero. OGUC art. 1.1.2.
+- **Área libre**: lo que queda del predio después de aplicar el coeficiente de ocupación de suelo. OGUC art. 1.1.2.
+- **Superficie edificada**: superficie por piso a cara exterior de muros, sin vacíos, ductos ni escaleras de evacuación; lo techado y abierto cuenta al 50 %. OGUC arts. 1.1.2 y 5.1.11.
+- **Utilidad pública (afectación, DUP)**: franja del predio que el plan reserva para calles, plazas o parques; se descuenta del cálculo de coeficientes y no puede crecer en volumen. LGUC arts. 59 y 59 bis; OGUC art. 1.1.2.
+- **Densidad bruta**: unidades por hectárea, midiendo el predio más el espacio público adyacente hasta su eje (franja máxima de 30 m). OGUC art. 1.1.2.
+- **Densidad neta**: unidades por hectárea sobre el predio menos la afectación a utilidad pública. OGUC art. 1.1.2.
+- **Factor 2,8 / 1,4 hab/viv**: divisores para pasar la densidad en hab/ha a viviendas; 1,4 cerca de estaciones o de vías expresas y troncales (antes 4). OGUC art. 2.1.22 (DS 68/2026).
+- **Agrupamiento (aislado, pareado, continuo)**: forma de ubicar el edificio respecto de los deslindes que fija el PRC. OGUC arts. 2.6.1 y 1.1.2.
+- **Edificación aislada**: separada de los deslindes según rasantes y distanciamientos. OGUC art. 1.1.2.
+- **Edificación pareada**: dos edificaciones desde un deslinde común, construidas a la vez, con la misma fachada, altura y largo de pareo. OGUC arts. 1.1.2 y 2.6.1.
+- **Edificación continua (fachada continua)**: ocupa todo el frente entre deslindes laterales, con el plano de fachada y la altura del PRC. OGUC art. 1.1.2.
+- **Adosamiento**: edificación sobre terreno pegada al deslinde o dentro de la envolvente de 3,5 m de alto y 45°, en hasta el 40 % del deslinde. OGUC art. 2.6.2.
+- **Muro de adosamiento**: muro en el deslinde de al menos 2,0 m de alto y F-60 que cierra el cuerpo adosado. OGUC art. 2.6.2.
+- **Muro medianero**: muro compartido de una edificación pareada o continua; intervenirlo exige autorización notarial del vecino e informe estructural. OGUC art. 2.6.2.
+- **Rasante**: recta imaginaria inclinada (80°, 70° o 60° según la región, si el PRC no fija otra) que limita la envolvente del edificio desde los deslindes y el eje de la calle. OGUC arts. 1.1.2 y 2.6.3.
+- **Distanciamiento**: distancia horizontal mínima del deslinde al punto más cercano del edificio, sin contar aleros ni volados de techumbre. OGUC arts. 1.1.2 y 2.6.3.
+- **Fachada con vano / sin vano**: fachada con o sin ventanas o aberturas; define el distanciamiento según la tabla del 2.6.3. OGUC art. 2.6.3.
+- **Volumen teórico**: envolvente máxima en m³ que dejan rasantes, distanciamientos, antejardines y alturas en un terreno. OGUC art. 1.1.2.
+- **Suelo natural**: terreno antes de cualquier modificación artificial; desde ahí se miden alturas y rasantes. OGUC art. 1.1.2.
+- **Altura de edificación**: distancia vertical entre el suelo natural y un plano paralelo superior. OGUC art. 1.1.2.
+- **Piso subterráneo**: nivel bajo el terreno circundante; deja de serlo si emerge 50 % o más de sus paramentos exteriores. OGUC art. 1.1.2.
+- **Piso mecánico**: piso solo para instalaciones; arriba del edificio y oculto, no cuenta para altura ni constructibilidad. OGUC arts. 1.1.2 y 2.6.3.
+- **Plano comparativo de sombras**: plano que compara la sombra del proyecto con la del volumen teórico para poder romper la rasante. OGUC arts. 2.6.11 a 2.6.14.
+- **Línea oficial**: deslinde entre la propiedad privada y el bien nacional de uso público, indicado en el plan. OGUC art. 1.1.2.
+- **Línea de edificación**: línea del plan desde la cual se puede levantar el edificio. OGUC art. 1.1.2.
+- **Antejardín**: franja entre línea oficial y línea de edificación; admite portería, pérgola y estacionamientos de visitas en hasta 1/3 del frente. OGUC arts. 1.1.2 y 2.5.8.
+- **Ochavo**: chaflán de esquina en el edificio o cierro, perpendicular a la bisectriz; 4 m si nada se dice. OGUC arts. 1.1.2, 2.5.3 y 2.5.4.
+- **Usos de suelo**: seis tipos que admite o restringe el plan (residencial, equipamiento, actividades productivas, infraestructura, espacio público, área verde). OGUC arts. 1.1.2 y 2.1.24.
+- **Escala de equipamiento**: mayor, mediano, menor, básico o vecinal según carga de ocupación y vía que enfrenta. OGUC art. 2.1.36.
+- **Zona no edificable**: franja de protección de infraestructura peligrosa (alta tensión, gasoductos, aeropuertos) donde solo caben actividades transitorias. OGUC art. 2.1.17.
+- **Área de riesgo**: zona (inundable, de remoción en masa, volcánica, de falla o de riesgo antrópico) donde construir exige un estudio fundado aprobado. OGUC art. 2.1.17.
+- **Conjunto armónico**: proyecto que, por dimensión (desde 2.500 m²) o por localización junto a un monumento o inmueble de conservación histórica, accede a más constructibilidad y altura. LGUC arts. 107-109; OGUC arts. 2.6.4 a 2.6.19.
+- **Fusión predial**: unión de terrenos que da +30 % de constructibilidad. LGUC art. 63; OGUC art. 2.6.8.
+- **Estacionamiento doble**: cajón uno detrás de otro, perpendicular a la circulación; hasta 30 % del total. OGUC art. 2.4.2.
+- **Franja de circulación segura**: banda de 1,10 m junto al estacionamiento accesible que lo une a la ruta accesible. OGUC art. 2.4.2.
+- **Estacionamiento compartido**: cuota de equipamientos con horarios sucesivos cumplida con los mismos cajones, acreditando el título ante la DOM. OGUC art. 2.4.2.
+- **Rebaje de solera**: acceso vehicular por la vereda; máx. 14 m de largo y 7,5 m de cruce. OGUC art. 2.4.4.
+- **IMIV**: Informe de Mitigación de Impacto Vial; el mayor se exige para el permiso y el básico o intermedio, para la recepción. OGUC art. 1.5.1 (DS 68/2026).
+- **Vía expresa / troncal / colectora / de servicio / local**: categorías de vías del plan que condicionan accesos, equipamiento y los beneficios del DS 68. OGUC arts. 2.3.2 y 2.1.36.
