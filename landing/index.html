@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alertín · la radio de tu obra ahora responde</title>
+<meta name="description" content="Alertín se conecta a la radio que tu obra ya tiene: aprietas CONSULTA, preguntas por voz y te responde por el parlante de tu radio, con el detalle por WhatsApp. Demo para el Hack 2026 CChC.">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFB551'/%3E%3Ccircle cx='24' cy='38' r='6' fill='%23140b02'/%3E%3Cpath d='M34 30a12 12 0 0 1 0 16M40 24a20 20 0 0 1 0 28' stroke='%23140b02' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* VOICE  Alertín · walkie-talkie inteligente para la obra · equipo del Hack 2026 CChC, track «Agentes para la obra»
+   IDEA   parte de bimy/landing/v3-conectores (lista estilo Instinct + conectores), rebrandeada a Alertín, sin 3D
+   COLOUR negro, ámbar #FFB551 = Alertín y «API pública», arena #FFD99E = «por exportación», naranja #FF7A34 = «por acuerdo» y REPORTE
+   TYPE   Montserrat 800-900 titulares, 400-600 texto
+   DATOS  conectores.json: 79 fichas de mapacontech.cl (sitemap, 6-dic-2026) + bimy/research/08-mapa-contech-integraciones.md (27-nov-2026) */
+:root{
+  color-scheme:dark;
+  --bg:#0a0908;--bg2:#13110e;--bg3:#1a1713;--ink:#ffffff;--mut:#bdb3a5;--dim:#8a8073;
+  --amb:#FFB551;--or:#FE9A48;--sand:#FFD99E;--hot:#FF7A34;
+  --line:rgba(255,217,158,.14);--line2:rgba(255,217,158,.28);
+  --glass:rgba(16,14,11,.84);--on-amb:#140b02;
+  --r:14px;--pad:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:clamp(40px,5.4vw,80px);font-weight:900}
+h2{font-size:clamp(28px,3.6vw,50px);font-weight:800;max-width:20ch;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:60ch}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:14px}
+.kick:before{content:"";width:22px;height:2px;background:currentColor}
+.lead{color:var(--mut);font-size:17.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:1.5px solid var(--or);white-space:nowrap;cursor:pointer;background:none;color:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn.fill{background:var(--or);color:var(--on-amb)}
+.btn.fill:hover{background:var(--amb)}
+.btn.line:hover{background:rgba(254,154,72,.12)}
+.btn:focus-visible,.chip:focus-visible,.srch input:focus-visible,.more:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--amb);display:grid;place-items:center;flex:none}
+.mark svg{width:24px;height:24px}
+
+nav.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 12px) max(var(--pad),env(safe-area-inset-right,0px)) 12px max(var(--pad),env(safe-area-inset-left,0px));background:linear-gradient(to bottom,rgba(10,9,8,.9),rgba(10,9,8,.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;text-decoration:none}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--mut);line-height:1.1}
+.links{display:flex;gap:22px;font-weight:600;font-size:14px}
+.links a{text-decoration:none;color:var(--mut)}
+.links a:hover{color:var(--amb)}
+
+/* HERO */
+.hero{position:relative;padding:calc(120px + env(safe-area-inset-top,0px)) var(--pad) clamp(70px,8vw,110px);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(255,122,52,.16),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(255,181,81,.08),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sand);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;margin-bottom:18px;background:rgba(16,14,11,.7)}
+.pill i,.note i{width:8px;height:8px;border-radius:50%;background:var(--amb);animation:live 1.8s infinite;flex:none}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,181,81,.6)}70%{box-shadow:0 0 0 9px rgba(255,181,81,0)}100%{box-shadow:0 0 0 0 rgba(255,181,81,0)}}
+.hero p.big{font-size:clamp(17px,1.35vw,19.5px);color:#ece4d8;max-width:46ch;margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.decide{margin-top:22px;font-weight:800;font-size:15px;color:var(--sand);letter-spacing:.01em}
+.decide b{color:var(--amb)}
+
+/* consola de la radio */
+.radio{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#15120e,#0f0d0b);box-shadow:0 40px 100px rgba(0,0,0,.5);padding:18px;display:grid;gap:12px}
+.rh{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.rh span{display:inline-flex;align-items:center;gap:8px}
+.rh i{width:8px;height:8px;border-radius:50%;background:#5bd98a}
+.msg{border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
+.msg .who{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.msg.q{background:#1c1814;border:1px solid var(--line);}
+.msg.q .who{color:var(--mut)}
+.msg.a{background:rgba(255,181,81,.09);border:1px solid rgba(255,181,81,.4);}
+.msg.a .who{color:var(--amb)}
+.msg .tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:2px 8px;background:var(--hot);color:var(--on-amb)}
+.msg .tag.amb{background:var(--amb)}
+.wave{display:flex;align-items:center;gap:3px;height:18px;margin:2px 0 8px}
+.wave b{width:3px;border-radius:2px;background:var(--sand);height:30%;animation:wv 1s ease-in-out infinite}
+.wave b:nth-child(3n){animation-delay:.2s}.wave b:nth-child(3n+1){animation-delay:.4s}.wave b:nth-child(4n){animation-delay:.1s}
+@keyframes wv{0%,100%{height:25%}50%{height:100%}}
+.wa{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;border-radius:16px;padding:12px;background:#10140f;border:1px solid rgba(91,217,138,.3)}
+.wa svg{width:92px;height:72px;border-radius:10px;background:#f4ede2}
+.wa .who{color:#7fe3a5}
+.wa p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+.wa b{color:#e8efe9;font-weight:700}
+.fict{font-size:11.5px;color:var(--dim);margin:2px 2px 0;font-weight:600}
+
+/* secciones */
+.sec{position:relative;padding:clamp(80px,10vw,140px) var(--pad);border-top:1px solid var(--line)}
+.sec.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.step{border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:24px;display:flex;flex-direction:column;gap:10px}
+.step .n{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.step h3{font-size:22px;font-weight:800;margin:0}
+.step p{color:var(--mut);font-size:15px;margin:0}
+.step.c1{border-color:rgba(255,181,81,.35)}
+.btn22{flex:none;display:inline-grid;place-items:center;width:66px;height:66px;border-radius:50%;font-size:8.5px;font-weight:900;letter-spacing:.04em;color:var(--on-amb);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 0 0 4px #1c1814,0 0 0 5.5px var(--line2)}
+.btn22.q{background:var(--amb)}.btn22.r{background:var(--hot)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.rep{border:1px solid rgba(255,122,52,.4);border-radius:18px;background:rgba(255,122,52,.06);padding:24px;display:flex;gap:18px;align-items:flex-start}
+.rep h3{font-size:20px;font-weight:800}
+.rep p{color:var(--mut);font-size:15px;margin:0}
+.agents{border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:24px}
+.agents h3{font-size:20px;font-weight:800}
+.agents p{color:var(--mut);font-size:15px}
+.ag{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ag span{font-size:13px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:#ece4d8}
+.ag span.bimy{background:var(--amb);border-color:var(--amb);color:var(--on-amb)}
+
+/* dispositivo */
+.dev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+.diag{border:1px solid var(--line);border-radius:22px;background:radial-gradient(70% 80% at 50% 50%,rgba(255,181,81,.08),transparent 70%),#0f0d0b;padding:18px}
+.diag svg{width:100%;height:auto;display:block}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.part{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#0f0d0b}
+.part b{display:block;font-size:15px;font-weight:800;margin-bottom:2px}
+.part span{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
+.part.wide{grid-column:1/-1;border-color:rgba(255,217,158,.35);background:rgba(255,217,158,.04)}
+.proto{font-size:12.5px;color:var(--dim);margin-top:12px}
+
+/* CONECTORES · lista estilo Instinct */
+.lst{background:linear-gradient(180deg,var(--bg) 0%,#0f0c09 100%)}
+.note{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(255,181,81,.35);background:rgba(255,181,81,.06);border-radius:12px;padding:14px 18px;margin:26px 0 26px;font-size:15px;line-height:1.5;max-width:860px}
+.note i{margin-top:7px}
+.note b{color:var(--amb)}
+.home{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid rgba(255,181,81,.45);border-radius:18px;padding:18px 22px;background:linear-gradient(90deg,rgba(255,181,81,.1),rgba(255,181,81,.02));margin-bottom:26px}
+.home .ico{grid-area:auto;width:64px;height:64px;font-size:17px}
+.home .nm{font-size:19px}
+.tools{display:grid;gap:12px;margin-bottom:16px}
+.srch{position:relative;max-width:520px}
+.srch input{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line2);background:#0f0d0b;color:var(--ink);font:600 15px Montserrat,sans-serif;padding:0 18px 0 46px}
+.srch input::placeholder{color:var(--dim)}
+.srch svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flt .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:4px;min-width:84px}
+.chip{flex:none;font:700 13px Montserrat,sans-serif;color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{color:var(--on-amb);background:var(--sand);border-color:var(--sand)}
+.chip em{font-style:normal;opacity:.7;font-weight:600}
+.chip svg{flex:none}
+.count{font-size:14px;color:var(--mut);margin:10px 0 14px;font-weight:600}
+.count b{color:var(--ink)}
+.count .dm{color:#7fe3a5}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f0d0b;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"i m" "i k";gap:6px 16px;align-items:start;padding:18px 20px;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:-1px 0 0 -1px;transition:background .2s}
+.row:hover{background:rgba(255,217,158,.035)}
+.row[hidden]{display:none}
+.row.on{background:rgba(91,217,138,.06)}
+.ico{grid-area:i;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:16px;letter-spacing:-.03em;background:#1c1814;border:1.5px solid var(--line2);color:#f4ece0}
+.ico.k-api{border-color:rgba(255,181,81,.6)}
+.ico.k-export{border-color:rgba(255,217,158,.5)}
+.ico.k-acuerdo{border-color:rgba(255,122,52,.55)}
+.ico.sm{font-size:13px}
+.ico.self{background:var(--amb);color:var(--on-amb);border-color:var(--amb)}
+.main{grid-area:m}
+.nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;font-weight:800;font-size:16.5px;line-height:1.3}
+.nm small{font-weight:600;color:var(--dim);font-size:12.5px}
+.st{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:2px 8px;align-self:center}
+.st.map{color:var(--sand);border:1px solid var(--line2)}
+.st.out{color:var(--dim);border:1px dashed var(--line2)}
+.st.sv{color:var(--hot);border:1px solid rgba(255,122,52,.45)}
+.st.ok{background:#5bd98a;color:#04140a}
+.rd{color:var(--mut);font-size:14px;margin:3px 0 0;line-height:1.45}
+.ct{font-size:12px;color:var(--dim);margin-top:4px;font-weight:600}
+.bot{grid-area:k;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.kind{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.kind.api{color:var(--amb)}.kind.export{color:var(--sand)}.kind.acuerdo{color:var(--hot)}
+.row .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+.row .btn.line{border-color:var(--line2)}
+.row .btn.line:hover{border-color:var(--or)}
+.row.on .btn{border-color:rgba(91,217,138,.5);color:#7fe3a5}
+.more{display:block;margin:18px auto 0;font:700 14px Montserrat,sans-serif;color:var(--sand);background:none;border:1px solid var(--line2);border-radius:999px;padding:10px 20px;cursor:pointer}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);grid-column:1/-1}
+.fine{margin-top:16px;font-size:13px;color:var(--dim);max-width:none}
+.fine a{color:var(--sand)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;font-weight:700;margin:6px 0 0}
+.legend div{display:flex;align-items:center;gap:9px}
+.legend span{color:var(--dim);font-weight:600}
+
+/* modal de demo */
+dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line2);border-radius:22px;padding:0;background:#12100d;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:repeating-linear-gradient(-45deg,rgba(255,181,81,.14) 0 10px,rgba(255,181,81,.06) 10px 20px);border-bottom:1px solid rgba(255,181,81,.35);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amb)}
+.dbar button{background:none;border:0;color:var(--mut);font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+.dbody{padding:22px 24px 24px}
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.dhead .ico{width:52px;height:52px}
+.dhead h3{font-size:22px;font-weight:800;margin:0}
+.dhead small{color:var(--dim);font-weight:600;font-size:13px}
+.dsteps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;counter-reset:s}
+.dsteps li{counter-increment:s;position:relative;padding-left:42px;min-height:30px;padding-top:4px;font-size:15px;line-height:1.5}
+.dsteps li:before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--amb);color:var(--amb);font-weight:800;font-size:14px}
+.dsteps li.pre{counter-increment:none}
+.dsteps li.pre:before{content:"0";border-color:var(--hot);color:var(--hot)}
+.dknow{font-size:13.5px;color:var(--mut);border-left:3px solid var(--line2);padding:2px 0 2px 12px;margin:0 0 16px}
+.dwarn{font-size:13.5px;line-height:1.5;color:#efe6d8;background:rgba(255,181,81,.07);border:1px solid rgba(255,181,81,.3);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.dok{display:none;font-size:15px;font-weight:700;color:#7fe3a5;background:rgba(91,217,138,.08);border:1px solid rgba(91,217,138,.35);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.dact{display:flex;flex-wrap:wrap;gap:10px}
+
+/* privacidad */
+.priv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.pv{border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pv .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1c1814;border:1.5px solid var(--line2)}
+.pv .ci svg{width:22px;height:22px}
+.pv h3{font-size:18px;font-weight:800;margin:0}
+.pv p{color:var(--mut);font-size:14.5px;margin:0}
+.law{margin-top:18px;font-size:14.5px;color:var(--mut);max-width:80ch}
+.law b{color:var(--ink)}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;background:var(--bg2)}
+.cta:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 85% 20%,rgba(255,122,52,.18),transparent 70%);pointer-events:none}
+.cta .box{position:relative;border:1px solid rgba(255,181,81,.4);border-radius:26px;padding:clamp(28px,5vw,60px);background:linear-gradient(135deg,rgba(255,181,81,.1),rgba(16,14,11,.6))}
+.cta .date{font-size:clamp(22px,2.6vw,34px);font-weight:900;color:var(--amb);letter-spacing:-.02em;margin:6px 0 16px}
+.cta h2{max-width:22ch}
+.cta p{color:#e6ded2}
+
+footer{position:relative;background:var(--bg);font-size:13.5px;color:var(--mut);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px}
+footer b{color:var(--sand)}
+
+@media(max-width:1080px){.links{display:none}.priv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){
+  .hero .wrap,.dev{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .rows{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  nav .btn{display:none}
+  .hero{padding-top:calc(96px + env(safe-area-inset-top,0px))}
+  .hero h1{font-size:38px}
+  .priv{grid-template-columns:minmax(0,1fr)}
+  .parts{grid-template-columns:minmax(0,1fr)}
+  .home{grid-template-columns:52px minmax(0,1fr)}
+  .home .ico{width:52px;height:52px;font-size:16px}
+  .home .btn{grid-column:1/-1;justify-self:start}
+  .row{padding:16px;gap:6px 14px;grid-template-columns:44px minmax(0,1fr)}
+  .ico{width:44px;height:44px;font-size:15px;border-radius:12px}
+  .flt .lab{min-width:0;width:100%}
+  .flt.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-right:calc(-1*var(--pad))}
+  .flt.scroll .lab{display:none}
+  .chip{white-space:nowrap}
+  .wa{grid-template-columns:74px minmax(0,1fr)}
+  .wa svg{width:74px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill i,.note i,.wave b{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Principal"><div class="in">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#140b02" stroke-width="2.4" stroke-linecap="round"><circle cx="8.5" cy="14" r="2.6" fill="#140b02" stroke="none"/><path d="M13 10.5a5 5 0 0 1 0 7M16.5 7.5a9.5 9.5 0 0 1 0 13"/></svg></span><span>Alertín<small>Agentes para la obra</small></span></a>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#dispositivo">El dispositivo</a><a href="#conectores">Conectores</a><a href="#privacidad">Privacidad</a><a href="#hack">Hack 2026</a></div>
+  <a class="btn fill" href="#hack">Hack 2026 CChC</a>
+</div></nav>
+
+<main id="top">
+<!-- 1 · HERO -->
+<header class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i aria-hidden="true"></i>Prototipo · Hack 2026 CChC · Agentes para la obra</div>
+      <h1 id="h1">La radio de tu obra ahora responde</h1>
+      <p class="big">Primer día de una practicante. Está en una losa que no conoce, con un plano que todavía no sabe leer. Aprieta <b>CONSULTA</b> en su radio, pregunta en voz alta y Alertín le contesta por el parlante de esa misma radio, sin transmitir a la cuadrilla. El detalle le llega por WhatsApp.</p>
+      <div class="ctas"><a class="btn fill" href="#como">Cómo funciona</a><a class="btn line" href="#conectores">Ver conectores</a></div>
+      <div class="decide">Alertín propone, <b>una persona decide.</b></div>
+    </div>
+    <div class="radio" role="img" aria-label="Ejemplo de conversación: la practicante pregunta por radio dónde está y qué dice el plano; Alertín le responde por el parlante y le manda el detalle por WhatsApp.">
+      <div class="rh"><span><i></i>Radio de obra · canal 3</span><span>08:12</span></div>
+      <div class="msg q">
+        <div class="who"><span class="tag amb">CONSULTA</span>Practicante · primer día</div>
+        <div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        «¿Dónde estoy? ¿Qué dice el plano?»
+      </div>
+      <div class="msg a">
+        <div class="who">Alertín · solo por tu parlante</div>
+        «Estás en el piso 3, frente al eje C-4, en el frente de moldaje. El plano pide un muro de 20 centímetros con doble malla. Te mandé el corte al WhatsApp.»
+      </div>
+      <div class="wa">
+        <svg viewBox="0 0 92 72" aria-hidden="true"><g fill="none" stroke="#3b3128" stroke-width="1.4"><rect x="8" y="10" width="76" height="52"/><path d="M8 34h76M46 10v52M27 10v24M65 34v28"/></g><rect x="42" y="30" width="8" height="8" fill="#FF7A34"/><circle cx="46" cy="34" r="11" fill="none" stroke="#FF7A34" stroke-width="1.6"/><text x="10" y="8" font-size="6" font-family="Montserrat" font-weight="800" fill="#3b3128">C-4 · PISO 3</text></svg>
+        <div><div class="msg-who who" style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7fe3a5;margin-bottom:4px">WhatsApp · detalle</div><p><b>Corte del muro eje C-4</b>, piso 3. Lo leyó BIMY desde el modelo de la obra. ¿Necesitas a alguien? Te conecto con tu jefe de terreno.</p></div>
+      </div>
+      <p class="fict">Ejemplo ficticio para mostrar el flujo.</p>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · CÓMO FUNCIONA -->
+<section class="sec alt" id="como" aria-labelledby="como-h">
+  <div class="wrap">
+    <div class="kick">Cómo funciona</div>
+    <h2 id="como-h">Tres pasos, con la radio que ya tienes</h2>
+    <p class="lead">Alertín se instala entre tu radio y su micrófono de solapa. No cambias de equipo ni de canal, y la cuadrilla sigue hablando como siempre.</p>
+    <div class="steps">
+      <div class="step c1"><span class="btn22 q" aria-hidden="true">CONSULTA</span><div class="n">1 · Aprieta CONSULTA</div><h3>Pregunta en voz alta</h3><p>Mientras mantienes apretado el botón, Alertín escucha tu pregunta. Tu voz no sale al canal: la cuadrilla no la oye.</p></div>
+      <div class="step"><div class="n">2 · Alertín consulta</div><h3>Pregunta a quien sabe</h3><p>Reparte la pregunta entre agentes por especialidad y a BIMY, que lee los planos y el modelo de la obra. Si no sabe, te dice con quién hablar.</p></div>
+      <div class="step"><div class="n">3 · Responde</div><h3>Por tu parlante, con el detalle en WhatsApp</h3><p>Escuchas la respuesta corta en tu radio, sin transmitir a nadie más. El plano, la foto o la ficha te llegan por WhatsApp.</p></div>
+    </div>
+    <div class="split">
+      <div class="rep"><span class="btn22 r" aria-hidden="true">REPORTE</span><div><h3>Aprieta REPORTE para informar avance</h3><p>«Terminamos el moldaje del muro C-4.» Alertín lo deja como borrador y una persona lo aprueba antes de que cuente como avance.</p></div></div>
+      <div class="agents"><h3>Agentes que aprenden de tu gente</h3><p>Cada especialidad tiene su agente, nutrido por las personas de la obra que más saben de ese oficio.</p>
+        <div class="ag"><span>Fierro</span><span>Moldaje</span><span>Hormigón</span><span>Tabiquería</span><span class="bimy">BIMY · planos y modelo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · DISPOSITIVO -->
+<section class="sec" id="dispositivo" aria-labelledby="dev-h">
+  <div class="wrap">
+    <div class="kick">El dispositivo</div>
+    <h2 id="dev-h">Un módulo chico entre tu radio y tu micrófono</h2>
+    <p class="lead">Se conecta con el mismo cable de tu micrófono de solapa. Te identificas acercando tu credencial NFC: sin huella, sin rostro, sin voz biométrica.</p>
+    <div class="dev">
+      <div class="diag">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Diagrama: radio de la obra, cable tipo Kenwood, módulo Alertín con botones CONSULTA y REPORTE, y micrófono de solapa. La estación de obra en la oficina de faena conecta el módulo con internet.">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2119"/><stop offset="1" stop-color="#1a1410"/></linearGradient></defs>
+          <!-- radio -->
+          <rect x="30" y="70" width="86" height="170" rx="16" fill="url(#g1)" stroke="#5a4532" stroke-width="2"/>
+          <rect x="52" y="30" width="12" height="44" rx="5" fill="#3a2e24"/>
+          <rect x="44" y="92" width="58" height="40" rx="6" fill="#0f0d0b" stroke="#5a4532"/>
+          <g fill="#5a4532"><circle cx="58" cy="160" r="3"/><circle cx="73" cy="160" r="3"/><circle cx="88" cy="160" r="3"/><circle cx="58" cy="175" r="3"/><circle cx="73" cy="175" r="3"/><circle cx="88" cy="175" r="3"/><circle cx="58" cy="190" r="3"/><circle cx="73" cy="190" r="3"/><circle cx="88" cy="190" r="3"/></g>
+          <text x="73" y="266" text-anchor="middle" font-family="Montserrat" font-size="13" font-weight="800" fill="#bdb3a5">Tu radio</text>
+          <!-- cable -->
+          <path d="M116 150 C150 150 160 150 196 150" stroke="#FFD99E" stroke-width="3" fill="none" stroke-dasharray="7 4"/>
+          <text x="156" y="128" text-anchor="middle" font-family="Montserrat" font-size="10" font-weight="800" fill="#FFD99E">CABLE</text><text x="156" y="140" text-anchor="middle" font-family="Montserrat" font-size="10" font-weight="800" fill="#FFD99E">KENWOOD</text>
+          <!-- módulo -->
+          <rect x="196" y="78" width="168" height="150" rx="26" fill="#1c1814" stroke="#FFB551" stroke-width="2.5"/>
+          <text x="280" y="108" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="900" fill="#ffffff">Alertín</text>
+          <circle cx="240" cy="156" r="24" fill="#FFB551"/><circle cx="240" cy="156" r="24" fill="none" stroke="#140b02" stroke-opacity=".25" stroke-width="4"/>
+          <text x="240" y="159" text-anchor="middle" font-family="Montserrat" font-size="7.5" font-weight="900" fill="#140b02">CONSULTA</text>
+          <circle cx="320" cy="156" r="24" fill="#FF7A34"/><circle cx="320" cy="156" r="24" fill="none" stroke="#140b02" stroke-opacity=".25" stroke-width="4"/>
+          <text x="320" y="159" text-anchor="middle" font-family="Montserrat" font-size="7.5" font-weight="900" fill="#140b02">REPORTE</text>
+          <g fill="none" stroke="#8a8073" stroke-width="1.6" stroke-linecap="round"><path d="M270 205a8 8 0 0 1 0-10M265 209a14 14 0 0 1 0-18"/></g>
+          <text x="292" y="206" font-family="Montserrat" font-size="9.5" font-weight="800" fill="#8a8073">NFC</text>
+          <!-- micrófono -->
+          <path d="M364 150 C400 150 410 150 438 150" stroke="#FFD99E" stroke-width="3" fill="none" stroke-dasharray="7 4"/>
+          <rect x="438" y="112" width="62" height="88" rx="20" fill="url(#g1)" stroke="#5a4532" stroke-width="2"/>
+          <g fill="#5a4532"><rect x="452" y="128" width="34" height="3" rx="1.5"/><rect x="452" y="136" width="34" height="3" rx="1.5"/><rect x="452" y="144" width="34" height="3" rx="1.5"/></g>
+          <rect x="456" y="166" width="26" height="18" rx="5" fill="#3a2e24"/>
+          <text x="469" y="226" text-anchor="middle" font-family="Montserrat" font-size="13" font-weight="800" fill="#bdb3a5">Tu micrófono</text>
+          <text x="469" y="242" text-anchor="middle" font-family="Montserrat" font-size="13" font-weight="800" fill="#bdb3a5">de solapa</text>
+          <!-- estación -->
+          <path d="M280 228 L280 262" stroke="#FFB551" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <rect x="160" y="262" width="240" height="30" rx="10" fill="#0f0d0b" stroke="#5a4532"/>
+          <text x="280" y="281" text-anchor="middle" font-family="Montserrat" font-size="11" font-weight="800" fill="#FFD99E">Estación de obra · oficina de faena</text>
+        </svg>
+      </div>
+      <div>
+        <div class="parts">
+          <div class="part"><b>ESP32-S3 + códec de audio</b><span>El cerebro del módulo: escucha solo cuando aprietas CONSULTA o REPORTE.</span></div>
+          <div class="part"><b>Relé de paso directo</b><span>Deja la radio y el micrófono conectados directo mientras no consultas.</span></div>
+          <div class="part"><b>Botones industriales de 22 mm</b><span>CONSULTA y REPORTE, grandes para apretarlos con guante.</span></div>
+          <div class="part"><b>Batería LiPo</b><span>Recargable, para la jornada.</span></div>
+          <div class="part"><b>microSD</b><span>Configuración del módulo y mensajes en espera si se corta la señal.</span></div>
+          <div class="part"><b>Cable Kenwood</b><span>El conector de dos pines de tu micrófono de solapa.</span></div>
+          <div class="part"><b>Carcasa PETG impresa en 3D</b><span>Liviana, para obra, fácil de reimprimir.</span></div>
+          <div class="part"><b>Lector de credencial NFC</b><span>Sabe quién pregunta sin pedir datos biométricos.</span></div>
+          <div class="part wide"><b>Estación de obra en la oficina de faena</b><span>Conecta los módulos de la obra con Alertín y con los agentes. Vive donde ya está el router y el administrador.</span></div>
+        </div>
+        <p class="proto">Prototipo para el Hack 2026 CChC: las piezas y el diseño pueden cambiar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CONECTORES -->
+<section class="sec lst" id="conectores" aria-labelledby="lst-h">
+  <div class="wrap">
+    <div class="kick">Conectores · Mapa ConTech</div>
+    <h2 id="lst-h">Alertín aprende del software que tu obra ya usa</h2>
+    <p class="lead">Están todas las soluciones chilenas del Mapa ConTech de la CChC y Construir Innovando, más las plataformas que usan las constructoras y que no están en el mapa. Cada tarjeta dice con honestidad cómo se conectaría.</p>
+    <div class="note" role="note"><i aria-hidden="true"></i><span><b>Esto es una demostración.</b> Ningún conector está integrado todavía: todos son conectables o están en el roadmap. «Conectar» abre una explicación del flujo y «Simular conexión» solo cambia la tarjeta en tu pantalla; no se abre ninguna sesión ni se envía ningún dato.</span></div>
+
+    <div class="home">
+      <div class="ico self" aria-hidden="true">BIMY</div>
+      <div><div class="nm">BIMY<small>Metabuild BIM</small><span class="st map">Casa de Alertín</span></div><p class="rd">Lee los planos y el modelo de la obra para responder dónde estás y qué dice el plano. Es el primer agente con el que Alertín trabaja en el Hack.</p></div>
+      <a class="btn line" href="#como">Cómo participa</a>
+    </div>
+
+    <div class="tools">
+      <label class="srch"><span class="sr">Buscar conector</span><svg viewBox="0 0 24 24" fill="none" stroke="#8a8073" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busca: Procore, asistencia, BIM…" autocomplete="off"></label>
+      <div class="flt scroll" role="group" aria-label="Filtrar por categoría del Mapa ConTech" id="fCat"><span class="lab">Categoría</span></div>
+      <div class="flt" role="group" aria-label="Filtrar por cómo se conecta" id="fSt"><span class="lab">Cómo se conecta</span></div>
+      <div class="flt" role="group" aria-label="Filtrar por origen" id="fOr"><span class="lab">Origen</span></div>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="rows" id="rows"></div>
+    <button class="more" id="more" type="button"></button>
+    <div class="legend" aria-hidden="true">
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFB551" stroke-width="3" stroke-linecap="round"/></svg>API pública <span>docs abiertas, con autorización de tu constructora</span></div>
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FFD99E" stroke-width="3" stroke-dasharray="7 4"/></svg>Por exportación <span>Excel, IFC, MS Project</span></div>
+      <div><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#FF7A34" stroke-width="3" stroke-dasharray="0.5 5" stroke-linecap="round"/></svg>Por acuerdo <span>sin API pública: se acuerda con el proveedor</span></div>
+    </div>
+    <p class="fine">Las marcas pertenecen a sus dueños; los monogramas no son sus logos ni indican una alianza. Fuentes: fichas de Chile del <a href="https://www.mapacontech.cl" target="_blank" rel="noopener">Mapa ConTech</a> (CChC y Construir Innovando, leídas el 6-dic-2026) y revisión de la documentación pública de cada proveedor (27-nov-2026). «Por confirmar» marca los que no pudimos revisar.</p>
+  </div>
+</section>
+
+<!-- 5 · PRIVACIDAD -->
+<section class="sec alt" id="privacidad" aria-labelledby="priv-h">
+  <div class="wrap">
+    <div class="kick">Privacidad</div>
+    <h2 id="priv-h">Escucha cuando tú quieres, y nada más</h2>
+    <div class="priv">
+      <div class="pv"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB551" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Solo con CONSULTA</h3><p>El micrófono de Alertín se abre únicamente mientras aprietas CONSULTA o REPORTE.</p></div>
+      <div class="pv"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD99E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h3l3-6 4 12 3-6h3"/><path d="M3 3l18 18"/></svg></div><h3>No graba el canal</h3><p>Lo que conversa la cuadrilla por radio pasa directo, sin quedar guardado en Alertín.</p></div>
+      <div class="pv"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A34" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h4M8 14h8"/><path d="M16 9.5a2 2 0 0 1 0 3"/></svg></div><h3>Sin biometría</h3><p>Te identifica tu credencial NFC. No usamos huella, rostro ni la forma de tu voz para saber quién eres.</p></div>
+      <div class="pv"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB551" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Una persona decide</h3><p>Alertín propone y deja borradores. Un reporte de avance cuenta solo cuando una persona lo aprueba.</p></div>
+    </div>
+    <p class="law"><b>Ley 21.719 de protección de datos personales.</b> Su vigencia comienza el 15 de octubre de 2027. Diseñamos Alertín desde ahora para cumplirla: datos mínimos, finalidad clara y control de la persona sobre lo que comparte.</p>
+  </div>
+</section>
+
+<!-- 6 · HACK -->
+<section class="sec cta" id="hack" aria-labelledby="hack-h">
+  <div class="wrap">
+    <div class="box">
+      <div class="kick">Track «Agentes para la obra»</div>
+      <h2 id="hack-h">Hack 2026 CChC</h2>
+      <div class="date">18-20 de diciembre</div>
+      <p>Vamos a mostrar a Alertín conectado a una radio de obra: una pregunta por CONSULTA, la respuesta por el parlante y el detalle por WhatsApp. Si trabajas en obra y quieres probarlo o contarnos qué software usa tu constructora, escríbenos.</p>
+      <div class="ctas"><a class="btn fill" href="mailto:contacto@metabuildcity.com?subject=Alert%C3%ADn%20%C2%B7%20Hack%202026%20CChC">Escríbenos</a><a class="btn line" href="#conectores">Ver conectores</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>Alertín · con <b>BIMY · Metabuild</b></span><span>Demostración para el Hack 2026 CChC · ningún conector está integrado todavía</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dbar"><span>Demostración · no es un inicio de sesión real</span><button type="button" id="dX" aria-label="Cerrar">×</button></div>
+  <div class="dbody">
+    <div class="dhead"><div class="ico" id="dIco" aria-hidden="true"></div><div><h3 id="dTitle"></h3><small id="dSub"></small></div></div>
+    <ol class="dsteps" id="dSteps"></ol>
+    <p class="dknow" id="dKnow"></p>
+    <p class="dwarn">Esta ventana solo explica el flujo. No pide usuario ni contraseña y no te lleva a ningún sitio: la conexión real se haría en la página oficial del proveedor, con permiso de tu constructora.</p>
+    <p class="dok" id="dOk" role="status"></p>
+    <div class="dact"><button class="btn fill" type="button" id="dSim">Simular conexión</button><button class="btn line" type="button" id="dClose">Cerrar</button></div>
+  </div>
+</dialog>
+
+<script>
+window.CONN=[{"n":"Adam","e":"INQSOL","d":"Activos arrendados: moldajes y equipos","c":["Gestión de proyectos y obra","Materiales y métodos constructivos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BAUDATA","e":"Investigaciones y Datos","d":"Datos inmobiliarios","c":["Marketplaces","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BeeRuf · APOLO","e":"BeeRuf Ingeniería","d":"Pruebas de estanqueidad y avance","c":["Administración y mantenimiento inmobiliario","Materiales y métodos constructivos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Besimplit","e":"","d":"Producción y costos de obra civil","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Bheed","e":"","d":"Gestión inmobiliaria","c":["Seguridad","Administración y mantenimiento inmobiliario","Marketplaces","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Big Data","e":"Vulcanus","d":"Datos inmobiliarios en tiempo real","c":["Administración y mantenimiento inmobiliario","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BIM by Hilti","e":"Hilti","d":"Diseño BIM de soportería MEP","c":["Diseño e ingeniería de proyectos","Materiales y métodos constructivos","Digitalización de proyectos"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Bimtool","e":"Build Station","d":"Catálogo BIM de productos","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos","Marketplaces","Digitalización de proyectos","Materiales y métodos constructivos"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Bimtrazer","e":"","d":"IA sobre el modelo BIM y avance","c":["Gestión de proyectos y obra","Planificación urbana","Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Binario Tech","e":"","d":"Ingeniería y gestión de proyectos","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos","Planificación urbana"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Boetek","e":"","d":"Central térmica con monitoreo","c":["Diseño e ingeniería de proyectos","Materiales y métodos constructivos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BorK","e":"","d":"Precios de materiales","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BREAL","e":"","d":"Gestión inmobiliaria","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"BrickWorks","e":"","d":"Planificación en MS Project, 360° y dron","c":["Gestión de proyectos y obra","Digitalización de proyectos","Administración y mantenimiento inmobiliario"],"st":"export","nota":"Entrega archivos de MS Project: Alertín los lee.","sv":0,"o":"mapa"},{"n":"BuildaLab","e":"CIMAS Ingeniería","d":"Configuraciones tempranas de diseño","c":["Diseño e ingeniería de proyectos"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Calidad Cloud","e":"","d":"Calidad, recepción y hormigón","c":["Gestión de proyectos y obra"],"st":"api","nota":"API pública documentada (clave de solo lectura).","sv":0,"o":"mapa","auth":"key"},{"n":"CanarIA","e":"Neos AI","d":"Prevención por voz y cámaras","c":["Seguridad"],"st":"acuerdo","nota":"No pudimos leer su sitio: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Cidatum","e":"LAB ICT","d":"Datos para planificación urbana","c":["Planificación urbana"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Citify","e":"","d":"Plataforma urbana e inmobiliaria","c":["Gestión de proyectos y obra","Planificación urbana","Marketplaces","Inversión y financiamiento inmobiliario","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Cliperty","e":"","d":"Administración de propiedades","c":["Marketplaces","Digitalización de proyectos","Seguridad","Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"ComunidadFeliz","e":"","d":"Administración de comunidades","c":["Seguridad","Digitalización de proyectos","Inversión y financiamiento inmobiliario","Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"ConProjecto","e":"","d":"Costos, OC y flujo de caja","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Declara integraciones, sin documentación pública.","sv":0,"o":"mapa"},{"n":"Corte y Doblado","e":"Bim Technology Design","d":"Del modelo a la planta de acero","c":["Digitalización de proyectos","Materiales y métodos constructivos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Crew Plan","e":"Incoval","d":"Last Planner por hora","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Su sitio no respondió: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Didox","e":"Digitech","d":"Flujos documentales","c":["Gestión de proyectos y obra","Administración y mantenimiento inmobiliario","Digitalización de proyectos"],"st":"acuerdo","nota":"No pudimos leer su sitio: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Discóbolo","e":"","d":"Certificados verificables de trabajadores","c":["Gestión de proyectos y obra","Seguridad"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"PlanOK Documentos","e":"PlanOK","d":"Gestión documental de proyectos","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Declara integración a ERP, sin API pública.","sv":0,"o":"mapa"},{"n":"EPECI","e":"Trend Group America","d":"Ranking de inmobiliarias","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"eSkuad","e":"","d":"Formularios móviles offline","c":["Gestión de proyectos y obra","Digitalización de proyectos","Seguridad","Administración y mantenimiento inmobiliario"],"st":"api","nota":"Publica documentación de API; aún no revisamos sus endpoints.","sv":0,"o":"mapa","auth":"any"},{"n":"Flip","e":"","d":"Microlearning para terreno","c":["Gestión de proyectos y obra","Seguridad","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Foco en Obra","e":"","d":"Planificación, avance y prevención","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Declara integraciones, sin documentación pública.","sv":0,"o":"mapa"},{"n":"Followit","e":"","d":"Oficina técnica y obra conectadas","c":["Digitalización de proyectos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"PlanOK Gestión Comercial","e":"PlanOK","d":"Venta inmobiliaria","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"TusMaquinas","e":"Grupo TusMaquinas","d":"Maquinaria","c":["Gestión de proyectos y obra","Marketplaces","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Holo","e":"","d":"4D, Takt y Last Planner","c":["Gestión de proyectos y obra","Digitalización de proyectos","Materiales y métodos constructivos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Homespotter","e":"","d":"Inversión inmobiliaria","c":["Inversión y financiamiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Huella Estructural","e":"","d":"Salud estructural en tiempo real","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"iClavis","e":"PlanOK","d":"Digitalización inmobiliaria","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"iConstruye","e":"","d":"Compras, recepción y bodega","c":["Gestión de proyectos y obra"],"st":"api","nota":"Portal de desarrolladores con OAuth2; credencial por empresa.","sv":0,"o":"mapa","auth":"oauth"},{"n":"IGEO Digital Twin","e":"Velociti","d":"Gemelo digital para operación","c":["Administración y mantenimiento inmobiliario"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"IMOVA","e":"Immersive Lab","d":"Capacitación con realidad virtual","c":["Seguridad","Digitalización de proyectos","Materiales y métodos constructivos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Kizeo Forms","e":"","d":"Formularios de terreno","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Tiene API conocida; no logramos abrir su documentación.","sv":1,"o":"mapa"},{"n":"Kraaft","e":"","d":"Chat de obra con fotos","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Kubic","e":"","d":"BIM y KPIs","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"TOCTOC","e":"","d":"Información inmobiliaria","c":["Marketplaces"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"ECMAT","e":"","d":"Precios de materiales","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Luuk","e":"","d":"Controles diarios, EPP y checklist","c":["Seguridad","Administración y mantenimiento inmobiliario","Gestión de proyectos y obra"],"st":"api","nota":"API REST y avisos (webhooks) documentados.","sv":0,"o":"mapa","auth":"any"},{"n":"Mawi","e":"","d":"Presupuesto, inspecciones y RFI","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Nawi","e":"","d":"Monitoreo ambiental con vecinos","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"No pudimos leer su sitio: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Nearway","e":"","d":"Flujos de inspección y avance","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Declara integraciones, sin documentación pública.","sv":0,"o":"mapa"},{"n":"Nubatic","e":"","d":"Presupuesto, avance e inventario","c":["Gestión de proyectos y obra","Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Nupav","e":"","d":"Gestión de construcción","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos","Digitalización de proyectos","Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Su sitio no tenía contenido legible: estado por confirmar.","sv":1,"o":"mapa"},{"n":"ObraLink","e":"","d":"Avance con cámara en grúa","c":["Gestión de proyectos y obra","Digitalización de proyectos","Planificación urbana"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"ON!Track","e":"Hilti","d":"Herramientas, equipos y certificaciones","c":["Gestión de proyectos y obra","Digitalización de proyectos","Administración y mantenimiento inmobiliario","Seguridad"],"st":"acuerdo","nota":"Tiene API en otros mercados; no la verificamos.","sv":1,"o":"mapa"},{"n":"OnStageObra","e":"","d":"Calidad y avance con IA, visor IFC","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Paperlux Touch","e":"","d":"Planos y presentación de proyectos","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos","Planificación urbana"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Pignus Rehaviour","e":"","d":"Capacitación conductual","c":["Seguridad"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Plan Go · GO360","e":"","d":"Venta inmobiliaria","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Pop Estate","e":"","d":"Gestión inmobiliaria","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"PortalTerreno","e":"","d":"Terrenos","c":["Marketplaces"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"PlanOK Postventa","e":"PlanOK","d":"Postventa inmobiliaria","c":["Administración y mantenimiento inmobiliario"],"st":"acuerdo","nota":"Declara integración a ERP, sin API pública.","sv":0,"o":"mapa"},{"n":"Proactiveoffice","e":"","d":"Proyectos y contratos","c":["Gestión de proyectos y obra","Inversión y financiamiento inmobiliario","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"PROFIS Engineering","e":"Hilti","d":"Diseño de anclajes","c":["Diseño e ingeniería de proyectos","Materiales y métodos constructivos"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"ReBuilding","e":"","d":"Materiales recuperados","c":["Materiales y métodos constructivos","Marketplaces","Planificación urbana","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Recylink","e":"","d":"Gestión de residuos","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Rendalomaq","e":"","d":"Arriendo de maquinaria","c":["Marketplaces"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Replikes","e":"BIMSUR","d":"Gemelos digitales","c":["Digitalización de proyectos","Planificación urbana","Administración y mantenimiento inmobiliario"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Revaloriza","e":"","d":"Residuos de construcción","c":["Gestión de proyectos y obra","Planificación urbana","Marketplaces","Materiales y métodos constructivos","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"SafetyMind","e":"","d":"Visión artificial para seguridad","c":["Seguridad"],"st":"acuerdo","nota":"No pudimos leer su sitio: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Sharemaq","e":"","d":"Maquinaria compartida","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Sistema Oval","e":"Territorial Data Solutions","d":"Monitoreo ambiental y satelital","c":["Seguridad","Planificación urbana","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Spay cork","e":"Isolcork","d":"Complemento Revit de colgadores","c":["Materiales y métodos constructivos"],"st":"export","nota":"Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Subcargo","e":"","d":"Logística de obra","c":["Gestión de proyectos y obra","Digitalización de proyectos","Planificación urbana"],"st":"acuerdo","nota":"Aún no revisamos su documentación: estado por confirmar.","sv":1,"o":"mapa"},{"n":"Tazki","e":"","d":"Prevención y hallazgos HSEC","c":["Gestión de proyectos y obra","Seguridad","Digitalización de proyectos"],"st":"export","nota":"Exporta a Excel: Alertín lee el archivo.","sv":0,"o":"mapa"},{"n":"Vetro+","e":"Materiales Avanzados","d":"Nuevos materiales","c":["Materiales y métodos constructivos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Wbuild","e":"","d":"Inversión y tokenización","c":["Marketplaces","Inversión y financiamiento inmobiliario"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Wymaq","e":"","d":"Datos de maquinaria","c":["Marketplaces","Digitalización de proyectos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Yaku","e":"Yaku Biofiltro","d":"Reutilización de aguas grises","c":["Gestión de proyectos y obra","Diseño e ingeniería de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Yoy","e":"YOY Simulators","d":"Simuladores de capacitación","c":["Diseño e ingeniería de proyectos","Seguridad","Digitalización de proyectos"],"st":"acuerdo","nota":"Sin API pública conocida: se conecta por acuerdo con el proveedor.","sv":0,"o":"mapa"},{"n":"Buk","e":"","d":"Remuneraciones y asistencia","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Su API solo aparece en un espejo de terceros: se confirma con Buk.","sv":1,"o":"cl"},{"n":"Talana","e":"","d":"Asistencia y turnos","c":["Gestión de proyectos y obra"],"st":"api","nota":"Portal de desarrolladores con avisos (webhooks); clave por empresa.","sv":0,"o":"cl","auth":"key"},{"n":"GeoVictoria","e":"","d":"Asistencia en obra","c":["Gestión de proyectos y obra"],"st":"api","nota":"API pública en PDF de 2021: falta confirmar la versión vigente.","sv":0,"o":"cl","auth":"any"},{"n":"Rex+","e":"","d":"Remuneraciones y RR.HH.","c":["Gestión de proyectos y obra"],"st":"acuerdo","nota":"Anuncia centro de integraciones; sin documentación leída.","sv":0,"o":"cl"},{"n":"Softland","e":"","d":"ERP y RR.HH.","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Página de APIs sin referencia técnica abierta.","sv":0,"o":"cl"},{"n":"Defontana","e":"","d":"ERP pyme","c":["Digitalización de proyectos"],"st":"acuerdo","nota":"Sin documentación pública.","sv":0,"o":"cl"},{"n":"Nubox","e":"","d":"Contabilidad y facturación","c":["Digitalización de proyectos"],"st":"api","nota":"Portal de desarrolladores público.","sv":0,"o":"cl","auth":"any"},{"n":"Mercado Público","e":"ChileCompra","d":"Licitaciones del Estado","c":["Marketplaces"],"st":"api","nota":"API pública con ticket gratuito.","sv":0,"o":"cl","auth":"key"},{"n":"SAP","e":"","d":"ERP de grandes constructoras","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"api","nota":"APIs públicas; el acceso depende de la instalación de tu constructora.","sv":0,"o":"intl","auth":"any"},{"n":"Autodesk APS · ACC","e":"Autodesk","d":"Modelo, observaciones y documentos","c":["Digitalización de proyectos","Diseño e ingeniería de proyectos","Gestión de proyectos y obra"],"st":"api","nota":"API pública con OAuth y avisos (webhooks).","sv":0,"o":"intl","auth":"oauth"},{"n":"Procore","e":"","d":"Gestión de obra","c":["Gestión de proyectos y obra"],"st":"api","nota":"API pública con OAuth y avisos (webhooks).","sv":0,"o":"intl","auth":"oauth"},{"n":"Trimble Connect","e":"Trimble","d":"Modelos, Tekla e incidencias","c":["Digitalización de proyectos","Diseño e ingeniería de proyectos"],"st":"api","nota":"API pública y SDK.","sv":0,"o":"intl","auth":"any"},{"n":"Bentley iTwin","e":"Bentley","d":"Infraestructura y gemelos","c":["Digitalización de proyectos","Diseño e ingeniería de proyectos","Planificación urbana"],"st":"api","nota":"API pública.","sv":0,"o":"intl","auth":"any"},{"n":"Dalux","e":"","d":"BIM en terreno","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"api","nota":"API pública; la clave solo se entrega con licencia empresa.","sv":0,"o":"intl","auth":"key"},{"n":"Fieldwire","e":"Hilti","d":"Gestión de obra para subcontratos","c":["Gestión de proyectos y obra"],"st":"api","nota":"API pública (OpenAPI).","sv":0,"o":"intl","auth":"any"},{"n":"Oracle Aconex","e":"Oracle","d":"Documentos y correspondencia de megaproyectos","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"api","nota":"APIs documentadas por módulo, con BCF.","sv":0,"o":"intl","auth":"any"},{"n":"Oracle Primavera P6","e":"Oracle","d":"Programación de proyectos","c":["Gestión de proyectos y obra"],"st":"api","nota":"API REST pública.","sv":0,"o":"intl","auth":"any"},{"n":"Catenda","e":"","d":"Entorno común de datos openBIM","c":["Digitalización de proyectos"],"st":"api","nota":"API pública con BCF.","sv":0,"o":"intl","auth":"any"},{"n":"MS Project · Excel","e":"Microsoft","d":"El programa de casi toda obra","c":["Gestión de proyectos y obra"],"st":"export","nota":"Por archivo (.mpp, XML, .xlsx).","sv":0,"o":"intl"},{"n":"IFC · BCF","e":"buildingSMART","d":"Estándar abierto de modelos y observaciones","c":["Digitalización de proyectos","Diseño e ingeniería de proyectos"],"st":"export","nota":"Estándar abierto: cualquier software BIM lo exporta.","sv":0,"o":"intl"},{"n":"OpenSpace","e":"","d":"Captura 360° de obra","c":["Gestión de proyectos y obra","Digitalización de proyectos"],"st":"acuerdo","nota":"Declara integraciones; no verificamos su API.","sv":1,"o":"intl"},{"n":"Evercam","e":"","d":"Cámaras de obra","c":["Gestión de proyectos y obra","Seguridad"],"st":"acuerdo","nota":"API por solicitud al proveedor.","sv":0,"o":"intl"},{"n":"OxBlue","e":"","d":"Cámaras de obra","c":["Gestión de proyectos y obra","Seguridad"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"},{"n":"EarthCam","e":"","d":"Cámaras de obra","c":["Gestión de proyectos y obra","Seguridad"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"},{"n":"DroneDeploy","e":"","d":"Vuelos de dron y mapas","c":["Digitalización de proyectos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"},{"n":"Pix4D","e":"","d":"Fotogrametría","c":["Digitalización de proyectos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"},{"n":"SmartRock","e":"Giatec","d":"Sensores de madurez del hormigón","c":["Materiales y métodos constructivos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"},{"n":"Maturix","e":"","d":"Sensores de hormigón","c":["Materiales y métodos constructivos","Gestión de proyectos y obra"],"st":"acuerdo","nota":"No pudimos abrir su documentación: estado por confirmar.","sv":1,"o":"intl"}];
+(function(){
+  const CONN=window.CONN;
+  const ST={api:'API pública',export:'Por exportación',acuerdo:'Por acuerdo'};
+  const SV={api:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FFB551" stroke-width="3" stroke-linecap="round"/>',export:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FFD99E" stroke-width="3" stroke-dasharray="7 4"/>',acuerdo:'<line x1="2" y1="4" x2="32" y2="4" stroke="#FF7A34" stroke-width="3" stroke-dasharray="0.5 5" stroke-linecap="round"/>'};
+  const CATS=['Gestión de proyectos y obra','Digitalización de proyectos','Administración y mantenimiento inmobiliario','Seguridad','Materiales y métodos constructivos','Marketplaces','Diseño e ingeniería de proyectos','Planificación urbana','Inversión y financiamiento inmobiliario'];
+  const OR={mapa:'Mapa ConTech',fuera:'Fuera del mapa'};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const mono=n=>{const w=n.replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);const x=w[0]||n;if(x.length<=3&&x===x.toUpperCase())return x;if(/^\p{Ll}\p{Lu}/u.test(x))return x.slice(0,2);if(w.length>1&&!/^(by|de|y)$/i.test(w[1]))return (w[0][0]+w[1][0]).toUpperCase();return x[0].toUpperCase()+x[1].toLowerCase()};
+  const KEY='alertin-demo-conectados';
+  let on=new Set();try{on=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...on]))}catch(e){}};
+  const ORD={api:0,export:1,acuerdo:2};
+  const list=CONN.map((c,i)=>({...c,id:'c'+i,m:mono(c.n),key:norm([c.n,c.e,c.d,c.c.join(' '),ST[c.st]].join(' '))})).sort((a,b)=>ORD[a.st]-ORD[b.st]||(a.o==='mapa'?0:1)-(b.o==='mapa'?0:1)||a.n.localeCompare(b.n,'es'));
+  const rows=document.getElementById('rows');
+  list.forEach(c=>{const d=document.createElement('article');d.className='row';d.id=c.id;
+    const orig=c.o==='mapa'?'<span class="st map">Mapa ConTech</span>':`<span class="st out">${c.o==='intl'?'Internacional':'Chile'} · fuera del mapa</span>`;
+    d.innerHTML=`<div class="ico k-${c.st}${c.m.length>2?' sm':''}" aria-hidden="true">${esc(c.m)}</div>
+      <div class="main"><div class="nm"><span class="n">${esc(c.n)}</span>${c.e?`<small>${esc(c.e)}</small>`:''}${orig}${c.sv?'<span class="st sv">Por confirmar</span>':''}<span class="st ok" hidden>Conectado (demo)</span></div>
+      <p class="rd">${esc(c.d)}</p><div class="ct">${esc(c.c.join(' · '))}</div></div>
+      <div class="bot"><div class="kind ${c.st}"><svg width="34" height="8" aria-hidden="true">${SV[c.st]}</svg><span>${ST[c.st]}</span></div>
+      <button class="btn line" type="button" data-id="${c.id}" aria-haspopup="dialog">Conectar<span class="sr"> ${esc(c.n)} (demostración)</span></button></div>`;
+    c.el=d;rows.appendChild(d)});
+  const empty=document.createElement('div');empty.className='empty';empty.hidden=true;empty.textContent='No hay conectores con esos filtros. Prueba con otra palabra o limpia los filtros.';rows.appendChild(empty);
+
+  const F={cat:'all',st:'all',or:'all',q:''};let showAll=false;const PAGE=24;
+  function chips(id,key,opts){const g=document.getElementById(id);opts.forEach(([v,l,extra])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=v;b.setAttribute('aria-pressed',v==='all');b.innerHTML=(extra||'')+esc(l)+' <em></em>';b.addEventListener('click',()=>{F[key]=v;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));showAll=false;apply()});g.appendChild(b)})}
+  chips('fCat','cat',[['all','Todas'],...CATS.map(c=>[c,c])]);
+  chips('fSt','st',[['all','Todas'],...Object.entries(ST).map(([k,l])=>[k,l,`<svg width="22" height="8" aria-hidden="true" viewBox="0 0 34 8">${SV[k]}</svg>`])]);
+  chips('fOr','or',[['all','Todos'],['mapa',OR.mapa],['fuera',OR.fuera]]);
+  const match=(c,skip)=>(skip==='cat'||F.cat==='all'||c.c.includes(F.cat))&&(skip==='st'||F.st==='all'||c.st===F.st)&&(skip==='or'||F.or==='all'||(F.or==='mapa'?c.o==='mapa':c.o!=='mapa'))&&(!F.q||c.key.includes(F.q));
+  function counts(id,key,test){document.querySelectorAll(`#${id} .chip`).forEach(b=>{const v=b.dataset.v;b.querySelector('em').textContent=list.filter(c=>match(c,key)&&(v==='all'||test(c,v))).length})}
+  const more=document.getElementById('more');
+  function apply(){let n=0;const vis=[];list.forEach(c=>{const ok=match(c);if(ok)vis.push(c);c.el.hidden=!ok||(!showAll&&vis.length>PAGE);c.el.classList.toggle('on',on.has(c.id));c.el.querySelector('.st.ok').hidden=!on.has(c.id);const b=c.el.querySelector('.btn');b.firstChild.textContent=on.has(c.id)?'Conectado (demo)':'Conectar'});
+    n=vis.length;empty.hidden=n>0;
+    counts('fCat','cat',(c,v)=>c.c.includes(v));counts('fSt','st',(c,v)=>c.st===v);counts('fOr','or',(c,v)=>v==='mapa'?c.o==='mapa':c.o!=='mapa');
+    const by=k=>vis.filter(c=>c.st===k).length;
+    document.getElementById('count').innerHTML=`<b>${n}</b> de ${list.length} conectores · ${by('api')} API pública · ${by('export')} por exportación · ${by('acuerdo')} por acuerdo${on.size?` · <span class="dm">${on.size} conectado${on.size>1?'s':''} (demo)</span> · <a href="#" id="reset" style="color:var(--sand)">reiniciar demo</a>`:''}`;
+    const r=document.getElementById('reset');if(r)r.onclick=e=>{e.preventDefault();on.clear();save();apply()};
+    more.hidden=showAll||n<=PAGE;more.textContent=`Mostrar los ${n} conectores`}
+  more.addEventListener('click',()=>{showAll=true;apply()});
+  let t;document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{F.q=norm(e.target.value.trim());showAll=!!F.q;apply()},120)});
+
+  // modal de demo: explica el flujo; no tiene campos de usuario ni contraseña
+  const dlg=document.getElementById('dlg');let cur=null,opener=null;
+  const $=id=>document.getElementById(id);
+  function open(c,btn){cur=c;opener=btn;const N=esc(c.n);
+    $('dIco').className='ico k-'+c.st;$('dIco').textContent=c.m;
+    $('dTitle').textContent='Conectar '+c.n;$('dSub').textContent=ST[c.st]+' · '+(c.o==='mapa'?'Mapa ConTech':'fuera del mapa');
+    const first=c.auth==='key'?`Tu constructora genera en <b>${N}</b> una clave de solo lectura y la entrega a Alertín; ${N} no ofrece inicio de sesión OAuth para esto.`:c.auth==='any'?`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth) o, si ${N} usa claves, tu constructora genera una de solo lectura.`:`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth).`;
+    const oauth=[first,'Autorizas <b>solo lectura</b>.','Alertín empieza a aprender de tu obra.'];
+    let s=oauth.map(x=>`<li><span>${x}</span></li>`).join('');
+    if(c.st==='acuerdo')s=`<li class="pre"><span>Primero lo acordamos con <b>${N}</b> y tu constructora: hoy no publica una API que hayamos podido usar. Cuando exista el acceso, el flujo será:</span></li>`+s;
+    if(c.st==='export')s=[`Exportas el archivo desde <b>${N}</b>, como ya lo haces hoy.`,'Lo compartes con Alertín, que lo lee en <b>solo lectura</b> y no modifica tu original.','Alertín empieza a aprender de tu obra.'].map(x=>`<li><span>${x}</span></li>`).join('');
+    $('dSteps').innerHTML=s;
+    $('dKnow').textContent='Lo que sabemos hoy: '+(/^\p{Lu}\p{Ll}/u.test(c.nota)?c.nota.charAt(0).toLowerCase()+c.nota.slice(1):c.nota);
+    const isOn=on.has(c.id);$('dOk').style.display=isOn?'block':'none';$('dOk').textContent=isOn?c.n+': conectado (demo). Nada salió de tu pantalla.':'';
+    $('dSim').textContent=isOn?'Quitar conexión simulada':'Simular conexión';
+    dlg.showModal();$('dSim').focus()}
+  rows.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open(list.find(c=>c.id===b.dataset.id),b)});
+  $('dSim').addEventListener('click',()=>{if(!cur)return;if(on.has(cur.id)){on.delete(cur.id);$('dOk').style.display='none';$('dSim').textContent='Simular conexión'}else{on.add(cur.id);$('dOk').style.display='block';$('dOk').textContent=cur.n+': conectado (demo). Nada salió de tu pantalla.';$('dSim').textContent='Quitar conexión simulada'}save();apply()});
+  const close=()=>dlg.close();$('dX').onclick=close;$('dClose').onclick=close;
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  dlg.addEventListener('close',()=>{opener&&opener.focus()});
+  apply();
+})();
+</script>
+</body>
+</html>
