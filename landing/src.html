@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
 /* VOICE  Alertín · walkie-talkie inteligente para la obra · equipo del Hack 2026 CChC, track «Agentes para la obra»
-   IDEA   parte de bimy/landing/v3-conectores (lista estilo Instinct + conectores), rebrandeada a Alertín, sin 3D
+   IDEA   lista de conectores estilo Instinct, sin 3D; Alertín es el agente de obra y crea subagentes por especialidad que consultan las plataformas por MCP
    COLOUR negro, ámbar #FFB551 = Alertín y «API pública», arena #FFD99E = «por exportación», naranja #FF7A34 = «por acuerdo» y REPORTE
    TYPE   Montserrat 800-900 titulares, 400-600 texto
-   DATOS  conectores.json: 79 fichas de mapacontech.cl (sitemap, 6-dic-2026) + bimy/research/08-mapa-contech-integraciones.md (27-nov-2026) */
+   DATOS  conectores.json: 79 fichas de mapacontech.cl (sitemap, 6-dic-2026) + revisión de la documentación pública de cada proveedor (27-nov-2026) */
 :root{
   color-scheme:dark;
   --bg:#0a0908;--bg2:#13110e;--bg3:#1a1713;--ink:#ffffff;--mut:#bdb3a5;--dim:#8a8073;
@@ -110,7 +110,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;m
 .agents p{color:var(--mut);font-size:15px}
 .ag{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .ag span{font-size:13px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:#ece4d8}
-.ag span.bimy{background:var(--amb);border-color:var(--amb);color:var(--on-amb)}
+.ag span.mcp{background:var(--amb);border-color:var(--amb);color:var(--on-amb)}
 
 /* dispositivo */
 .dev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
@@ -201,6 +201,58 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(4px);-webkit-ba
 .dok{display:none;font-size:15px;font-weight:700;color:#7fe3a5;background:rgba(91,217,138,.08);border:1px solid rgba(91,217,138,.35);border-radius:12px;padding:12px 14px;margin:0 0 18px}
 .dact{display:flex;flex-wrap:wrap;gap:10px}
 
+/* CÓMO SE CONECTA (ilustración, no es un login) */
+.flow{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fs{border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fs .n{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.fs h3{font-size:19px;font-weight:800;margin:0}
+.fs p{color:var(--mut);font-size:15px;margin:0}
+.fv{height:150px;border-radius:14px;background:#17140f;display:grid;place-items:center;overflow:hidden;position:relative}
+.mock{width:84%;max-width:220px;background:#f4ede2;color:#140b02;border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;position:relative;font-size:11.5px;font-weight:700;line-height:1.2}
+.mk-t{font-weight:900;font-size:12px;margin-bottom:2px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #c9bfae;border-radius:999px;padding:9px 10px;background:#fff;font-weight:800;margin-top:8px}
+.gdot{width:13px;height:13px;border-radius:50%;border:2px solid #140b02;flex:none}
+.cursor{position:absolute;right:18%;bottom:6px;width:14px;height:20px;background:#140b02;clip-path:polygon(0 0,100% 72%,58% 70%,78% 100%,62% 100%,44% 74%,0 92%);filter:drop-shadow(0 0 1px #fff)}
+.ob{border:1px solid #d8cdbb;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ob.sel{border-color:var(--hot);background:#ffe3c4}
+.lock{position:relative;width:10px;height:8px;border-radius:2px;background:#140b02;margin-top:4px;flex:none}
+.lock:before{content:"";position:absolute;left:2px;top:-6px;width:6px;height:6px;border:2px solid #140b02;border-bottom:0;border-radius:4px 4px 0 0;box-sizing:border-box}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tg em{font-style:normal}
+.sw{position:relative;width:28px;height:16px;border-radius:999px;background:var(--hot);flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateX(12px)}
+.ro{align-self:flex-start;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#140b02;color:var(--sand);border-radius:999px;padding:3px 8px;margin-top:2px}
+.spawn{width:100%;height:100%}
+.spawn .sl{stroke:var(--line2);stroke-width:2;fill:none}
+.spawn .sb{fill:#1b1712;stroke:var(--amb);stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.ring{fill:none;stroke:var(--amb);stroke-width:3;opacity:.5;transform-box:fill-box;transform-origin:0 50%}
+/* flujo dentro del modal */
+.dflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px;font-size:12px;font-weight:800}
+.dflow span{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:#ece4d8;background:#1a1713}
+.dflow i{font-style:normal;color:var(--dim)}
+@media(prefers-reduced-motion:no-preference){
+  .fs{animation:lit 8s ease-in-out infinite}
+  .fs.d1{animation-delay:2s}.fs.d2{animation-delay:4s}.fs.d3{animation-delay:6s}
+  @keyframes lit{0%,30%,100%{border-color:var(--line)}8%,22%{border-color:rgba(255,181,81,.7)}}
+  .gbtn{animation:gb 4s ease-in-out infinite}
+  @keyframes gb{0%,52%,70%,100%{background:#fff}58%{background:#ffe3c4}}
+  .cursor{animation:cur 4s ease-in-out infinite}
+  @keyframes cur{0%{transform:translate(30px,30px);opacity:0}15%{opacity:1}50%{transform:translate(0,0)}56%{transform:translate(0,2px) scale(.9)}62%,85%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+  .ob.sel{animation:sel 4s ease-in-out infinite}
+  @keyframes sel{0%,25%{background:#f4ede2;border-color:#d8cdbb}40%,100%{background:#ffe3c4;border-color:var(--hot)}}
+  .sw{animation:swb 6s ease-in-out infinite}.sw:after{animation:swk 6s ease-in-out infinite}
+  .s2,.s2:after{animation-delay:.5s}.s3,.s3:after{animation-delay:1s}
+  @keyframes swb{0%,20%{background:#cfc4b2}30%,92%{background:var(--hot)}100%{background:#cfc4b2}}
+  @keyframes swk{0%,20%{transform:none}30%,92%{transform:translateX(12px)}100%{transform:none}}
+  .sb{animation:pop 4s ease-out infinite}.b2{animation-delay:.3s}.b3{animation-delay:.6s}.b4{animation-delay:.9s}
+  @keyframes pop{0%{transform:scale(0)}12%{transform:scale(1.25)}20%,90%{transform:scale(1)}100%{transform:scale(0)}}
+  .ring{opacity:0;animation:ring 2.4s ease-out infinite}.ring.r2{animation-delay:.8s}
+  @keyframes ring{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+  .dflow span{animation:df 4s ease-in-out infinite}
+  .dflow span:nth-of-type(2){animation-delay:1s}.dflow span:nth-of-type(3){animation-delay:2s}.dflow span:nth-of-type(4){animation-delay:3s}
+  @keyframes df{0%,30%,100%{border-color:var(--line2);color:#ece4d8}8%,22%{border-color:var(--amb);color:var(--amb)}}
+}
+
 /* privacidad */
 .priv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
 .pv{border:1px solid var(--line);border-radius:18px;background:#0f0d0b;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -227,6 +279,7 @@ footer b{color:var(--sand)}
 @media(max-width:920px){
   .hero .wrap,.dev{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split{grid-template-columns:minmax(0,1fr)}
   .rows{grid-template-columns:minmax(0,1fr)}
 }
@@ -234,7 +287,7 @@ footer b{color:var(--sand)}
   nav .btn{display:none}
   .hero{padding-top:calc(96px + env(safe-area-inset-top,0px))}
   .hero h1{font-size:38px}
-  .priv{grid-template-columns:minmax(0,1fr)}
+  .priv,.flow{grid-template-columns:minmax(0,1fr)}
   .parts{grid-template-columns:minmax(0,1fr)}
   .home{grid-template-columns:52px minmax(0,1fr)}
   .home .ico{width:52px;height:52px;font-size:16px}
@@ -254,7 +307,7 @@ footer b{color:var(--sand)}
 <body>
 <nav class="top" aria-label="Principal"><div class="in">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#140b02" stroke-width="2.4" stroke-linecap="round"><circle cx="8.5" cy="14" r="2.6" fill="#140b02" stroke="none"/><path d="M13 10.5a5 5 0 0 1 0 7M16.5 7.5a9.5 9.5 0 0 1 0 13"/></svg></span><span>Alertín<small>Agentes para la obra</small></span></a>
-  <div class="links"><a href="#como">Cómo funciona</a><a href="#dispositivo">El dispositivo</a><a href="#conectores">Conectores</a><a href="#privacidad">Privacidad</a><a href="#hack">Hack 2026</a></div>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#dispositivo">El dispositivo</a><a href="#conecta">Cómo se conecta</a><a href="#conectores">Conectores</a><a href="#privacidad">Privacidad</a><a href="#hack">Hack 2026</a></div>
   <a class="btn fill" href="#hack">Hack 2026 CChC</a>
 </div></nav>
 
@@ -282,7 +335,7 @@ footer b{color:var(--sand)}
       </div>
       <div class="wa">
         <svg viewBox="0 0 92 72" aria-hidden="true"><g fill="none" stroke="#3b3128" stroke-width="1.4"><rect x="8" y="10" width="76" height="52"/><path d="M8 34h76M46 10v52M27 10v24M65 34v28"/></g><rect x="42" y="30" width="8" height="8" fill="#FF7A34"/><circle cx="46" cy="34" r="11" fill="none" stroke="#FF7A34" stroke-width="1.6"/><text x="10" y="8" font-size="6" font-family="Montserrat" font-weight="800" fill="#3b3128">C-4 · PISO 3</text></svg>
-        <div><div class="msg-who who" style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7fe3a5;margin-bottom:4px">WhatsApp · detalle</div><p><b>Corte del muro eje C-4</b>, piso 3. Lo leyó BIMY desde el modelo de la obra. ¿Necesitas a alguien? Te conecto con tu jefe de terreno.</p></div>
+        <div><div class="msg-who who" style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7fe3a5;margin-bottom:4px">WhatsApp · detalle</div><p><b>Corte del muro eje C-4</b>, piso 3. Lo buscó el subagente de moldaje en el modelo de la obra. ¿Necesitas a alguien? Te conecto con tu jefe de terreno.</p></div>
       </div>
       <p class="fict">Ejemplo ficticio para mostrar el flujo.</p>
     </div>
@@ -297,13 +350,13 @@ footer b{color:var(--sand)}
     <p class="lead">Alertín se instala entre tu radio y su micrófono de solapa. No cambias de equipo ni de canal, y la cuadrilla sigue hablando como siempre.</p>
     <div class="steps">
       <div class="step c1"><span class="btn22 q" aria-hidden="true">CONSULTA</span><div class="n">1 · Aprieta CONSULTA</div><h3>Pregunta en voz alta</h3><p>Mientras mantienes apretado el botón, Alertín escucha tu pregunta. Tu voz no sale al canal: la cuadrilla no la oye.</p></div>
-      <div class="step"><div class="n">2 · Alertín consulta</div><h3>Pregunta a quien sabe</h3><p>Reparte la pregunta entre agentes por especialidad y a BIMY, que lee los planos y el modelo de la obra. Si no sabe, te dice con quién hablar.</p></div>
+      <div class="step"><div class="n">2 · Alertín consulta</div><h3>Pregunta a quien sabe</h3><p>Reparte la pregunta entre sus subagentes por especialidad, que consultan en tiempo real, por MCP, los planos, el modelo y el programa de la obra. Si no sabe, te dice con quién hablar.</p></div>
       <div class="step"><div class="n">3 · Responde</div><h3>Por tu parlante, con el detalle en WhatsApp</h3><p>Escuchas la respuesta corta en tu radio, sin transmitir a nadie más. El plano, la foto o la ficha te llegan por WhatsApp.</p></div>
     </div>
     <div class="split">
       <div class="rep"><span class="btn22 r" aria-hidden="true">REPORTE</span><div><h3>Aprieta REPORTE para informar avance</h3><p>«Terminamos el moldaje del muro C-4.» Alertín lo deja como borrador y una persona lo aprueba antes de que cuente como avance.</p></div></div>
-      <div class="agents"><h3>Agentes que aprenden de tu gente</h3><p>Cada especialidad tiene su agente, nutrido por las personas de la obra que más saben de ese oficio.</p>
-        <div class="ag"><span>Fierro</span><span>Moldaje</span><span>Hormigón</span><span>Tabiquería</span><span class="bimy">BIMY · planos y modelo</span></div></div>
+      <div class="agents"><h3>Alertín crea subagentes por especialidad</h3><p>Alertín es el agente de la obra. Cada subagente aprende de las personas que más saben de su oficio y consulta en tiempo real las plataformas de la obra.</p>
+        <div class="ag"><span>Fierro</span><span>Moldaje</span><span>Hormigón</span><span>Tabiquería</span><span class="mcp">MCP · planos y modelo, programa, calidad, bodega</span></div></div>
     </div>
   </div>
 </section>
@@ -367,7 +420,71 @@ footer b{color:var(--sand)}
   </div>
 </section>
 
-<!-- 4 · CONECTORES -->
+<!-- 4 · CÓMO SE CONECTA -->
+<section class="sec alt" id="conecta" aria-labelledby="cx-h">
+  <div class="wrap">
+    <div class="kick">Cómo se conecta</div>
+    <h2 id="cx-h">De tu cuenta a la radio, en cuatro pasos</h2>
+    <p class="lead">Alertín se conecta a las plataformas de tu obra a través de MCP. Es una ilustración del flujo: no es un formulario real.</p>
+    <ol class="flow" id="flow">
+      <li class="fs">
+        <div class="fv" aria-hidden="true">
+          <div class="mock">
+            <span class="mk-t">Alertín</span>
+            <span class="gbtn"><i class="gdot"></i>Continuar con Google</span>
+            <span class="cursor"></span>
+          </div>
+        </div>
+        <span class="n">Paso 1</span>
+        <h3>Entras con tu cuenta de Google</h3>
+        <p>Sin contraseñas nuevas: usas la cuenta que ya tienes.</p>
+      </li>
+      <li class="fs d1">
+        <div class="fv" aria-hidden="true">
+          <div class="mock">
+            <span class="mk-t">Elige tu obra</span>
+            <span class="ob">Edificio Los Aromos</span>
+            <span class="ob sel">Torre Eje C <b class="lock"></b></span>
+            <span class="ob">Bodega Norte</span>
+          </div>
+        </div>
+        <span class="n">Paso 2</span>
+        <h3>Eliges tu obra</h3>
+        <p>La autenticación es por proyecto: cada obra ve solo lo suyo.</p>
+      </li>
+      <li class="fs d2">
+        <div class="fv" aria-hidden="true">
+          <div class="mock">
+            <span class="mk-t">Conectores · MCP</span>
+            <span class="tg"><em>Planos y modelo</em><i class="sw s1"></i></span>
+            <span class="tg"><em>Programa</em><i class="sw s2"></i></span>
+            <span class="tg"><em>Calidad</em><i class="sw s3"></i></span>
+            <span class="ro">Solo lectura</span>
+          </div>
+        </div>
+        <span class="n">Paso 3</span>
+        <h3>Activas los conectores</h3>
+        <p>De las plataformas de tu obra, por MCP y en solo lectura.</p>
+      </li>
+      <li class="fs d3">
+        <div class="fv" aria-hidden="true">
+          <svg class="spawn" viewBox="0 0 200 120">
+            <path class="sl" d="M100 46 L40 98M100 46 L80 98M100 46 L120 98M100 46 L160 98"/>
+            <circle class="sb b1" cx="40" cy="100" r="9"/><circle class="sb b2" cx="80" cy="100" r="9"/><circle class="sb b3" cx="120" cy="100" r="9"/><circle class="sb b4" cx="160" cy="100" r="9"/>
+            <circle cx="100" cy="40" r="22" fill="#FFB551"/>
+            <path class="ring" d="M128 26a20 20 0 0 1 0 28"/><path class="ring r2" d="M136 18a32 32 0 0 1 0 44"/>
+            <text x="100" y="44" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="10" fill="#140b02">Alertín</text>
+          </svg>
+        </div>
+        <span class="n">Paso 4</span>
+        <h3>Alertín crea sus subagentes</h3>
+        <p>Uno por especialidad, y queda funcionando en la radio.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · CONECTORES -->
 <section class="sec lst" id="conectores" aria-labelledby="lst-h">
   <div class="wrap">
     <div class="kick">Conectores · Mapa ConTech</div>
@@ -376,9 +493,9 @@ footer b{color:var(--sand)}
     <div class="note" role="note"><i aria-hidden="true"></i><span><b>Esto es una demostración.</b> Ningún conector está integrado todavía: todos son conectables o están en el roadmap. «Conectar» abre una explicación del flujo y «Simular conexión» solo cambia la tarjeta en tu pantalla; no se abre ninguna sesión ni se envía ningún dato.</span></div>
 
     <div class="home">
-      <div class="ico self" aria-hidden="true">BIMY</div>
-      <div><div class="nm">BIMY<small>Metabuild BIM</small><span class="st map">Casa de Alertín</span></div><p class="rd">Lee los planos y el modelo de la obra para responder dónde estás y qué dice el plano. Es el primer agente con el que Alertín trabaja en el Hack.</p></div>
-      <a class="btn line" href="#como">Cómo participa</a>
+      <div class="ico self" aria-hidden="true">Al</div>
+      <div><div class="nm">Alertín<small>El agente de obra</small><span class="st map">Por MCP · solo lectura</span></div><p class="rd">Cada conector que actives lo consulta un subagente de Alertín por especialidad, en tiempo real y en solo lectura.</p></div>
+      <a class="btn line" href="#conecta">Cómo se conecta</a>
     </div>
 
     <div class="tools">
@@ -399,7 +516,7 @@ footer b{color:var(--sand)}
   </div>
 </section>
 
-<!-- 5 · PRIVACIDAD -->
+<!-- 6 · PRIVACIDAD -->
 <section class="sec alt" id="privacidad" aria-labelledby="priv-h">
   <div class="wrap">
     <div class="kick">Privacidad</div>
@@ -414,29 +531,31 @@ footer b{color:var(--sand)}
   </div>
 </section>
 
-<!-- 6 · HACK -->
+<!-- 7 · HACK -->
 <section class="sec cta" id="hack" aria-labelledby="hack-h">
   <div class="wrap">
     <div class="box">
       <div class="kick">Track «Agentes para la obra»</div>
       <h2 id="hack-h">Hack 2026 CChC</h2>
       <div class="date">18-20 de diciembre</div>
-      <p>Vamos a mostrar a Alertín conectado a una radio de obra: una pregunta por CONSULTA, la respuesta por el parlante y el detalle por WhatsApp. Si trabajas en obra y quieres probarlo o contarnos qué software usa tu constructora, escríbenos.</p>
-      <div class="ctas"><a class="btn fill" href="mailto:contacto@metabuildcity.com?subject=Alert%C3%ADn%20%C2%B7%20Hack%202026%20CChC">Escríbenos</a><a class="btn line" href="#conectores">Ver conectores</a></div>
+      <p>Vamos a mostrar a Alertín conectado a una radio de obra: una pregunta por CONSULTA, la respuesta por el parlante y el detalle por WhatsApp.</p>
+      <p><b>Nos vemos en el Hack 2026 CChC, 18 al 20 de diciembre.</b></p>
+      <div class="ctas"><a class="btn fill" href="#conecta">Cómo se conecta</a><a class="btn line" href="#conectores">Ver conectores</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="in"><span>Alertín · con <b>BIMY · Metabuild</b></span><span>Demostración para el Hack 2026 CChC · ningún conector está integrado todavía</span></div></footer>
+<footer><div class="in"><span><b>Alertín</b> · Agentes para la obra · Hack 2026 CChC</span><span>Demostración · ningún conector está integrado todavía</span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dbar"><span>Demostración · no es un inicio de sesión real</span><button type="button" id="dX" aria-label="Cerrar">×</button></div>
   <div class="dbody">
     <div class="dhead"><div class="ico" id="dIco" aria-hidden="true"></div><div><h3 id="dTitle"></h3><small id="dSub"></small></div></div>
+    <div class="dflow" id="dFlow" aria-hidden="true"></div>
     <ol class="dsteps" id="dSteps"></ol>
     <p class="dknow" id="dKnow"></p>
-    <p class="dwarn">Esta ventana solo explica el flujo. No pide usuario ni contraseña y no te lleva a ningún sitio: la conexión real se haría en la página oficial del proveedor, con permiso de tu constructora.</p>
+    <p class="dwarn">Esta ventana solo explica el flujo. No pide usuario ni contraseña y no te lleva a ningún sitio: la entrada con Google y la conexión real se harían en las páginas oficiales, con permiso de tu constructora.</p>
     <p class="dok" id="dOk" role="status"></p>
     <div class="dact"><button class="btn fill" type="button" id="dSim">Simular conexión</button><button class="btn line" type="button" id="dClose">Cerrar</button></div>
   </div>
@@ -493,11 +612,12 @@ window.CONN=__CONN__;
   function open(c,btn){cur=c;opener=btn;const N=esc(c.n);
     $('dIco').className='ico k-'+c.st;$('dIco').textContent=c.m;
     $('dTitle').textContent='Conectar '+c.n;$('dSub').textContent=ST[c.st]+' · '+(c.o==='mapa'?'Mapa ConTech':'fuera del mapa');
-    const first=c.auth==='key'?`Tu constructora genera en <b>${N}</b> una clave de solo lectura y la entrega a Alertín; ${N} no ofrece inicio de sesión OAuth para esto.`:c.auth==='any'?`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth) o, si ${N} usa claves, tu constructora genera una de solo lectura.`:`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth).`;
-    const oauth=[first,'Autorizas <b>solo lectura</b>.','Alertín empieza a aprender de tu obra.'];
-    let s=oauth.map(x=>`<li><span>${x}</span></li>`).join('');
+    const first=c.auth==='key'?`Tu constructora genera en <b>${N}</b> una clave de solo lectura y la entrega a Alertín; ${N} no ofrece inicio de sesión OAuth para esto.`:c.auth==='any'?`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth) o, si ${N} usa claves, tu constructora genera una de solo lectura.`:`Te llevaremos al inicio de sesión oficial de <b>${N}</b> (OAuth) y autorizas <b>solo lectura</b>.`;
+    const conn=c.st==='export'?`Exportas el archivo desde <b>${N}</b>, como ya lo haces hoy, y lo compartes con Alertín en <b>solo lectura</b>: tu original no se modifica.`:first+' El conector queda activo por MCP.';
+    const sub=c.st==='export'?`Alertín crea el subagente de la especialidad que corresponde, que lee ese archivo cuando alguien pregunta por radio.`:`Alertín crea el subagente de la especialidad que corresponde, que consulta <b>${N}</b> en tiempo real por MCP cuando alguien pregunta por radio.`;
+    let s=['Entras con tu cuenta de Google.','Eliges tu obra: la autenticación es <b>por proyecto</b> y cada obra ve solo lo suyo.',conn,sub].map(x=>`<li><span>${x}</span></li>`).join('');
     if(c.st==='acuerdo')s=`<li class="pre"><span>Primero lo acordamos con <b>${N}</b> y tu constructora: hoy no publica una API que hayamos podido usar. Cuando exista el acceso, el flujo será:</span></li>`+s;
-    if(c.st==='export')s=[`Exportas el archivo desde <b>${N}</b>, como ya lo haces hoy.`,'Lo compartes con Alertín, que lo lee en <b>solo lectura</b> y no modifica tu original.','Alertín empieza a aprender de tu obra.'].map(x=>`<li><span>${x}</span></li>`).join('');
+    $('dFlow').innerHTML=`<span>Google</span><i>→</i><span>Obra</span><i>→</i><span>${N}</span><i>→</i><span>Subagente</span>`;
     $('dSteps').innerHTML=s;
     $('dKnow').textContent='Lo que sabemos hoy: '+(/^\p{Lu}\p{Ll}/u.test(c.nota)?c.nota.charAt(0).toLowerCase()+c.nota.slice(1):c.nota);
     const isOn=on.has(c.id);$('dOk').style.display=isOn?'block':'none';$('dOk').textContent=isOn?c.n+': conectado (demo). Nada salió de tu pantalla.':'';

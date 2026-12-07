@@ -1,0 +1,25 @@
+# Glosario · NDI, LOIN y LOD
+
+- **NDI (Nivel de Información)**: grado de profundidad, de 1 a 6, de la información geométrica y no geométrica de cada entidad de un modelo BIM, según su EAIM. Se asigna por entidad, no por modelo. Fuente: Estándar BIM para Proyectos Públicos v1.1 §5.7.2, Tabla 08.
+- **NDI-3 «información detallada»**: tamaño, forma, ubicación, cantidad y orientación detallados y relevantes para el montaje. Es el mínimo en Diseño de Detalle para pilares, vigas, losas y muros. Fuente: Estándar Tablas 08 y 10.
+- **NDI-6**: información de lo construido y su puesta en marcha (garantías, mantención). No se puede pedir en diseño. Fuente: Estándar §5.7.3.
+- **Tabla 10 (NDI por EAIM)**: tabla del Estándar con el NDI mínimo de cada tipo de entidad IFC en cada estado de avance (DC a GM). Fuente: Estándar pp. 64-65.
+- **Matriz de Información de Entidades**: planilla de Planbim con los parámetros IFC por entidad, TDI y NDI, basada en la VA Object Element Matrix. Su enlace en planbim.cl dio 404 el 27-nov-2026. Fuente: globalbim.org.
+- **LOD (Level of Development)**: escala de BIMForum/AIA (100, 200, 300, 350, 400, 500) que mide cuánto se pensó la geometría de un elemento y cuánto se puede confiar en ella. No es una etapa del proyecto y no garantiza datos. Fuente: BIMForum LOD Spec 2025.
+- **Level of Detail**: cuánto detalle gráfico tiene un elemento. No es lo mismo que Level of Development: un elemento muy detallado pero mal ubicado no pasa de LOD 200. Fuente: LOD Spec 2025.
+- **LOD 300**: elemento «como diseñado» cuya cantidad, tamaño, forma, ubicación y orientación se pueden medir. En hormigón incluye los vanos que requieren moldaje. Fuente: LOD Spec 2025.
+- **LOD 350**: LOD 300 más interfaces medibles con elementos vecinos (pasadas a vano bruto, insertos, anclajes, juntas). Sirve para la coordinación de construcción. Fuente: LOD Spec 2025.
+- **LOD 400**: detalle para fabricación y montaje. En hormigón armado significa toda la armadura modelada. Fuente: LOD Spec 2025, B1010.10.10.
+- **LOD 500**: condición existente o construida obtenida por observación en terreno, con exactitud declarada. No es más alto que 400. Fuente: LOD Spec 2025.
+- **LOA (Level of Accuracy)**: especificación de USIBD que declara la exactitud de un levantamiento (escaneo, as-built). BIMForum la recomienda para el LOD 500. Fuente: LOD Spec 2025.
+- **Element envelope (envolvente)**: superficies exteriores de un elemento. En LOD 200 son aproximadas y en LOD 300 exactas. Fuente: LOD Spec 2025.
+- **Keynote**: nota definida por el usuario en la Parte II de la LOD Spec para exigir algo que el LOD base no incluye. Fuente: LOD Spec 2025.
+- **LOIN (Level of Information Need, nivel de información necesario)**: método de ISO 7817-1:2024 para especificar qué información se necesita, según propósito, hito, actor y objeto. No tiene escala numerada. Fuente: índice de DIN EN ISO 7817-1:2024-11.
+- **ISO 7817-1:2024**: norma ISO (TC 59/SC 13, 20-jun-2024) de conceptos y principios del LOIN. Reemplaza a EN 17412-1:2020. Las partes 2 (guía) y 3 (esquema legible por máquina) están en desarrollo. Fuente: BSI; Construction Management, 17-jul-2024.
+- **EN 17412-1:2020**: norma europea antecesora del LOIN (CEN/TC 442), retirada y reemplazada por EN ISO 7817-1:2024. Fuente: Construction Management, 17-jul-2024.
+- **Información geométrica (LOIN)**: tiene cinco aspectos: detalle, dimensionalidad, ubicación, apariencia y comportamiento paramétrico. Fuente: ISO 7817-1 cl. 6.2 (índice).
+- **Información alfanumérica (LOIN)**: identificación (código, nombre, GlobalId) y contenido de información (propiedades, cantidades). Fuente: ISO 7817-1 cl. 6.3 (índice).
+- **Documentación (LOIN)**: documentos asociados al objeto, como protocolos, certificados o fichas. Fuente: ISO 7817-1 cl. 6.4 (índice).
+- **IDS (Information Delivery Specification)**: formato XML de buildingSMART (v1.0, 3-jun-2024) para pedir y verificar datos de un IFC con seis facetas: entity, attribute, classification, property, material y partOf. No verifica geometría. Fuente: GitHub buildingSMART/IDS.
+- **Qto / base quantities**: conjuntos de cantidades IFC (`Qto_SlabBaseQuantities.NetVolume`, `Qto_CoveringBaseQuantities.NetArea`, `Qto_SpaceBaseQuantities.NetWallArea`, etc.) que el software calcula al exportar. Son la cantidad que Alertín multiplica por el precio unitario. Fuente: esquemas IFC4 de buildingSMART.
+- **Segmentación (para pago)**: cómo se cortan los elementos del modelo (pilar por piso, losa por paño o etapa de hormigonado, terminación por recinto). Ningún LOD la define, y sin ella no se puede pagar avance parcial. Fuente: criterio del equipo [I].

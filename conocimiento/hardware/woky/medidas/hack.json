@@ -1,0 +1,188 @@
+{
+ "variante": "hack",
+ "mallas": [
+  {
+   "pieza": "hack-frente",
+   "triangulos": 14922,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 69859.6,
+   "componentes": 1,
+   "dims_mm": [
+    82.0,
+    39.5,
+    200.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    82.0,
+    200.0,
+    39.5
+   ],
+   "material": "ASA naranja pastel · cara a la vista hacia arriba"
+  },
+  {
+   "pieza": "hack-trasera",
+   "triangulos": 5340,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 2,
+   "volumen_mm3": 47695.6,
+   "componentes": 1,
+   "dims_mm": [
+    82.0,
+    26.6,
+    200.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    82.0,
+    200.0,
+    26.6
+   ],
+   "material": "ASA arena · cara trasera sobre la cama"
+  },
+  {
+   "pieza": "hack-lente",
+   "triangulos": 1536,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 5319.8,
+   "componentes": 1,
+   "dims_mm": [
+    53.0,
+    3.4,
+    53.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    53.0,
+    53.0,
+    3.4
+   ],
+   "material": "PETG translúcido natural · cara a la vista hacia arriba"
+  },
+  {
+   "pieza": "hack-clip",
+   "triangulos": 1532,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 11420.6,
+   "componentes": 1,
+   "dims_mm": [
+    22.0,
+    8.6,
+    99.75
+   ],
+   "ok": true,
+   "impresion_mm": [
+    99.8,
+    8.6,
+    22.0
+   ],
+   "material": "PETG negro · de canto (perfil en U sobre la cama)"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "PN532 ↔ BOX-3 (antena WiFi dentro de la BOX-3)",
+   "a": "Lector NFC PN532 V3",
+   "b": "ESP32-S3-BOX-3",
+   "distancia_mm": 12.8,
+   "meta": "≥ 10 (TI) / 15 (Espressif)"
+  },
+  {
+   "par": "PN532 ↔ batería",
+   "a": "Lector NFC PN532 V3",
+   "b": "Batería LiPo 40×60×8",
+   "distancia_mm": 28.7,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "PN532 ↔ cargador",
+   "a": "Lector NFC PN532 V3",
+   "b": "Cargador/elevador 5 V con USB-C [I]",
+   "distancia_mm": 38.0,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "PN532 ↔ interruptor",
+   "a": "Lector NFC PN532 V3",
+   "b": "Interruptor deslizante [I]",
+   "distancia_mm": 22.0,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "PN532 ↔ anillo LED",
+   "a": "Lector NFC PN532 V3",
+   "b": "Anillo LED 16× WS2812 (Ø44,5)",
+   "distancia_mm": 92.6,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "BOX-3 ↔ carcasa frontal (holgura mínima)",
+   "a": "ESP32-S3-BOX-3",
+   "b": "hack-frente",
+   "distancia_mm": 0.2,
+   "meta": "0,2-0,3"
+  },
+  {
+   "par": "BOX-3 ↔ postes de la tapa (espuma)",
+   "a": "ESP32-S3-BOX-3",
+   "b": "hack-trasera",
+   "distancia_mm": 0.4,
+   "meta": "0,4"
+  },
+  {
+   "par": "BOX-3 ↔ batería",
+   "a": "ESP32-S3-BOX-3",
+   "b": "Batería LiPo 40×60×8",
+   "distancia_mm": 11.0,
+   "meta": "≥ 5"
+  },
+  {
+   "par": "Cuerpo PTT ↔ tapa",
+   "a": "Cuerpo y contacto del PTT [I]",
+   "b": "hack-trasera",
+   "distancia_mm": 3.8,
+   "meta": "≥ 2"
+  },
+  {
+   "par": "Cuerpo PTT ↔ BREAD",
+   "a": "Cuerpo y contacto del PTT [I]",
+   "b": "ESP32-S3-BOX-3-BREAD [I]",
+   "distancia_mm": 5.0,
+   "meta": "≥ 2"
+  }
+ ],
+ "choques": [],
+ "dimensiones_mm": [
+  82,
+  200,
+  46
+ ],
+ "box3_mm": [
+  61.0,
+  66.0,
+  16.6
+ ],
+ "holgura_box3_mm": 0.3,
+ "pn532_mm": [
+  42.7,
+  40.4,
+  4.0
+ ],
+ "ventana_margen_mm": 2.0,
+ "bateria": "40×60×8 mm ≈ 2.500 mAh [I]"
+}

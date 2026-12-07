@@ -1,0 +1,26 @@
+# Glosario · RAG sobre normativa, grafo de remisiones y versiones vigentes
+Fecha: 2026-11-27 · Autor: Investigación asistida por IA · [V] = definido o usado así en la fuente citada (leída el 27-nov-2026) · [I] = uso habitual en la disciplina, sin fuente primaria leída
+
+- **RAG (generación aumentada por recuperación)**: el modelo primero busca fragmentos de una base propia (para Alertín, artículos de LeyChile) y responde a partir de ellos, citándolos. [I]
+- **Remisión**: referencia explícita de un artículo a otro («conforme al artículo 116 bis de la Ley General…», «el inciso anterior»). En el corpus de Alertín, el 46 % de los artículos vigentes tiene al menos una. Medición propia [V].
+- **Remisión relativa**: la que depende de la posición («inciso anterior», «inciso precedente», «artículo siguiente»). Solo se entiende si el fragmento conserva el número de su artículo. [V, medición: 378 casos]
+- **Grafo de remisiones**: red en la que cada artículo es un nodo y cada remisión una arista; permite traer también el artículo citado y saber quién cita a quién. [V, StrucChunk arXiv:2610.26313]
+- **Troceo (chunking)**: cómo se corta el texto en fragmentos antes de indexarlo. En normativa, la unidad natural es el artículo, partido por inciso o numeral si es largo. [V, StrucChunk]
+- **Troceo consciente de la estructura**: corte que respeta los límites de artículo, inciso y numeral, en vez de cortar cada N tokens. [V, StrucChunk]
+- **BM25**: función clásica de ranking por palabras exactas; sirve para números de artículo y términos técnicos. [V, Robertson & Zaragoza 2009, 10.1561/1500000019]
+- **Embedding (vector semántico)**: representación numérica del significado de un texto; encuentra artículos parecidos aunque usen otras palabras. [I]
+- **Recuperación híbrida**: combina BM25 y embeddings. [V, Blended RAG 10.1109/MIPR62202.2024.00031]
+- **RRF (Reciprocal Rank Fusion)**: fusiona rankings sumando 1/(k + posición); valor típico k = 60. [V, Cormack et al. 2009, 10.1145/1571941.1572114]
+- **Ruta exacta o por etiqueta**: si la pregunta nombra «art. 5.1.7», se busca ese artículo directo, sin semántica. [V, Poly-Vector arXiv:2504.10508]
+- **idNorma / idParte**: identificadores de LeyChile de una norma y de cada una de sus partes (artículos). [V, XML LeyChile]
+- **fechaVersion**: fecha de la versión de una norma o de un artículo en el XML de LeyChile. La de la norma puede ser una fecha centinela (LGUC: 2222-02-02). [V, MANIFIESTO del corpus]
+- **idVersion**: parámetro de LeyChile que devuelve la norma tal como regía a una fecha (`obtxml?opt=7&idNorma=8201&idVersion=2020-01-01`). [V, probado 27-nov-2026]
+- **Versión vigente a la fecha (point-in-time)**: texto que regía en una fecha dada, por ejemplo la de ingreso del permiso a la DOM. [V, de Martim arXiv:2505.00039]
+- **Vigencia diferida o gradual**: el texto consolidado ya muestra la regla nueva, pero un artículo transitorio la hace regir después o por tramos (Ley 21.561: 44 → 42 → 40 horas). [V, Ley 21.561 art. 1° transitorio]
+- **Ley modificatoria**: ley cuyo texto es «modifícase…»; el derecho vigente está en la norma consolidada que modifica (p. ej. 21.718 → LGUC). [V, MANIFIESTO]
+- **Notas al margen (LeyChile)**: anotaciones de modificación («L. 19.250, Art. 1º Nº 1, D.O. …») que en el XML del Código del Trabajo quedan intercaladas en el texto. [V, corpus]
+- **Abstención**: el sistema declara que no tiene evidencia suficiente en vez de responder. [V, Wen et al. arXiv:2407.18418; LegalRewardBench arXiv:2609.14739]
+- **Alucinación legal**: respuesta que no calza con el derecho o inventa una cita. [V, Dahl et al. 10.1093/jla/laae003]
+- **Cita respaldada**: la cita existe y su texto sostiene la afirmación; se mide aparte de que la respuesta sea correcta. [V, ALCE arXiv:2305.14627]
+- **Recall@k**: proporción de preguntas en que el artículo correcto aparece entre los k primeros recuperados. [I]
+- **GraphRAG**: método de Microsoft que construye un grafo con un LLM para resumir un corpus completo; no es lo mismo que un grafo de remisiones determinista. [V, Edge et al. arXiv:2404.16130]

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info>
+    <title>Alertín · Requisitos para medir avance contra BIM · modelo propio del equipo (IFC4, hormigón armado)</title>
+    <copyright>Equipo Alertín · Hack CChC 2026</copyright>
+    <version>0.2-propuesta</version>
+    <description>Variante de avance.ids para el IFC propio del equipo (ver hack-prep/PLAN-IFC-PROPIO.md). Solo IFC4, Qto con nombre estándar, clasificación con el itemizado de demo del equipo, bodega como IfcSpace y pilares obligatorios. A6 lo escribe Alertín en el control de avance; en el modelo recién generado se espera 0 de M. Propuesta: no se genera el modelo hasta que Rodrigo lo apruebe.</description>
+    <author>equipo@alertin.cl</author>
+    <date>2026-11-27</date>
+    <purpose>Control de avance físico contra BIM y borrador de estado de pago</purpose>
+    <milestone>Modelo para construcción (P1-P7) · Control de avance mensual (P8)</milestone>
+  </info>
+  <specifications>
+    <specification name="P1 · GlobalId con formato IFC válido" ifcVersion="IFC4" identifier="P1">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <attribute cardinality="required"><name><simpleValue>GlobalId</simpleValue></name><value><xs:restriction base="xs:string"><xs:pattern value="[0-3][0-9A-Za-z_$]{21}"/></xs:restriction></value></attribute>
+      </requirements>
+    </specification>
+    <specification name="P2 · Elemento contenido en un piso" ifcVersion="IFC4" identifier="P2">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required"><entity><name><simpleValue>IFCBUILDINGSTOREY</simpleValue></name></entity></partOf>
+      </requirements>
+    </specification>
+    <specification name="P3 · Partida del itemizado de demo" ifcVersion="IFC4" identifier="P3" description="Sistema propio del equipo para evitar licencias de terceros; códigos del itemizado de demo (p. ej. 3.1 Losa HA).">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <classification cardinality="required"><value><xs:restriction base="xs:string"><xs:pattern value="[0-9]+\.[0-9]+"/></xs:restriction></value><system><simpleValue>Alertín Itemizado Demo 2026</simpleValue></system></classification>
+      </requirements>
+    </specification>
+    <specification name="P4a · Muros de HA con volumen neto" ifcVersion="IFC4" identifier="P4a">
+      <applicability minOccurs="1" maxOccurs="unbounded"><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><simpleValue>Qto_WallBaseQuantities</simpleValue></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="P4b · Losas con volumen neto" ifcVersion="IFC4" identifier="P4b" description="Losa se paga en m3 con NetVolume. NetArea solo para moldaje y con alerta en Alertín si difiere de la planta.">
+      <applicability minOccurs="1" maxOccurs="unbounded"><entity><name><simpleValue>IFCSLAB</simpleValue></name></entity></applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><simpleValue>Qto_SlabBaseQuantities</simpleValue></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="P4c · Pilares con volumen neto" ifcVersion="IFC4" identifier="P4c">
+      <applicability minOccurs="1" maxOccurs="unbounded"><entity><name><simpleValue>IFCCOLUMN</simpleValue></name></entity></applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><simpleValue>Qto_ColumnBaseQuantities</simpleValue></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="P4d · Vigas con volumen neto" ifcVersion="IFC4" identifier="P4d">
+      <applicability minOccurs="0" maxOccurs="unbounded"><entity><name><simpleValue>IFCBEAM</simpleValue></name></entity></applicability>
+      <requirements>
+        <property dataType="IFCVOLUMEMEASURE" cardinality="required"><propertySet><simpleValue>Qto_BeamBaseQuantities</simpleValue></propertySet><baseName><simpleValue>NetVolume</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="P5 · Hormigón declarado como material" ifcVersion="IFC4" identifier="P5">
+      <applicability minOccurs="1" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <material cardinality="required"><value><xs:restriction base="xs:string"><xs:pattern value="H[0-9]{2}.*"/></xs:restriction></value></material>
+      </requirements>
+    </specification>
+    <specification name="P6 · Existe la bodega como IfcSpace" ifcVersion="IFC4" identifier="P6" description="La bodega de la demo se amarra a este espacio; el stock vive fuera del IFC.">
+      <applicability minOccurs="1" maxOccurs="1">
+        <entity><name><simpleValue>IFCSPACE</simpleValue></name></entity>
+        <attribute><name><simpleValue>LongName</simpleValue></name><value><simpleValue>Bodega</simpleValue></value></attribute>
+      </applicability>
+      <requirements>
+        <property dataType="IFCAREAMEASURE" cardinality="required"><propertySet><simpleValue>Qto_SpaceBaseQuantities</simpleValue></propertySet><baseName><simpleValue>NetFloorArea</simpleValue></baseName></property>
+      </requirements>
+    </specification>
+    <specification name="P7 · Prohibidos los proxies genéricos" ifcVersion="IFC4" identifier="P7">
+      <applicability minOccurs="0" maxOccurs="0"><entity><name><simpleValue>IFCBUILDINGELEMENTPROXY</simpleValue></name></entity></applicability>
+      <requirements/>
+    </specification>
+    <specification name="P8 · Estado de avance declarado (lo escribe Alertín)" ifcVersion="IFC4" identifier="P8" description="Propiedad propia (no estándar). En el modelo recién generado se espera 0 de M.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity><name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCSLAB"/><xs:enumeration value="IFCCOLUMN"/><xs:enumeration value="IFCBEAM"/></xs:restriction></name></entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCLABEL" cardinality="required"><propertySet><simpleValue>Alertin_ControlAvance</simpleValue></propertySet><baseName><simpleValue>EstadoAvance</simpleValue></baseName><value><xs:restriction base="xs:string"><xs:enumeration value="NO_INICIADO"/><xs:enumeration value="EN_EJECUCION"/><xs:enumeration value="EJECUTADO"/><xs:enumeration value="APROBADO"/></xs:restriction></value></property>
+      </requirements>
+    </specification>
+  </specifications>
+</ids>

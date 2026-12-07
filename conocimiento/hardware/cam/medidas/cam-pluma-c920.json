@@ -1,0 +1,161 @@
+{
+ "conjunto": "cam-pluma-c920",
+ "mallas": [
+  {
+   "pieza": "cam-pluma-frente",
+   "triangulos": 11996,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 11,
+   "volumen_mm3": 35848.8,
+   "componentes": 1,
+   "dims_mm": [
+    117.5,
+    32.1,
+    52.3
+   ],
+   "ok": true,
+   "impresion_mm": [
+    117.5,
+    52.3,
+    32.1
+   ],
+   "material": "ASA o PETG naranja pastel mate · cara con ALERTÍN hacia arriba",
+   "copias": 1,
+   "carpeta": "cam-pluma"
+  },
+  {
+   "pieza": "cam-pluma-trasera",
+   "triangulos": 5754,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 21688.1,
+   "componentes": 1,
+   "dims_mm": [
+    113.0,
+    9.8,
+    52.3
+   ],
+   "ok": true,
+   "impresion_mm": [
+    113.0,
+    52.3,
+    9.8
+   ],
+   "material": "ASA o PETG arena · cara trasera sobre la cama",
+   "copias": 1,
+   "carpeta": "cam-pluma"
+  },
+  {
+   "pieza": "cam-pluma-anillo",
+   "triangulos": 1536,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 1536.3,
+   "componentes": 1,
+   "dims_mm": [
+    37.0,
+    3.4,
+    37.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    37.0,
+    37.0,
+    3.4
+   ],
+   "material": "PETG translúcido natural · cara vista hacia arriba",
+   "copias": 1,
+   "carpeta": "cam-pluma"
+  },
+  {
+   "pieza": "cam-pluma-visera",
+   "triangulos": 1600,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 2941.9,
+   "componentes": 1,
+   "dims_mm": [
+    40.82,
+    18.6,
+    30.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    40.8,
+    30.0,
+    18.6
+   ],
+   "material": "PETG negro mate · pestaña sobre la cama (el interior negro corta reflejos)",
+   "copias": 1,
+   "carpeta": "cam-pluma"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "Cuerpo C920 ↔ frente (holgura mínima)",
+   "a": "Logitech C920 (94×29×24)",
+   "b": "cam-pluma-frente",
+   "distancia_mm": 0.3,
+   "meta": "0,2-0,3"
+  },
+  {
+   "par": "Cuerpo C920 ↔ postes de la tapa (espuma)",
+   "a": "Logitech C920 (94×29×24)",
+   "b": "cam-pluma-trasera",
+   "distancia_mm": 0.4,
+   "meta": "0,4"
+  },
+  {
+   "par": "Cuerpo C920 ↔ pestaña de la visera (espuma)",
+   "a": "Logitech C920 (94×29×24)",
+   "b": "cam-pluma-visera",
+   "distancia_mm": 0.5,
+   "meta": "0,5"
+  },
+  {
+   "par": "Pestaña visera ↔ pestaña anillo (apoyo)",
+   "a": "cam-pluma-visera",
+   "b": "cam-pluma-anillo",
+   "distancia_mm": 0.0,
+   "meta": "0 (contacto)"
+  }
+ ],
+ "choques": [],
+ "vineteo": {
+  "rayos": 150,
+  "bloqueados": 0,
+  "por_pieza": {}
+ },
+ "parametros": {
+  "contorno_mm": [
+   113.0,
+   52.3
+  ],
+  "y0": -5.1,
+  "y1": 34.2,
+  "y_visera": -19.1,
+  "apertura_base": [
+   9.0,
+   9.0,
+   8.95
+  ],
+  "apertura_fin": [
+   18.81,
+   11.89,
+   2.5
+  ],
+  "largo_total_mm": 53.3
+ }
+}

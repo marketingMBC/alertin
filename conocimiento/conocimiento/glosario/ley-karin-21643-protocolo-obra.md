@@ -1,0 +1,22 @@
+# Glosario · ley-karin-21643-protocolo-obra
+Fecha: 2026-11-27 · Autor: Investigación asistida por IA · [V] leído en fuente / [I] uso de oficio
+
+- **Ley Karin**: nombre con que se conoce la Ley 21.643 (DO 15-ene-2024, vigente desde 1-ago-2024), que modificó el Código del Trabajo en prevención, investigación y sanción del acoso sexual, laboral y la violencia en el trabajo. LeyChile idNorma 1200096. [V]
+- **Acoso laboral**: agresión u hostigamiento del empleador o de trabajadores contra otros, por cualquier medio, una sola vez o reiterada, con menoscabo, maltrato o humillación, o que amenace o perjudique la situación laboral. CdT art. 2 b). [V]
+- **Acoso sexual**: requerimientos de carácter sexual indebidos, no consentidos, por cualquier medio, que amenacen o perjudiquen la situación laboral u oportunidades de empleo. CdT art. 2 a). [V]
+- **Violencia en el trabajo (por terceros)**: conductas que afectan a trabajadores, con ocasión de su trabajo, de parte de clientes, proveedores o usuarios, entre otros; en obra, por ejemplo, vecinos o proveedores [I en el ejemplo]. CdT art. 2 c). [V]
+- **Acoso horizontal / vertical descendente / vertical ascendente / mixto**: entre pares; del superior al subordinado; del subordinado al superior; y el que ocurre con conocimiento del empleador sin que intervenga. DS 21/2024 art. 3. [V]
+- **Protocolo de prevención (Ley Karin)**: instrumento obligatorio para todo empleador, hecho con asistencia de la mutualidad, con identificación de riesgos psicosociales con perspectiva de género, medidas medibles, capacitación y resguardo de privacidad. CdT art. 211-A; Circular SUSESO 3813. [V]
+- **Medidas de resguardo**: acciones cautelares inmediatas tras la denuncia (separación de espacios, redistribución de jornada, atención psicológica temprana); no pueden perjudicar al denunciante. CdT art. 211-B bis; DS 21/2024 arts. 3 f), 13, 20. [V]
+- **Medidas correctivas**: acciones para evitar que la conducta se repita, fijadas en las conclusiones y reflejadas en la actualización del protocolo. DS 21/2024 arts. 3 g), 21. [V]
+- **Atención psicológica temprana (APT)**: programa de la mutualidad al que el empleador deriva a la persona denunciante como medida de resguardo. CdT art. 211-B bis; DS 21/2024 art. 6 i). [V]
+- **Investigación interna**: la que hace el empleador, por escrito, en reserva, oyendo a ambas partes, en 30 días, y que se remite a la Inspección del Trabajo. CdT art. 211-C. [V]
+- **Derivación a la DT**: envío de la denuncia a la Inspección del Trabajo dentro de 3 días para que investigue; obligatoria si el denunciado es representante del empleador (art. 4 CdT). DS 21/2024 art. 12. [V]
+- **Representante del empleador (art. 4 CdT)**: gerente, administrador o quien ejerce habitualmente funciones de dirección o administración; las denuncias en su contra van siempre a la DT. DT Ord. 497/21. [V]
+- **Denuncia inconsistente**: denuncia incoherente o incompleta; se da plazo razonable para completarla, no se rechaza por admisibilidad. DS 21/2024 arts. 12 y 15. [V]
+- **Revictimización (victimización secundaria)**: exponer a la persona afectada a seguir sufriendo la lesión durante el procedimiento; está prohibida como principio. DS 21/2024 art. 2 c). [V]
+- **Canales semestrales**: obligación del empleador de informar cada seis meses sus canales de denuncia y los del Estado (DT, mutualidad, SUSESO). CdT art. 211-A; DS 21/2024 art. 6 c). [V]
+- **CEAL-SM/SUSESO**: cuestionario obligatorio de evaluación de riesgo psicosocial; su dimensión «violencia y acoso» (7 preguntas) alimenta el protocolo. Circular SUSESO 3813. [V]
+- **RIOHS**: Reglamento Interno de Orden, Higiene y Seguridad, obligatorio con 10 o más trabajadores permanentes; debe incluir el protocolo y el procedimiento Ley Karin. CdT arts. 153 y 154 N.° 12. [V]
+- **Tutela laboral**: procedimiento judicial por lesión de derechos fundamentales, incluidas las represalias por denunciar o declarar como testigo. CdT arts. 485 y 489. [V]
+- **Ley Karin en la carpeta de acreditación**: costumbre recomendable de pedir a cada subcontrato su protocolo y RIOHS actualizados al ingresar a obra, junto al F30-1; no es una exigencia legal expresa a la principal. [I]

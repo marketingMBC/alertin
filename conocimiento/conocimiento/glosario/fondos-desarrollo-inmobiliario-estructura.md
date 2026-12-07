@@ -1,0 +1,18 @@
+# Glosario · Fondos de inversión de desarrollo inmobiliario: estructura
+Fecha: 2026-11-28 · Autor: investigación asistida por IA para Alertín · Ficha: `fichas/inmobiliario/fondos-desarrollo-inmobiliario-estructura.md`
+Convención: [V] verificado en fuente (consulta 28-nov-2026) · [I] uso de mercado sin fuente escrita verificada. No repite términos ya definidos en otros glosarios (AGF, fondo, fondo no rescatable, fondo privado, fondo de renta/desarrollo/mixto, retorno preferente, promote, equity preferente, deuda preferente/mezzanine, coinversión fondo-desarrollador, aparcamiento de terrenos).
+
+- **Sociedad del proyecto (SpA vehículo)**: sociedad por acciones o S.A. cerrada creada para un proyecto; es dueña del terreno y contrata constructora, ITO y banco, porque el fondo no puede hacerlo directamente. Ley 20.712 art. 57; RI FYNSA DI IV [V].
+- **Reglamento interno (RI) del fondo**: documento que fija el objeto, los límites de inversión, el endeudamiento, las remuneraciones, el plazo y la valorización del fondo. Su contenido mínimo lo regula la NCG 365 de la CMF. ACAFI 2026 Anexo 7.1 [V].
+- **Comité de Vigilancia**: órgano obligatorio de los fondos no rescatables, con un número impar de representantes de los aportantes que no pueden ser relacionados a la AGF. Controla el cumplimiento del RI y la calidad de la información, y puede pedir información sobre la gestión de las sociedades que el fondo controla. Ley 20.712 arts. 68-70 [V].
+- **Asamblea ordinaria de aportantes (AOA)**: reunión anual que aprueba la cuenta y los EEFF, elige al Comité de Vigilancia y designa a la auditora externa y a los valorizadores independientes. Ley 20.712 art. 73 [V].
+- **Valorizador independiente (perito valorizador)**: consultor que designa la asamblea para valorizar bajo IFRS las inversiones del fondo en sociedades no registradas. No certifica avance físico. Ley 20.712 art. 73 f); acta AOA Bci DI XI 2026 [V].
+- **Serie Gestor**: serie de cuotas reservada a personas relacionadas a la inmobiliaria gestora, que así coinvierte en el fondo. RI FYNSA DI IV (mínimo UF 1.000) [V].
+- **Comisión de desarrollo (development fee)**: lo que la SpA le paga al desarrollador por gestionar el proyecto. En CCLA Desarrollo y Rentas, hasta 5 % del costo total del proyecto más IVA. RI CCLA §5.2 [V].
+- **Remuneración variable de la AGF**: participación de la administradora en las distribuciones una vez cubiertos el capital y el retorno preferente. En CCLA es 20 % (23,8 % con IVA). RI CCLA §VI 2.1.2 [V].
+- **Fondo de proyecto único**: fondo público que invierte en un solo proyecto, por ejemplo FYNSA DI III (bodegas en Lampa, plazo de 4 años). Informe FYNSA jul-2026 [V].
+- **Pagaré a la SpA (deuda del fondo al proyecto)**: forma en que el fondo pone la mayor parte de su inversión. En FYNSA DI I son el 97,7 % del activo, a costo amortizado. EEFF FYNSA DI I 2025 [V].
+- **Deuda Inmobiliaria (categoría ACAFI 21142)**: fondos que invierten al menos 70 % en capitales preferentes, bodegaje de terrenos, leasebacks o leasings inmobiliarios. ACAFI 2026 anexo de clasificación [V].
+- **Múltiplo (MOIC)**: veces que el fondo espera devolver el capital invertido (p. ej., 1,13x). Se informa junto a la TIR en UF. Informe FYNSA DI III [V para su uso; definición I].
+- **Inversionista calificado**: categoría de aportante a la que se dirigen muchos fondos inmobiliarios, como CCLA Desarrollo y Rentas, y que permite invertir en activos con requisitos menores de la CMF. Ley 20.712 art. 56; RI CCLA §1.4 [V].
+- **Hecho esencial**: información relevante que la AGF debe divulgar de inmediato sobre sí misma o sus fondos (arts. 9 y 10 de la Ley 18.045). Ley 20.712 art. 18 [V].

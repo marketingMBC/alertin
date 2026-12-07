@@ -1,0 +1,312 @@
+{
+ "variante": "classic",
+ "mallas": [
+  {
+   "pieza": "classic-frente",
+   "triangulos": 19732,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 8,
+   "volumen_mm3": 38853.4,
+   "componentes": 1,
+   "dims_mm": [
+    62.0,
+    26.5,
+    145.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    62.0,
+    145.0,
+    26.5
+   ],
+   "material": "ASA naranja pastel · cara a la vista hacia arriba"
+  },
+  {
+   "pieza": "classic-trasera",
+   "triangulos": 4940,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 23570.8,
+   "componentes": 1,
+   "dims_mm": [
+    62.0,
+    6.8,
+    136.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    62.0,
+    136.0,
+    6.8
+   ],
+   "material": "ASA arena · cara trasera sobre la cama"
+  },
+  {
+   "pieza": "classic-lente",
+   "triangulos": 9792,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 5458.8,
+   "componentes": 1,
+   "dims_mm": [
+    50.0,
+    3.4,
+    50.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    50.0,
+    50.0,
+    3.4
+   ],
+   "material": "PETG translúcido natural · cara a la vista hacia arriba"
+  },
+  {
+   "pieza": "classic-mascara",
+   "triangulos": 9552,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 3,
+   "volumen_mm3": 755.7,
+   "componentes": 1,
+   "dims_mm": [
+    41.0,
+    0.8,
+    41.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    41.0,
+    41.0,
+    0.8
+   ],
+   "material": "PETG negro · plano"
+  },
+  {
+   "pieza": "classic-ptt",
+   "triangulos": 1300,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 2060.1,
+   "componentes": 1,
+   "dims_mm": [
+    5.0,
+    13.4,
+    39.4
+   ],
+   "ok": true,
+   "impresion_mm": [
+    39.4,
+    13.4,
+    5.0
+   ],
+   "material": "ASA naranja · pestaña sobre la cama"
+  },
+  {
+   "pieza": "classic-camara-parlante",
+   "triangulos": 768,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 3337.6,
+   "componentes": 1,
+   "dims_mm": [
+    43.2,
+    9.8,
+    43.2
+   ],
+   "ok": true,
+   "impresion_mm": [
+    43.2,
+    43.2,
+    9.8
+   ],
+   "material": "PETG negro · fondo sobre la cama"
+  },
+  {
+   "pieza": "classic-tapon-usb",
+   "triangulos": 1320,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 13,
+   "volumen_mm3": 225.3,
+   "componentes": 1,
+   "dims_mm": [
+    13.0,
+    6.5,
+    4.9
+   ],
+   "ok": true,
+   "impresion_mm": [
+    13.0,
+    6.5,
+    4.9
+   ],
+   "material": "TPU 95A negro · pestaña sobre la cama"
+  },
+  {
+   "pieza": "classic-clip",
+   "triangulos": 1548,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 9414.2,
+   "componentes": 1,
+   "dims_mm": [
+    22.0,
+    8.6,
+    83.75
+   ],
+   "ok": true,
+   "impresion_mm": [
+    83.8,
+    8.6,
+    22.0
+   ],
+   "material": "PETG negro · de canto (perfil en U sobre la cama)"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "NFC ↔ antena LTE",
+   "a": "Bobina NFC 30×18",
+   "b": "Antena LTE (FPC)",
+   "distancia_mm": 33.1,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "NFC ↔ antena WiFi/BT",
+   "a": "Bobina NFC 30×18",
+   "b": "Antena WiFi/BT 2,4 GHz (FPC)",
+   "distancia_mm": 17.0,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "NFC ↔ antena LoRa",
+   "a": "Bobina NFC 30×18",
+   "b": "Antena LoRa 915 MHz (FPC)",
+   "distancia_mm": 37.4,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "NFC ↔ parlante (imán)",
+   "a": "Bobina NFC 30×18",
+   "b": "Parlante 40 mm",
+   "distancia_mm": 15.1,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "NFC ↔ batería",
+   "a": "Bobina NFC 30×18",
+   "b": "Batería LiPo 42×50×7",
+   "distancia_mm": 17.7,
+   "meta": "≥ 10 o ferrita"
+  },
+  {
+   "par": "NFC ↔ LED más cercano",
+   "a": "Bobina NFC 30×18",
+   "b": "LEDs del anillo",
+   "distancia_mm": 11.3,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "NFC ↔ módem (detrás de la ferrita)",
+   "a": "Bobina NFC 30×18",
+   "b": "Módem 4G Cat-1",
+   "distancia_mm": 13.8,
+   "meta": "ferrita entre medio"
+  },
+  {
+   "par": "Micrófono 1 ↔ micrófono 2 (borde a borde; centros a 24)",
+   "a": "Micrófono MEMS 1",
+   "b": "Micrófono MEMS 2",
+   "distancia_mm": 20.5,
+   "meta": "20-40 entre centros"
+  },
+  {
+   "par": "Micrófono ↔ parlante",
+   "a": "Micrófono MEMS 1",
+   "b": "Parlante 40 mm",
+   "distancia_mm": 39.6,
+   "meta": "máximo posible"
+  },
+  {
+   "par": "Módem ↔ batería",
+   "a": "Módem 4G Cat-1",
+   "b": "Batería LiPo 42×50×7",
+   "distancia_mm": 10.1,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "Antena LTE ↔ PCB",
+   "a": "Antena LTE (FPC)",
+   "b": "PCB principal",
+   "distancia_mm": 32.3,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "Antena WiFi ↔ PCB",
+   "a": "Antena WiFi/BT 2,4 GHz (FPC)",
+   "b": "PCB principal",
+   "distancia_mm": 19.1,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "Antena LoRa ↔ PCB",
+   "a": "Antena LoRa 915 MHz (FPC)",
+   "b": "PCB principal",
+   "distancia_mm": 31.3,
+   "meta": "≥ 15"
+  },
+  {
+   "par": "Antena LTE ↔ antena LoRa",
+   "a": "Antena LTE (FPC)",
+   "b": "Antena LoRa 915 MHz (FPC)",
+   "distancia_mm": 14.5,
+   "meta": "máximo"
+  },
+  {
+   "par": "Antena LTE ↔ antena WiFi",
+   "a": "Antena LTE (FPC)",
+   "b": "Antena WiFi/BT 2,4 GHz (FPC)",
+   "distancia_mm": 10.3,
+   "meta": "máximo"
+  },
+  {
+   "par": "Antenas ↔ batería",
+   "a": "Antena WiFi/BT 2,4 GHz (FPC)",
+   "b": "Batería LiPo 42×50×7",
+   "distancia_mm": 44.9,
+   "meta": "máximo"
+  }
+ ],
+ "choques": [],
+ "dimensiones_mm": [
+  62,
+  145,
+  32
+ ],
+ "bobina_bajo_superficie_mm": 2.3,
+ "mic_centros_mm": 24.0,
+ "bateria": "42×50×7 mm ≈ 2.200 mAh [I]"
+}

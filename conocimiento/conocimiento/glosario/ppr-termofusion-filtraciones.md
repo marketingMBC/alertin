@@ -1,0 +1,32 @@
+# Glosario · Patologías de postventa, PP-R y filtraciones
+Fecha: 2026-11-27 · Autor: Investigación asistida por IA · [V] = leído en la fuente el 27-nov-2026 · [I] = uso habitual en obra, sin fuente primaria
+
+- **PP-R**: polipropileno random (copolímero al azar), tubería termofusionable para agua fría y caliente domiciliaria; norma NCh 3151/1 (tubos) y NCh 3151/2 (accesorios). [V] Manual PP-R MINVU 2025 §3-4.
+- **PP-RCT**: polipropileno random cristalino, resina de mayor rendimiento a temperatura y presión; el tubo PP-RCT va con accesorio PP-RCT. [V] Manual PP-R MINVU 2025 §4.1 y §5.1.1.
+- **PP-R/PP-R+FV/PP-R (tubo con fibra)**: tubería de tres capas con capa intermedia de fibra de vidrio que reduce la dilatación térmica y la cantidad de liras. [V] Manual PP-R MINVU 2025 §5.2.3.
+- **Termofusión socket**: unión de tubo y fitting de PP calentando el exterior del tubo y el interior del accesorio con dados a 260 °C ± 20 °C y uniéndolos sin girar; se usa de 16 a 160 mm. [V] Manual PP-R MINVU 2025 §6.1.
+- **Termofusora / dados (boquillas)**: plancha calefactora con matrices recubiertas de teflón por diámetro; con el teflón dañado no suelda bien y se reemplaza. [V] Manual PP-R MINVU 2025 §6.1.1.
+- **Rodón (cordón)**: anillo de material fundido que se forma en la unión; deben ser dos, uniformes y continuos; uno solo indica falta de temperatura o tiempo. [V] Manual PP-R §8.4; Checklist PP-R 2026.
+- **Estrangulamiento**: reducción de la sección interior de la unión por exceso de inserción o de calor; causa de rechazo. [V] Checklist PP-R 2026, anexo.
+- **Electrofusión**: unión con accesorio que trae una resistencia incorporada; requiere raspado del tubo y limpieza con alcohol isopropílico. [V] Manual PP-R §6.2.
+- **Serie (S) / SDR**: relaciones adimensionales entre diámetro y espesor de pared; serie menor = pared más gruesa y más presión. [V] Manual PP-R §4.1.
+- **Clase de aplicación**: condición de temperatura y tiempo de uso; en sanitario solo clase 1 (≤ 60 °C) y clase 2 (≤ 70 °C). [V] Manual PP-R §4.1.3.
+- **Lira / brazo de dilatación**: tramo en U o desvío que absorbe la dilatación térmica de la tubería a la vista; recomendado en tramos rectos de hasta 30 m. [V] Manual PP-R §5.2.6.
+- **Punto fijo / punto deslizante**: abrazadera que impide el movimiento (derivaciones, cambios de dirección, válvulas) o que guía y deja dilatar; un deslizante nunca debe trabajar como fijo. [V] Manual PP-R §5.2.2.
+- **Prueba hidráulica (prueba de presión)**: llenado y presurización de la red de agua potable a mínimo 10 kg/cm² por 10 min sin variación del manómetro, antes de tapar. [V] Manual PP-R §7, RIDAA art. 103.
+- **Regla de no continuidad**: criterio del checklist Serviu: no se hormigona, reviste, tapa ni cierra un sector de PP-R sin checklist completo, prueba aprobada y firma de conformidad. [V] Checklist PP-R 2026.
+- **Hito PP-R-01**: formulario de recepción Serviu de la red de agua potable en PP-R, uno por sector de control. [V] Checklist PP-R 2026.
+- **Certificado de lote / marca de conformidad**: documentos de certificación de la tubería y sus accesorios exigidos para trazar qué material se instaló dónde. [V] Manual PP-R anexos C y D; Checklist ítem 5.
+- **Prueba de inundación (prueba de agua)**: acumulación de agua sobre una losa impermeabilizada, mínimo 48 h o lo del proyecto, con inspección por debajo. [V] Manual de Impermeabilización CChC 2023 §12.1.1.
+- **Proyecto de impermeabilización**: especialidad con soluciones para singularidades, juntas y evacuación de aguas; si falta, es causa de postventa. [V] Manual de Impermeabilización CChC 2023 §6 y §16.
+- **Singularidad**: encuentro, atravieso, desagüe, junta o cambio de plano donde se interrumpe la impermeabilización; donde más filtra. [V] Manual de Impermeabilización CChC 2023 §16.
+- **Condensación superficial**: agua que aparece en una superficie interior más fría que el punto de rocío del aire; da moho y hongos. [V] CDT ET N.º 26.
+- **Punto de rocío**: temperatura a la que el aire alcanza 100 % de humedad relativa y empieza a condensar. [V] CDT ET N.º 26.
+- **Puente térmico**: zona de la envolvente con menor aislación (encuentros muro-losa, vigas, pilares) donde se concentra la condensación. [V] CDT ET N.º 26.
+- **Sopladura (cerámico soplado)**: palmeta sin adhesivo efectivo que suena hueca al golpearla y tiende a desprenderse; la tolerancia exige mínimo 70 % de contacto. [V tolerancia, CDT ET N.º 10; I el término «soplado»].
+- **Cantería**: junta entre palmetas cerámicas; alineación ± 2 mm en 3 m. [V] CDT ET N.º 10.
+- **Silicona acética**: sellante que libera ácido acético al curar; incompatible con hormigón. [V] CDT Recomendaciones para la especificación de ventanas, 2011.
+- **Postventa / posventa**: servicio del primer vendedor o la constructora para atender fallas después de la entrega; la CChC escribe «posventa», el MINVU «postventa». [V] Guía Posventa CChC; Res. Ex. 764/2026.
+- **Índice de desempeño en postventa**: indicador trimestral del MINVU por constructora: suma de 1/n × factor de la partida con postventa (0,40 / 0,30 / 0,20 / 0,10). [V] Res. Ex. 764/2026.
+- **FTO**: Fiscalización Técnica de Obras de los programas MINVU (DS 49, DS 10, DS 27), por Serviu o consultor inscrito. [V] Res. Ex. 764/2026.
+- **Acta de conformidad**: documento firmado por el cliente al recibir la reparación de postventa, que cierra el requerimiento. [I] práctica; Guía Posventa CChC §4.4.3 «Recepción».

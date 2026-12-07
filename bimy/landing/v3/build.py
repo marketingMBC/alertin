@@ -1,6 +1,0 @@
-import re,os
-here=os.path.dirname(os.path.abspath(__file__))
-src=open(os.path.join(here,'src.html')).read()
-imgs=re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(os.path.join(here,'..','index.html')).read())
-out=src.replace('__AV1__',imgs[0]).replace('__AV2__',imgs[1])
-open(os.path.join(here,'index.html'),'w').write(out);print(len(out))

@@ -1,0 +1,162 @@
+{
+ "conjunto": "cam-pluma-pi",
+ "mallas": [
+  {
+   "pieza": "cam-pi-frente",
+   "triangulos": 10905,
+   "aristas_no_manifold": 7,
+   "bordes_abiertos": 7,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 11270.3,
+   "componentes": 1,
+   "dims_mm": [
+    44.4,
+    19.1,
+    44.4
+   ],
+   "ok": false,
+   "reparada": true,
+   "impresion_mm": [
+    44.4,
+    44.4,
+    19.1
+   ],
+   "material": "ASA o PETG naranja pastel mate · cara con ALERTÍN hacia arriba",
+   "copias": 1,
+   "carpeta": "cam-pi"
+  },
+  {
+   "pieza": "cam-pi-trasera",
+   "triangulos": 7424,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 10579.8,
+   "componentes": 1,
+   "dims_mm": [
+    44.4,
+    12.6,
+    44.4
+   ],
+   "ok": true,
+   "impresion_mm": [
+    44.4,
+    44.4,
+    12.6
+   ],
+   "material": "ASA o PETG arena · cara trasera sobre la cama",
+   "copias": 1,
+   "carpeta": "cam-pi"
+  },
+  {
+   "pieza": "cam-pi-anillo",
+   "triangulos": 1536,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 3,
+   "volumen_mm3": 1035.6,
+   "componentes": 1,
+   "dims_mm": [
+    28.0,
+    3.4,
+    28.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    28.0,
+    28.0,
+    3.4
+   ],
+   "material": "PETG translúcido natural · cara vista hacia arriba",
+   "copias": 1,
+   "carpeta": "cam-pi"
+  },
+  {
+   "pieza": "cam-pi-visera",
+   "triangulos": 1600,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 1300.0,
+   "componentes": 1,
+   "dims_mm": [
+    27.46,
+    12.6,
+    21.44
+   ],
+   "ok": true,
+   "impresion_mm": [
+    27.5,
+    21.4,
+    12.6
+   ],
+   "material": "PETG negro mate · pestaña sobre la cama (el interior negro corta reflejos)",
+   "copias": 1,
+   "carpeta": "cam-pi"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "Placa Pi ↔ separadores (apoyo)",
+   "a": "Raspberry Pi Camera v3 (placa 25×24)",
+   "b": "cam-pi-trasera",
+   "distancia_mm": 0.1,
+   "meta": "0,1"
+  },
+  {
+   "par": "Módulo óptico ↔ pestaña de la visera",
+   "a": "Módulo óptico Pi Cam [I]",
+   "b": "cam-pi-visera",
+   "distancia_mm": 0.8,
+   "meta": "≥ 0,3"
+  },
+  {
+   "par": "Placa Pi ↔ frente",
+   "a": "Raspberry Pi Camera v3 (placa 25×24)",
+   "b": "cam-pi-frente",
+   "distancia_mm": 0.7,
+   "meta": "≥ 0,5"
+  },
+  {
+   "par": "Pestaña visera ↔ pestaña anillo (apoyo)",
+   "a": "cam-pi-visera",
+   "b": "cam-pi-anillo",
+   "distancia_mm": 0.0,
+   "meta": "0 (contacto)"
+  }
+ ],
+ "choques": [],
+ "vineteo": {
+  "rayos": 150,
+  "bloqueados": 0,
+  "por_pieza": {}
+ },
+ "parametros": {
+  "contorno_mm": [
+   44.4,
+   44.4
+  ],
+  "y0": -5.1,
+  "y1": 24.2,
+  "y_visera": -13.1,
+  "apertura_base": [
+   5.0,
+   5.0,
+   4.95
+  ],
+  "apertura_fin": [
+   12.13,
+   9.12,
+   2.0
+  ],
+  "largo_total_mm": 37.3
+ }
+}

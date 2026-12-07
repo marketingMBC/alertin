@@ -1,0 +1,30 @@
+# Glosario: relación con vecinos y daños a terceros en obra
+Complementa los glosarios `socalzado-pilas-anclajes` (paño, pila de entibación, anclaje activo) y `ds38-ruido-construccion` (NPC, receptor, zona). Acá van los términos del vecino como tercero.
+
+- **Acta de estado previo (acta notarial de vecinos, catastro de vecinos)**: documento con fecha cierta que registra, antes de demoler o excavar, el estado de cada inmueble colindante (fisuras con ancho y ubicación, desplomes, humedades, fotos con escala y video). No es obligatoria por ley; es la prueba frente al «el daño ya existía». Práctica [I]; fe notarial en COT art. 401 n.º 6.
+- **Acta notarial de constatación**: instrumento en que el notario da fe de hechos que presencia a requerimiento de parte. COT art. 401 n.º 6 («dar fe de los hechos para que fueren requeridos»).
+- **Catastro de cierre (acta posterior)**: repetición del acta de estado previo al terminar la obra gruesa enterrada o la obra, con el mismo método, para comparar. Caltrans 2020 §9.2.2; práctica en Chile [I].
+- **Medida prejudicial probatoria**: inspección del tribunal, informe de perito o certificado de ministro de fe pedido antes del juicio cuando hay peligro inminente de daño o hechos que pueden desaparecer. CPC art. 281.
+- **Testigo de yeso**: sello de yeso fechado y firmado puesto sobre una fisura; si se corta, la fisura se movió después de esa fecha. No mide cuánto. Práctica de obra [I].
+- **Fisurómetro**: instrumento de dos placas superpuestas con retícula (o versión digital) fijado a ambos lados de una fisura para leer su apertura y desplazamiento en mm. Práctica de obra [I].
+- **PPV (velocidad peak de partícula)**: máxima velocidad de vibración del suelo o la estructura, en mm/s (o in/s); descriptor de daño estructural. Lv en VdB es el de molestia. SEA y Caltrans 2020.
+- **Sismógrafo de obra / geófono triaxial**: equipo que registra PPV y frecuencia en tres ejes junto a un inmueble vecino durante faenas vibratorias. Práctica [I].
+- **Fuente transitoria / continua**: tronadura o golpe aislado frente a hinca, compactador o rodillo vibratorio; para fuentes continuas el umbral de daño es aproximadamente la mitad. Caltrans 2020, Tabla 19.
+- **Categoría de daño (BRE 0-5)**: escala británica por ancho de fisura: 0-2 estético (hasta ~5 mm), 3-4 servicio, 5 estabilidad. BRE «Assessing cracks in houses» 2014; cortes exactos del Digest 251 [I].
+- **Reclamo DOM (art. 5.1.22)**: reclamo de un afectado durante las faenas, escrito y fundado, ingresado en la Dirección de Obras Municipales, que lo comunica al supervisor de la obra. OGUC 5.1.22.
+- **Paralización de obra**: orden del Director de Obras, por resolución fundada, de detener una obra sin permiso, disconforme, sin supervisión técnica o con riesgo no cubierto. LGUC art. 146.
+- **Denuncia ante el JPL (art. 20)**: denuncia fundada de la municipalidad, la Seremi MINVU o cualquier persona por infracción a LGUC, OGUC o plan regulador; multa de 0,5 % a 20 % del presupuesto de la obra. LGUC art. 20.
+- **Denuncia de obra nueva**: acción posesoria para suspender una obra denunciable (sobre suelo poseído, que embaraza una servidumbre, sustentada en edificio ajeno o voladiza sobre el deslinde); el juez suspende provisionalmente al admitirla. CC arts. 930-931; CPC arts. 565-570.
+- **Querella de obra ruinosa**: acción del que teme que la ruina de un edificio vecino le cause perjuicio, para que se repare o derribe; el tribunal inspecciona con perito a la mayor brevedad. CC art. 932; CPC arts. 571-572.
+- **Recurso (acción) de protección**: acción constitucional urgente ante la Corte de Apelaciones; en conflictos de obra se rechaza si los hechos son discutidos y se acoge ante riesgo de derrumbe u omisión municipal. Diario Constitucional (T2); plazo de 30 días corridos [I, Auto Acordado CS no leído].
+- **Derecho indubitado**: exigencia de las cortes para acoger una protección; si el daño y su causa están en disputa, derivan a juicio de lato conocimiento. Jurisprudencia vía Diario Constitucional (T2).
+- **Juicio de lato conocimiento**: juicio ordinario o de plena prueba, opuesto a las acciones cautelares rápidas. Uso forense chileno [I].
+- **Responsabilidad extracontractual (aquiliana)**: obligación de indemnizar el daño causado por delito o cuasidelito, sin contrato con la víctima; base del reclamo del vecino. CC arts. 2314 y 2329; prescribe en 4 años (art. 2332).
+- **Propietario primer vendedor**: dueño que vende por primera vez las unidades; responde ante terceros por daños de fallas o defectos de la obra, durante la ejecución o después, y repite contra los responsables. LGUC art. 18.
+- **Daño emergente**: pérdida patrimonial efectiva (el costo de reparar la grieta); distinto del lucro cesante y del daño moral. En el rol 45.413-2026 fue lo único concedido ($658.000, Diario Constitucional T2).
+- **Endoso de vibración y debilitamiento de soportes**: extensión de la RC del seguro todo riesgo construcción para daños a terceros por vibración o retiro de soportes; en el texto tipo paga solo derrumbe total o parcial y exige estado previo. Mapfre Uruguay, Endoso 120 [I para Chile].
+- **Todo riesgo construcción (TRC, CAR)**: seguro de la obra con sección de daños materiales y sección de responsabilidad civil extracontractual. Condicionados depositados en la CMF con código POL [I].
+- **Finiquito con vecino**: documento firmado en que el vecino recibe conforme la reparación o el pago y renuncia a acciones por ese daño. Práctica [I]; redacción a cargo de revisión legal.
+- **Encargado de relacionamiento comunitario**: rol de la obra que comunica a los vecinos y responde sus reclamos. Guía MMA-CChC de ruido (vía ficha DS 38).
+- **Servidumbre de vista**: prohibición de ventanas, balcones o azoteas con vista a habitaciones o patios vecinos a menos de 3 m del deslinde. CC art. 878.
+- **Programa de trabajo (OGUC 5.8.3 n.º 4)**: documento entregado antes del inicio con horarios, equipos ruidosos y su horario, y nombre y teléfono del constructor; es el primer «contrato» de la obra con el barrio. OGUC 5.8.3.
