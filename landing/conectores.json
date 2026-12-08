@@ -199,7 +199,8 @@
 "st": "export",
 "nota": "Exporta a formatos abiertos (Revit, IFC): Alertín lee el archivo.",
 "sv": 0,
-"o": "mapa"
+"o": "mapa",
+"inactivo": "Sin actividad visible: el sitio buildalab.io muestra un dominio desconectado (revisado el 8-dic-2026)."
 },
 {
 "n": "Calidad Cloud",
@@ -227,7 +228,7 @@
 "o": "mapa"
 },
 {
-"n": "Cidatum",
+"n": "Ciudatum",
 "e": "LAB ICT",
 "d": "Datos para planificación urbana",
 "c": [
@@ -236,7 +237,8 @@
 "st": "acuerdo",
 "nota": "Sin API pública conocida: se conecta por acuerdo con el proveedor.",
 "sv": 0,
-"o": "mapa"
+"o": "mapa",
+"inactivo": "Sin actividad visible: el dominio ciudatum.com está a la venta (revisado el 8-dic-2026)."
 },
 {
 "n": "Citify",
@@ -320,7 +322,8 @@
 "st": "acuerdo",
 "nota": "Su sitio no respondió: estado por confirmar.",
 "sv": 1,
-"o": "mapa"
+"o": "mapa",
+"inactivo": "Por confirmar: crewplan.app no respondió el 8-dic-2026."
 },
 {
 "n": "Didox",
@@ -1051,7 +1054,7 @@
 "c": [
 "Gestión de proyectos y obra"
 ],
-"st": "acuerdo",
+"st": "api",
 "nota": "Su API solo aparece en un espejo de terceros: se confirma con Buk.",
 "sv": 1,
 "o": "cl"
@@ -1406,7 +1409,7 @@
 "Materiales y métodos constructivos",
 "Gestión de proyectos y obra"
 ],
-"st": "acuerdo",
+"st": "api",
 "nota": "No pudimos abrir su documentación: estado por confirmar.",
 "sv": 1,
 "o": "intl"
