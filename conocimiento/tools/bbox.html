@@ -1,0 +1,3 @@
+<!doctype html><body><script>
+window.measure=async(srcs)=>{const out={};for(const s of srcs){await new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=-1,f=-1;for(let y=0;y<c.height;y++)for(let X=0;X<c.width;X++){const i=(y*c.width+X)*4;const al=d[i+3];if(al<20)continue;if(d[i]>240&&d[i+1]>240&&d[i+2]>240)continue;if(X<a)a=X;if(X>e)e=X;if(y<b)b=y;if(y>f)f=y}out[s]={w:c.width,h:c.height,x0:a,y0:b,x1:e,y1:f};r()};im.onerror=()=>{out[s]=null;r()};im.src=s})}return out}
+</script></body>
