@@ -24,6 +24,8 @@ una persona lo aprueba. **Alertín propone; una persona decide.**
 
 ## Por dónde empezar (15 minutos)
 
+> **Para el hack:** [`REFERENCIA-HACK.md`](REFERENCIA-HACK.md) + el prototipo navegable en `landing/app/` (`https://conectores.alertin.cl/app`). En el evento se abre un repo nuevo y se reconstruye con esto como referencia.
+
 1. [`CONTEXTO-EQUIPO.md`](CONTEXTO-EQUIPO.md): qué decidimos en las reuniones del 5 y 6 de diciembre, qué falta decidir y quién hace qué.
 2. [`PROPUESTA-ORQUESTACION.md`](PROPUESTA-ORQUESTACION.md): cómo se arma Alertín (orquestador + subagentes por especialidad + conectores MCP). **Vicente: esta es para ti, critícala.**
 3. [`sitio/`](sitio/): la landing simple y animada de Alertín para **alertin.cl** (una página estática, se publica tal cual).
