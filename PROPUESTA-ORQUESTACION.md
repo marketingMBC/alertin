@@ -67,6 +67,9 @@ plataformas que la obra ya usa. Todo lo que cambia algo en la obra queda como **
 | **B. n8n + LLM** | Visual, fácil de mostrar al jurado, webhooks listos | Difícil de versionar y testear; los subagentes se vuelven cajas grandes |
 | **C. Grafo explícito (LangGraph o similar)** | Control fino del estado y de los pasos con aprobación humana | Más código de infraestructura en el hack |
 
+**Desarrollo del camino C (8-dic):** [`ORQUESTACION-LANGGRAPH.md`](ORQUESTACION-LANGGRAPH.md): el elenco, los cinco
+flujos como grafos, permisos fuera del modelo y el presupuesto de 6 s por radio. Para comparar con A antes de decidir.
+
 **Recomendación inicial:** **A** para el núcleo (Alertín + subagentes + MCP) y n8n solo para lo periférico
 (avisos, reportes diarios). Abierto a lo que proponga Vicente.
 
