@@ -37,6 +37,8 @@ reusa `twilio.mjs` (firma, envío, plantillas) y reemplaza el `responder()` de `
 
 ## Antes del 13-dic: número propio de Alertín
 
+Campos exactos, foto de perfil y respuestas sobre Facebook: **`FORMULARIO-META.md`**.
+
 1. Comprar el chip, ponerlo en un teléfono **sin** instalar WhatsApp y confirmar que recibe SMS.
 2. Subcuenta Alertín → **Messaging → Senders → WhatsApp senders → Create new sender** (Self Sign-up).
 3. En la ventana de Meta: **crear un portafolio nuevo «Alertín»** (no elegir uno existente) → **crear un WABA nuevo** →
