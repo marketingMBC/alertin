@@ -1,0 +1,7 @@
+renders/
+blender/out/
+voz/wav/
+*.mp4
+*.png
+!hoja/*.png
+node_modules/
