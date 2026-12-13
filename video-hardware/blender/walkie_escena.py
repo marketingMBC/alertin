@@ -195,9 +195,9 @@ def toma_gancho():
     poner_todas(0, 0.0)
     led_brillo(0, 0.0); led_brillo(sec(2.0), 0.0); led_brillo(sec(3.2), 18.0); led_brillo(sec(5.0), 6.0); led_brillo(sec(6.5), 18.0)
     recorrido(CAM, MIRA, [
-        (0, (-60, -520, 150), (-10, 10, 80), 40),
-        (sec(4.5), (-180, -430, 210), (-20, 10, 75), 42),
-        (N, (-260, -330, 260), (-15, 10, 70), 45)])
+        (0, (-20, -560, 160), (40, 10, 85), 38),
+        (sec(4.5), (-150, -480, 215), (35, 10, 80), 40),
+        (N, (-230, -400, 255), (30, 10, 75), 42)])
     ancla('walkie', 'walkie-frente', (0, -16, 40)); a = vacio('A·radio', (-150, 10, 135)); ANCLAS['radio'] = a
     return N
 

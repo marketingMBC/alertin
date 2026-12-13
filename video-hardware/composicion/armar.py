@@ -54,9 +54,15 @@ def etiqueta(toma, ancla, t_in, t_out, titulo, sub='', dx=120, dy=-90, lado='der
     pts = ANC[toma].get(ancla)
     if not pts: return
     e = nid('lb')
-    w_card = 520
+    w_card = 520; h_card = 120
+    t0_ = T0[toma]
+    fa = max(0, int(round((t_in - t0_) * FPS))); fb = min(len(pts) - 1, int(round((t_out - t0_) * FPS)))
+    xs = [pts[k][0] for k in range(fa, fb + 1)] or [960]; ys = [pts[k][1] for k in range(fa, fb + 1)] or [540]
     cx, cy = dx, dy
     if lado == 'izq': cx = dx - w_card
+    cx = max(cx, 40 - min(xs)); cx = min(cx, 1880 - w_card - max(xs))
+    cy = max(cy, 120 - min(ys)); cy = min(cy, 1030 - h_card - max(ys))
+    dx = cx + (w_card if cx < 0 else 0); dy = cy
     sub_html = f'<div class="lsub">{esc(sub)}</div>' if sub else ''
     # línea del punto al borde de la tarjeta
     lx, ly = (dx, dy + 34)
@@ -99,7 +105,7 @@ html_clips.append(f'''<div id="{g}" class="clip pos" data-start="0" data-duratio
   <div class="hero" id="{g}-h">
     <div class="marca"><span class="ring big"></span><span>Alertín</span></div>
     <div class="htit">La radio de obra que</div>
-    <div class="hverbos"><span id="{g}-v1">pregunta,</span> <span id="{g}-v2">ve</span> <span id="{g}-v3">y reporta.</span></div>
+    <div class="hverbos"><span id="{g}-v1">pregunta,</span><span id="{g}-v2">ve</span><span id="{g}-v3">y reporta.</span></div>
   </div></div>''')
 js.append(f'tl.fromTo("#{g}-h .marca", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.7, ease: "expo.out"}}, 0.3);')
 js.append(f'tl.fromTo("#{g}-h .htit", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.7, ease: "expo.out"}}, 0.6);')
@@ -134,22 +140,22 @@ iconos = {
     'bim': '<path d="M32 8l20 11v24L32 54 12 43V19z" fill="none" stroke="#141210" stroke-width="3.5"/><path d="M12 19l20 11 20-11M32 30v24" fill="none" stroke="#141210" stroke-width="2.5"/><circle cx="44" cy="20" r="6" fill="#FFB551"/>'}
 cards = []
 for i, (k, t1, t2, tt) in enumerate(nodos):
-    x = 110 + i * 330
+    x = 90 + i * 356
     cards.append(f'<div class="nodo" id="{f}-{k}" style="left:{x}px; top:330px"><svg viewBox="0 0 64 64" class="ico">{iconos[k]}</svg>'
                  f'<div class="ntit">{t1}</div><div class="nsub">{t2}</div></div>')
 for i, (k, t1, t2, tt) in enumerate(salidas):
     y = 600 + i * 0
-    x = 110 + i * 600
-    cards.append(f'<div class="nodo sal" id="{f}-{k}" style="left:{x}px; top:640px"><svg viewBox="0 0 64 64" class="ico">{iconos[k]}</svg>'
+    x = 90 + i * 600
+    cards.append(f'<div class="nodo sal" id="{f}-{k}" style="left:{x}px; top:660px"><svg viewBox="0 0 64 64" class="ico">{iconos[k]}</svg>'
                  f'<div class="ntit">{t1}</div><div class="nsub">{t2}</div></div>')
 # líneas: horizontal entre nodos y bajada a las salidas desde Alertín
 lineas = []
 for i in range(4):
-    x1 = 110 + i * 330 + 270; x2 = 110 + (i + 1) * 330
-    lineas.append((f'{f}-l{i}', f'M{x1} 420 L{x2} 420', nodos[i + 1][3] - 0.35))
+    x1 = 90 + i * 356 + 316; x2 = 90 + (i + 1) * 356
+    lineas.append((f'{f}-l{i}', f'M{x1} 430 L{x2} 430', nodos[i + 1][3] - 0.35))
 for i, (k, *_r, tt) in enumerate(salidas):
-    xs = 110 + 4 * 330 + 135; xt = 110 + i * 600 + 135
-    lineas.append((f'{f}-s{i}', f'M{xs} 512 L{xs} 576 L{xt} 576 L{xt} 640', tt - 0.3))
+    xs = 90 + 4 * 356 + 158; xt = 90 + i * 600 + 158
+    lineas.append((f'{f}-s{i}', f'M{xs} 530 L{xs} 596 L{xt} 596 L{xt} 660', tt - 0.3))
 svg_l = ''.join(f'<path id="{i}" d="{d}" class="flin" pathLength="1"/>' for i, d, t in lineas)
 html_clips.append(f'''<div id="{f}" class="clip pos" data-start="{F_IN}" data-duration="{F_OUT - F_IN:.3f}" data-track-index="3">
   <div class="escena-html" id="{f}-bg"><div class="grilla"></div><div class="amb"></div></div>
@@ -167,7 +173,7 @@ for k, *_r, tt in nodos + salidas:
 for i, d, t in lineas:
     js.append(f'tl.fromTo("#{i}", {{strokeDashoffset: 1}}, {{strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut"}}, {t:.3f});')
 # pulso que recorre la cadena
-px = [(110 + i * 330 + 135, 420, nodos[i][3]) for i in range(5)]
+px = [(90 + i * 356 + 158, 430, nodos[i][3]) for i in range(5)]
 js.append(f'tl.set("#{f}-p", {{x: {px[0][0]}, y: {px[0][1]}, opacity: 1}}, {px[0][2]:.3f});')
 for (x, y, t) in px[1:]:
     js.append(f'tl.to("#{f}-p", {{x: {x}, y: {y}, duration: 0.6, ease: "power2.inOut"}}, {t - 0.5:.3f});')
@@ -182,7 +188,7 @@ etiqueta('despiece', 'lente', L0('c3c') + 0.4, L1('c3c') + 0.1, 'Cámara OV3660 
 tarjeta(W('c3c', 'Sin') - 0.1, L1('c3c') + 0.1, 1240, 760, 'Si falta', 'el avance queda solo en palabras; con ella, queda una foto.', 560, 'card falta')
 etiqueta('despiece', 'consulta', L0('c3d') + 0.4, L1('c3d') + 0.1, 'CONSULTA · botón 22 mm', 'Graba solo mientras lo aprietas', 170, -150)
 tarjeta(W('c3d', 'Sin') - 0.1, L1('c3d') + 0.1, 1240, 760, 'Si falta', 'no sabría cuándo escuchar; escuchar siempre no es aceptable.', 560, 'card falta')
-etiqueta('despiece', 'captura', L0('c3e') + 0.4, L1('c3e') + 0.1, 'CAPTURA · botón 16 mm arriba', 'Collar de 3 nervios: se siente con guante', 170, -120)
+etiqueta('despiece', 'captura', L0('c3e') + 0.4, L1('c3e') + 0.1, 'CAPTURA · botón 16 mm arriba', 'Collar de 3 nervios: se siente con guante', -150, -60, 'izq')
 tarjeta(W('c3e', 'Sin') - 0.1, L1('c3e') + 0.1, 1240, 760, 'Si falta', 'una pregunta larga podría disparar una foto.', 560, 'card falta')
 etiqueta('despiece', 'amp', L0('c3f') + 0.3, L1('c3f') + 0.1, 'Amplificador MAX98357A', 'Audio digital I2S → parlante', 170, -170)
 etiqueta('despiece', 'parlante', L0('c3f') + 0.8, L1('c3f') + 0.1, 'Parlante Ø36 mm', 'Que se oiga con 85 dB de obra', -150, 60, 'izq')
@@ -192,9 +198,9 @@ etiqueta('despiece', 'anillo', L0('c3h') + 0.3, L1('c3h') + 0.1, 'Anillo de luz 
 etiqueta('despiece', 'powerbank', W('c3i', 'power') - 0.2, L1('c3i') + 0.1, 'Power bank USB-C', 'Recomendado · 5 V para el amplificador', -160, -170, 'izq')
 etiqueta('despiece', 'lipo', W('c3i', 'alternativa') - 0.2, L1('c3i') + 0.1, 'o LiPo 103450 interna', 'Variante: la carcasa ya trae su espacio', 160, 60)
 etiqueta('despiece', 'radio', L0('c3j') + 1.4, L1('c3j') + 0.2, 'Radio FRS de siempre', '', 120, -120)
-etiqueta('despiece', 'solapa', L0('c3j') + 2.2, L1('c3j') + 0.2, 'Micrófono de solapa', 'Kenwood 2 pines', -120, -140, 'izq')
-etiqueta('despiece', 'paso', W('c3j', 'Micrófono') - 0.1, L1('c3j') + 0.2, 'Paso directo', 'micrófono · botón de hablar · parlante', 120, -230)
-tarjeta(W('c3j', 'módulo', L0('c3j') + 6) - 0.1, L1('c3j') + 0.2, 640, 820, 'El módulo no toca esas líneas',
+etiqueta('despiece', 'solapa', L0('c3j') + 2.2, L1('c3j') + 0.2, 'Micrófono de solapa', 'Kenwood 2 pines', 90, -200)
+etiqueta('despiece', 'paso', W('c3j', 'Micrófono') - 0.1, L1('c3j') + 0.2, 'Paso directo, empalmado', 'micrófono · botón de hablar · parlante', -120, 90, 'izq')
+tarjeta(W('c3j', 'módulo', L0('c3j') + 6) - 0.1, L1('c3j') + 0.2, 1180, 790, 'El módulo no toca esas líneas',
         'Si se apaga, la radio funciona igual. Por cableado, nunca transmite por el canal.', 640, 'card clave')
 
 # --------------------------------------------------------------------------------------------- 3b · esquemático (HTML)
@@ -202,8 +208,8 @@ S_IN, S_OUT = 122.75, 142.55
 s = nid('sq')
 PY = [350 + i * 72 for i in range(7)]
 izq = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6']; der = ['5V', 'GND', '3V3', 'D10', 'D9', 'D8', 'D7']
-pins = ''.join(f'<div class="pin izq" style="top:{y - 14}px">{n}</div>' for n, y in zip(izq, PY)) + \
-       ''.join(f'<div class="pin der" style="top:{y - 14}px">{n}</div>' for n, y in zip(der, PY))
+pins = ''.join(f'<div class="pin izq" style="top:{y - 286 - 14}px">{n}</div>' for n, y in zip(izq, PY)) + \
+       ''.join(f'<div class="pin der" style="top:{y - 286 - 14}px">{n}</div>' for n, y in zip(der, PY))
 comp = lambda cid, x, y, w, h, tit, sub, filas='': f'<div class="comp" id="{s}-{cid}" style="left:{x}px; top:{y}px; width:{w}px; height:{h}px"><div class="ctit">{tit}</div><div class="csub">{sub}</div>{filas}</div>'
 pn_f = '<div class="cpins">SDA · SCL · VCC · GND</div>'
 mx_f = '<div class="cpins">BCLK · LRC · DIN · VIN · GND</div>'
@@ -213,7 +219,7 @@ comps = ''.join([
     comp('c3', 330, PY[2] - 30, 300, 60, 'Anillo LED', 'WS2812 · dato'),
     comp('c4', 330, PY[4] - 44, 300, 116, 'Lector NFC PN532', 'modo I2C', pn_f),
     comp('c5', 1290, PY[5] - 50, 330, 150, 'MAX98357A', 'amplificador I2S', mx_f)])
-X_L, X_R = 870, 1050
+X_L, X_R = 840, 1080
 wires = [  # id, d, palabra de entrada
     ('w0', f'M630 {PY[0]} L{X_L} {PY[0]}', W('c3k', 'CONSULTA')),
     ('w1', f'M630 {PY[1]} L{X_L} {PY[1]}', W('c3k', 'CAPTURA')),
@@ -234,7 +240,7 @@ html_clips.append(f'''<div id="{s}" class="clip pos" data-start="{S_IN}" data-du
   <div class="plano" id="{s}-pl">
     <div class="ftit" id="{s}-t">Esquema de conexión · walkie, variante A</div>
     <svg class="flsvg" width="1920" height="1080">{svg_w}</svg>
-    <div class="xiao-board" id="{s}-x" style="left:{X_L}px; top:286px; width:{X_R - X_L}px; height:560px">
+    <div class="xiao-board" id="{s}-x" style="left:{X_L}px; top:286px; width:{X_R - X_L}px; height:600px">
       <div class="usb"></div><div class="xb-tit"><span>XIAO</span><span>ESP32-S3</span><span>Sense</span></div>{pins}</div>
     {comps}
     <div class="parl" id="{s}-pa" style="left:1660px; top:{PY[5] - 34}px"><svg viewBox="0 0 64 64" width="96" height="96">{iconos['voz']}</svg><div class="csub">parlante 8 Ω</div></div>
