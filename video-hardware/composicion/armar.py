@@ -48,6 +48,9 @@ for i, (tid, ini, dur) in enumerate(TOMAS):
                       f'src="assets/video/{tid}.mp4" muted playsinline></video>')
     if i > 0:
         js.append(f'tl.fromTo("#{vid}", {{opacity: 0}}, {{opacity: 1, duration: 0.45, ease: "sine.inOut"}}, {ini});')
+    # cámara viva: respiración lenta de escala sobre todo el cuadro (MOTION §13)
+    per = 3.2; k = max(1, int(dur // per))
+    js.append(f'tl.fromTo("#{vid}", {{scale: 1.0}}, {{scale: 1.045, duration: {dur / k:.3f}, ease: "sine.inOut", repeat: {k - 1}, yoyo: true}}, {ini});')
 
 # etiqueta que sigue un ancla del video
 def etiqueta(toma, ancla, t_in, t_out, titulo, sub='', dx=120, dy=-90, lado='der'):
@@ -166,6 +169,8 @@ html_clips.append(f'''<div id="{f}" class="clip pos" data-start="{F_IN}" data-du
     <div class="pulso" id="{f}-p"></div>
   </div></div>''')
 js.append(f'tl.fromTo("#{f}-bg", {{opacity: 0}}, {{opacity: 1, duration: 0.45, ease: "sine.inOut"}}, {F_IN});')
+js.append(f'tl.fromTo("#{f}-bg .grilla", {{x: 0, y: 0}}, {{x: -96, y: -48, duration: {F_OUT - F_IN:.2f}, ease: "none"}}, {F_IN});')
+js.append(f'tl.fromTo("#{f}-bg .amb", {{x: -120}}, {{x: 160, duration: {F_OUT - F_IN:.2f}, ease: "sine.inOut"}}, {F_IN});')
 js.append(f'tl.fromTo("#{f}-pl", {{rotationX: 24, y: 40, scale: 0.94}}, {{rotationX: 10, y: 0, scale: 1.0, duration: {F_OUT - F_IN:.2f}, ease: "sine.inOut"}}, {F_IN});')
 js.append(f'tl.fromTo("#{f}-t", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {F_IN + 0.3});')
 for k, *_r, tt in nodos + salidas:
@@ -247,6 +252,8 @@ html_clips.append(f'''<div id="{s}" class="clip pos" data-start="{S_IN}" data-du
     <div class="nota" id="{s}-n">Radio: micrófono, PTT y parlante de la solapa van directo a la radio. El módulo no tiene conexión con esas líneas.</div>
   </div></div>''')
 js.append(f'tl.fromTo("#{s}-bg", {{opacity: 0}}, {{opacity: 1, duration: 0.45, ease: "sine.inOut"}}, {S_IN});')
+js.append(f'tl.fromTo("#{s}-bg .grilla", {{x: 0, y: 0}}, {{x: -96, y: -48, duration: {S_OUT - S_IN:.2f}, ease: "none"}}, {S_IN});')
+js.append(f'tl.fromTo("#{s}-bg .amb", {{x: 140}}, {{x: -140, duration: {S_OUT - S_IN:.2f}, ease: "sine.inOut"}}, {S_IN});')
 js.append(f'tl.fromTo("#{s}-pl", {{rotationX: 18, scale: 0.95, y: 30}}, {{rotationX: 6, scale: 1.0, y: 0, duration: {S_OUT - S_IN:.2f}, ease: "sine.inOut"}}, {S_IN});')
 js.append(f'tl.fromTo("#{s}-t", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {S_IN + 0.3});')
 js.append(f'tl.fromTo("#{s}-x", {{opacity: 0, scale: 0.9}}, {{opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.2)"}}, {S_IN + 0.5});')
@@ -283,8 +290,8 @@ tarjeta(W('c4b', 'Saca') - 0.1, L1('c4b') + 0.2, 1240, 780, 'Foto cada pocos min
 
 # --------------------------------------------------------------------------------------------- 6 · lentes
 capitulo(6, 'Lentes', L0('c5a') - 0.2, L1('c5a') + 0.3)
-etiqueta('lentes', 'capsula', L0('c5a') + 0.6, W('c5a', 'La') - 0.1, 'Cápsula sobre la patilla', '56 × 26 × 20 mm', 150, -170)
-etiqueta('lentes', 'camara', W('c5a', 'cámara') - 0.1, W('c5a', 'La') + 1.0, 'Cámara junto a la bisagra', 'Mira lo mismo que tú', -150, -150, 'izq')
+etiqueta('lentes', 'capsula', L0('c5a') + 0.6, W('c5a', 'tapa') - 0.1, 'Cápsula sobre la patilla', '56 × 26 × 20 mm', 150, -170)
+etiqueta('lentes', 'camara', W('c5a', 'cámara') - 0.1, W('c5a', 'tapa') + 1.0, 'Cámara junto a la bisagra', 'Mira lo mismo que tú', -150, -150, 'izq')
 for k, lado, dx in (('p4', 'izq', -110), ('p5', 'der', 110), ('p6', 'der', 110)):
     etiqueta('lentes', k, W('c5a', 'tres') + (0.0 if k == 'p4' else 0.25 if k == 'p5' else 0.5), W('c5a', 'Cerca') - 0.2, f'Tapa clip · {k[1]} mm', '', dx, -120 if k != 'p5' else 80, lado)
 tarjeta(W('c5a', 'Cerca') - 0.1, L1('c5a') + 0.2, 1240, 760, '≈ 28 g · manos libres', 'el maestro enseña mientras trabaja.', 560)
@@ -300,16 +307,16 @@ html_clips.append(f'<div id="{chk}" class="clip pos" data-start="{W("c6a", "Con"
 for i, pal in enumerate(('placa', 'botones', 'tuerca', 'imán', 'insertos')):
     js.append(f'tl.fromTo("#{chk}-{i}", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.4, ease: "expo.out"}}, {W("c6a", pal) - 0.15:.3f});')
 js.append(f'tl.to("#{chk}-l", {{opacity: 0, duration: 0.3}}, {L1("c6a") - 0.2:.3f});')
-tarjeta(L0('c6b') + 0.2, W('c6b', 'El') - 0.1, 1260, 170, 'Después: frente del walkie', 'La pieza más larga · 4,5 h · cara a la vista sobre la cama', 560)
-tarjeta(W('c6b', 'El') - 0.1, W('c6b', 'Y') - 0.1, 1260, 170, '15 piezas · ≈ 20 h', 'Sin repuestos y sin soportes · en una impresora rápida, menos de la mitad', 560)
+tarjeta(L0('c6b') + 0.2, (W('c6b', 'kit') - 0.3) - 0.1, 1260, 170, 'Después: frente del walkie', 'La pieza más larga · 4,5 h · cara a la vista sobre la cama', 560)
+tarjeta((W('c6b', 'kit') - 0.3) - 0.1, W('c6b', 'antes') - 0.1, 1260, 170, '15 piezas · ≈ 20 h', 'Sin repuestos y sin soportes · en una impresora rápida, menos de la mitad', 560)
 pr = nid('pr')
-html_clips.append(f'''<div id="{pr}" class="clip pos" data-start="{W('c6b', 'Y') - 0.2:.3f}" data-duration="{L1('c6b') - W('c6b', 'Y') + 0.6:.3f}" data-track-index="6">
+html_clips.append(f'''<div id="{pr}" class="clip pos" data-start="{W('c6b', 'antes') - 0.2:.3f}" data-duration="{L1('c6b') - W('c6b', 'antes') + 0.6:.3f}" data-track-index="6">
   <div class="pruebas" id="{pr}-c"><div class="ptit">Antes de la demo</div>
   <div class="prueba" id="{pr}-1"><span class="tick"></span><div><b>Módulo apagado</b> → la radio funciona igual</div></div>
   <div class="prueba" id="{pr}-2"><span class="tick"></span><div><b>CONSULTA × 20</b> → 0 transmisiones en una segunda radio</div></div></div></div>''')
-js.append(f'tl.fromTo("#{pr}-c", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.55, ease: "expo.out"}}, {W("c6b", "Y"):.3f});')
+js.append(f'tl.fromTo("#{pr}-c", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.55, ease: "expo.out"}}, {W("c6b", "antes"):.3f});')
 js.append(f'tl.fromTo("#{pr}-1", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.45, ease: "expo.out"}}, {W("c6b", "apagado") - 0.3:.3f});')
-js.append(f'tl.fromTo("#{pr}-2", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.45, ease: "expo.out"}}, {W("c6b", "veinte") - 0.2:.3f});')
+js.append(f'tl.fromTo("#{pr}-2", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.45, ease: "expo.out"}}, {W("c6b", "veinte", W("c6b", "antes")) - 0.2:.3f});')
 js.append(f'tl.to("#{pr}-c", {{opacity: 0, duration: 0.35}}, {L1("c6b") + 0.2:.3f});')
 
 # --------------------------------------------------------------------------------------------- 8 · cierre y firma
@@ -328,6 +335,7 @@ js.append(f'tl.fromTo("#{c}-v", {{opacity: 0}}, {{opacity: 1, duration: 0.6, eas
 js.append(f'tl.fromTo("#{c}-r", {{scale: 0.6, opacity: 0, rotation: -40}}, {{scale: 1, opacity: 1, rotation: 0, duration: 0.9, ease: "expo.out"}}, {FIRMA + 0.3:.3f});')
 js.append(f'tl.fromTo("#{c}-x", {{opacity: 0, x: -20}}, {{opacity: 1, x: 0, duration: 0.7, ease: "expo.out"}}, {FIRMA + 0.6:.3f});')
 js.append(f'tl.to("#{c}-r", {{rotation: 120, duration: {TOTAL - FIRMA - 0.3:.2f}, ease: "sine.inOut"}}, {FIRMA + 1.2:.3f});')
+js.append(f'tl.fromTo("#{c}-f .fin", {{scale: 1.0}}, {{scale: 1.05, duration: {TOTAL - FIRMA:.2f}, ease: "sine.inOut"}}, {FIRMA:.3f});')
 
 # --------------------------------------------------------------------------------------------- subtítulos (variable)
 frases = []

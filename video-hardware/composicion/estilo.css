@@ -82,7 +82,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F
 .velo { position: absolute; inset: 0; background: #FBF8F3; opacity: 0; }
 .fin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; }
 .anillo-luz { width: 190px; height: 190px; border-radius: 50%; border: 30px solid #FFB551; box-shadow: 0 0 60px 10px rgba(255,181,81,0.45), inset 0 0 30px rgba(255,181,81,0.5);
-  border-top-color: #FFD08A; }
+  border-top-color: #FFE7C2; border-right-color: #F29B2E; }
 .fnom { font-weight: 800; font-size: 120px; letter-spacing: -0.03em; line-height: 1; }
 .fsub { font-weight: 600; font-size: 44px; margin-top: 12px; }
 #subs { position: absolute; inset: 0; pointer-events: none; }
