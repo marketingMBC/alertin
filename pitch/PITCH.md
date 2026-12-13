@@ -25,7 +25,7 @@ Va junto a `GUION-DEMO.md` (qué pasa en escena segundo a segundo) y `PLAN-HACK.
 
 ## Reglas de texto (valen para las tres versiones)
 
-- Nada de Metabuild, MBC, BIMY ni metabuild.city. El visor se llama **«Visor BIM de la obra»** o «el modelo BIM».
+- Ninguna marca de las empresas de los integrantes, ni en pantalla ni en lo hablado. El visor se llama **«Visor BIM de la obra»** o «el modelo BIM».
 - Nunca «primeros», «únicos», «gemelo digital», «certificado», «cualquier walkie», «previene accidentes». Procore AI Go
   ya responde por voz y prueba lentes Meta en beta cerrada; weavix y Valoon también hablan por radio o voz
   (`conocimiento/research/01`). Lo nuestro: **el permiso se toca con una tarjeta** y **lo que sabe el maestro queda
