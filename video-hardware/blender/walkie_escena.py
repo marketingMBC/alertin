@@ -8,7 +8,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 TOMA = argv[0] if argv else 'gancho'
 SALIDA = argv[1] if len(argv) > 1 else '/tmp/alertin_'
-PRUEBA = int(argv[argv.index('--prueba') + 1]) if '--prueba' in argv else None
+PRUEBA = [int(v) for v in argv[argv.index('--prueba') + 1].split(',')] if '--prueba' in argv else None
 FUENTE_MONT = os.environ.get('MONTSERRAT', '')
 
 sc = bpy.context.scene
@@ -63,6 +63,11 @@ ocultar(lente_obj)
 glow = bpy.data.objects.get('Luz del anillo (render)')
 if glow:
     mw = glow.matrix_world.copy(); glow.parent = E['walkie-difusor']; glow.matrix_world = mw
+m_glow = bpy.data.materials.get('LED ámbar encendido')
+if m_glow:
+    bb = m_glow.node_tree.nodes['Principled BSDF']; bb.inputs['Emission Strength'].default_value = 7.0
+    bb.inputs['Emission Color'].default_value = srgb('#FFB551')
+GLOW_MAT = m_glow
 bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- radio, solapa y cable de paso
@@ -130,7 +135,7 @@ def ruta_pulso(f0, f1):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 # power bank (energía recomendada) y tarjeta NFC
-PB = vacio('Power bank', (95, -60, 0))
+PB = vacio('Power bank', (0, 175, 0))
 caja('Power bank·cuerpo', (68, 16, 122), (0, 0, 61), mat('Power bank', '#3A3734', 0.4), 6, PB, seg=4)
 for i in range(4):
     caja(f'Power bank·led{i}', (2.4, 1, 2.4), (-9 + i * 6, -8.2, 106), M['ambar_emis'], 0.3, PB)
@@ -175,6 +180,9 @@ def led_brillo(f, valor):
     m = M['led_off']; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Emission Color'].default_value = srgb('#FFB551'); b.inputs['Emission Strength'].default_value = valor
     b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+    if GLOW_MAT:
+        g = GLOW_MAT.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+        g.default_value = 1.5 + valor * 0.45; g.keyframe_insert('default_value', frame=f)
 
 ANCLAS = {}
 def ancla(nombre, n, off=(0, 0, 0)):
@@ -183,6 +191,7 @@ def ancla(nombre, n, off=(0, 0, 0)):
 # ---------------------------------------------------------------- tomas
 def toma_gancho():
     N = sec(9.8)
+    ocultar(bpy.data.objects['walkie-tapa-lente'])
     poner_todas(0, 0.0)
     led_brillo(0, 0.0); led_brillo(sec(2.0), 0.0); led_brillo(sec(3.2), 18.0); led_brillo(sec(5.0), 6.0); led_brillo(sec(6.5), 18.0)
     recorrido(CAM, MIRA, [
@@ -198,21 +207,24 @@ def toma_despiece():
     N = F(122.85)
     poner_todas(0, 0.0); poner_todas(F(40.6), 0.0); poner_todas(F(43.6), 1.0)
     # resaltar: la pieza nombrada sale un poco más hacia la cámara
-    foco = [  # (pieza, t_ini, t_fin, empuje)
-        ('XIAO ESP32-S3 Sense (pila 15 mm)', 44.2, 48.6, Vector((0, -18, 6))),
-        ('CONSULTA 22 mm (bisel)', 56.3, 64.9, Vector((0, -14, 0))), ('Tapa CONSULTA', 56.3, 64.9, Vector((0, -20, 0))),
-        ('CAPTURA 16 mm (bisel)', 65.3, 73.7, Vector((0, 0, 14))), ('Tapa CAPTURA', 65.3, 73.7, Vector((0, 0, 22))),
-        ('Amplificador MAX98357A', 74.1, 81.0, Vector((26, 0, 0))), ('Parlante Ø36', 74.1, 81.0, Vector((-14, 0, 8))),
-        ('Lector NFC RC522', 81.4, 90.4, Vector((0, -10, 0))),
-        ('Anillo LED 16× WS2812', 90.8, 96.5, Vector((0, -10, 0))),
-        ('LiPo 50×34×10', 96.9, 106.8, Vector((0, 14, 18)))]
+    foco = [  # (pieza, t_ini, t_fin, empuje): la pieza nombrada sale hacia el lado de la cámara
+        ('XIAO ESP32-S3 Sense (pila 15 mm)', 44.2, 55.9, Vector((62, -10, 14))),
+        ('Tapa CONSULTA', 56.3, 64.9, Vector((80, 0, 0))), ('CONSULTA 22 mm (bisel)', 56.3, 64.9, Vector((80, 0, 0))),
+        ('Cuerpo CONSULTA', 56.3, 64.9, Vector((80, -60, 0))), ('Tuerca CONSULTA', 56.3, 64.9, Vector((80, -60, 0))),
+        ('CAPTURA 16 mm (bisel)', 65.3, 73.7, Vector((40, 0, 40))), ('Tapa CAPTURA', 65.3, 73.7, Vector((40, 0, 48))), ('Cuerpo CAPTURA', 65.3, 73.7, Vector((40, 0, 30))),
+        ('Amplificador MAX98357A', 74.1, 81.0, Vector((75, 0, 10))), ('Parlante Ø36', 74.1, 81.0, Vector((75, -30, 10))),
+        ('Lector NFC RC522', 81.4, 90.4, Vector((80, -20, 10))),
+        ('Anillo LED 16× WS2812', 90.8, 96.5, Vector((75, -10, 0))),
+        ('LiPo 50×34×10', 96.9, 106.8, Vector((60, 20, 20)))]
     for n, a, b, v in foco:
         poner(n, F(a) - 6, 1.0); poner(n, F(a) + 10, 1.0, v); poner(n, F(b) - 6, 1.0, v); poner(n, F(b) + 8, 1.0)
+    poner_todas(F(107.4), 1.0); poner_todas(F(109.6), 0.6)
     for n in PIEZAS:
         if E[n].animation_data: suavizar(E[n])
     # LED: apagado, luego persecución ámbar en la escena del anillo
     led_brillo(0, 0); led_brillo(F(90.5), 0); led_brillo(F(91.6), 14); led_brillo(F(93.4), 4); led_brillo(F(94.6), 14); led_brillo(F(96.6), 3); led_brillo(F(98), 0)
     # tarjeta NFC entra hacia el lector
+    sc.frame_set(F(85.4)); bpy.context.view_layer.update()
     nfc = centro_mundo(bpy.data.objects['PN532·placa'])
     clave(TARJ, F(82.6), location=nfc + Vector((-30, -170, 30)), scale=(0, 0, 0), rotation_euler=(0, math.radians(-25), math.radians(-20)))
     clave(TARJ, F(83.4), scale=(1, 1, 1))
@@ -222,13 +234,13 @@ def toma_despiece():
     suavizar(TARJ)
     # power bank
     xu = bpy.data.objects['XIAO·USB-C']
-    clave(PB, F(98.0), scale=(0, 0, 0), location=Vector((120, -90, 0)))
+    clave(PB, F(98.0), scale=(0, 0, 0), location=Vector((10, 190, 0)))
     clave(PB, F(99.0), scale=(1, 1, 1))
     clave(PB, F(106.6), scale=(1, 1, 1)); clave(PB, F(107.4), scale=(0, 0, 0)); suavizar(PB)
     # cable USB-C del power bank a la XIAO (aparece con el power bank)
     sc.frame_set(F(100)); bpy.context.view_layer.update()
     pu = xu.matrix_world.translation.copy()
-    cu = curva('Cable USB-C', [Vector((120, -90, 124)), Vector((115, -80, 175)), pu + Vector((20, -10, 40)), pu + Vector((0, 0, 4))], 1.6, mat('Cable USB blanco', '#EEEAE2', 0.45))
+    cu = curva('Cable USB-C', [Vector((10, 190, 124)), Vector((10, 150, 190)), pu + Vector((20, -10, 40)), pu + Vector((0, 0, 4))], 1.6, mat('Cable USB blanco', '#EEEAE2', 0.45))
     cu.data.bevel_factor_mapping_end = 'SPLINE'
     cu.data.bevel_factor_end = 0.0; cu.data.keyframe_insert('bevel_factor_end', frame=F(99.0))
     cu.data.bevel_factor_end = 1.0; cu.data.keyframe_insert('bevel_factor_end', frame=F(100.6))
@@ -236,43 +248,52 @@ def toma_despiece():
     cu.data.bevel_factor_end = 0.0; cu.data.keyframe_insert('bevel_factor_end', frame=F(107.2))
     # pulso por el cable de la radio (paso directo)
     ruta_pulso(F(113.5), F(117.5)); ruta_pulso2 = None
-    # cámara
-    c = Vector((0, 0, 80))
-    recorrido(CAM, MIRA, [
+    # cámara: encuadres calculados sobre la posición real de cada pieza en ese instante
+    DIR = Vector((1.0, -0.62, 0.52)).normalized()
+    def cen(nombres, f):
+        sc.frame_set(f); bpy.context.view_layer.update()
+        return sum((E[n].matrix_world.translation for n in nombres), Vector()) / len(nombres)
+    def enc(f, nombres, d, lens, dirv=None, off=Vector()):
+        t = cen(nombres, f) + off; dv = (dirv or DIR).normalized()
+        return (f, tuple(t + dv * d), tuple(t), lens)
+    TODAS = ['walkie-frente', 'walkie-trasera', 'walkie-clip', 'Tapa CONSULTA']
+    def mid(f0, f1): return (F(f0) + F(f1)) // 2
+    X = ['XIAO ESP32-S3 Sense (pila 15 mm)']; CON = ['Tapa CONSULTA', 'CONSULTA 22 mm (bisel)', 'Cuerpo CONSULTA', 'Tuerca CONSULTA']
+    CAP = ['Tapa CAPTURA', 'CAPTURA 16 mm (bisel)', 'Cuerpo CAPTURA']; AMP = ['Amplificador MAX98357A', 'Parlante Ø36']
+    claves = [
         (0, (-260, -330, 260), (-15, 10, 70), 45),
-        (F(43.8), (-470, -170, 250), (0, -10, 80), 40),
-        (F(44.4), (-470, -170, 250), (0, -10, 80), 40),
-        (F(46.0), (-190, -150, 170), (0, -35, 95), 50),
-        (F(48.6), (-175, -150, 165), (0, -35, 95), 52),
-        (F(50.2), (-90, -230, 140), (0, -45, 110), 60),
-        (F(55.6), (-80, -230, 135), (0, -45, 110), 62),
-        (F(57.6), (-220, -260, 140), (0, -90, 80), 45),
-        (F(64.6), (-210, -270, 130), (0, -90, 80), 46),
-        (F(66.4), (-200, -110, 300), (0, -5, 150), 45),
-        (F(73.4), (-190, -120, 290), (0, -5, 150), 46),
-        (F(75.2), (-230, 20, 200), (0, 0, 110), 42),
-        (F(80.8), (-220, 30, 195), (0, 0, 110), 43),
-        (F(82.4), (-230, -250, 120), (0, -40, 40), 40),
-        (F(90.0), (-220, -255, 115), (0, -40, 40), 41),
-        (F(91.4), (-140, -300, 110), (0, -70, 80), 50),
-        (F(96.2), (-135, -300, 108), (0, -70, 80), 51),
-        (F(97.6), (-60, -380, 260), (40, 0, 100), 34),
-        (F(106.4), (-50, -390, 255), (40, 0, 100), 34),
-        (F(108.6), (-60, -560, 300), (0, 0, 60), 28),
-        (F(116.0), (-40, -570, 280), (0, 0, 60), 28),
-        (N, (-20, -580, 240), (0, 0, 60), 29)])
+        enc(F(43.9), TODAS, 560, 40, off=Vector((0, 0, 0))),
+        enc(F(44.6), TODAS, 560, 40),
+        enc(F(46.2), X, 190, 50, Vector((1.0, -0.5, 0.4))), enc(F(48.6), X, 175, 50, Vector((1.0, -0.5, 0.4))),
+        enc(F(50.2), X, 120, 55, Vector((0.35, -1.0, 0.2))), enc(F(55.6), X, 110, 55, Vector((0.35, -1.0, 0.2))),
+        enc(mid(56.3, 64.9), CON[:2], 230, 50, Vector((1.0, -0.7, 0.35))), enc(F(57.6), CON[:2], 230, 50, Vector((1.0, -0.7, 0.35))), enc(F(64.6), CON[:2], 215, 50, Vector((1.0, -0.7, 0.35))),
+        enc(F(66.6), CAP, 200, 50, Vector((0.9, -0.7, 0.8))), enc(F(73.4), CAP, 190, 50, Vector((0.9, -0.7, 0.8))),
+        enc(F(75.4), AMP, 230, 48, Vector((1.0, -0.6, 0.35))), enc(F(80.8), AMP, 220, 48, Vector((1.0, -0.6, 0.35))),
+        enc(F(82.6), ['Lector NFC RC522'], 260, 45, Vector((0.9, -0.9, 0.35)), Vector((0, -25, 0))), enc(F(90.0), ['Lector NFC RC522'], 250, 45, Vector((0.9, -0.9, 0.35)), Vector((0, -25, 0))),
+        enc(F(91.6), ['Anillo LED 16× WS2812'], 190, 50, Vector((1.0, -0.8, 0.3))), enc(F(96.2), ['Anillo LED 16× WS2812'], 180, 50, Vector((1.0, -0.8, 0.3))),
+        enc(F(97.8), ['LiPo 50×34×10'], 470, 36, Vector((1.0, -0.55, 0.45)), Vector((0, 30, 10))), enc(F(106.4), ['LiPo 50×34×10'], 460, 36, Vector((1.0, -0.55, 0.45)), Vector((0, 30, 10))),
+        (F(109.0), (-190, -420, 250), (-5, 0, 55), 30),
+        (F(116.0), (-175, -430, 235), (-5, 0, 55), 30),
+        (N, (-165, -435, 228), (-5, 0, 55), 30)]
+    recorrido(CAM, MIRA, claves)
+    # radio, solapa y cables exteriores: fuera de cuadro mientras la cámara recorre el despiece por el lado
+    for o in [RADIO, SOLAPA, CABLE_A, CABLE_B] + [c for c in bpy.data.objects if c.parent in (RADIO, SOLAPA)]:
+        for f, hide in ((0, False), (F(44.2), False), (F(44.3), True), (F(107.0), True), (F(107.1), False)):
+            o.hide_render = hide; o.keyframe_insert('hide_render', frame=f)
+
     # anclas para etiquetas
     ancla('xiao', 'XIAO ESP32-S3 Sense (pila 15 mm)'); ancla('lente', 'XIAO ESP32-S3 Sense (pila 15 mm)', (0, -12, 6))
     ancla('consulta', 'Tapa CONSULTA'); ancla('captura', 'Tapa CAPTURA')
     ancla('amp', 'Amplificador MAX98357A'); ancla('parlante', 'Parlante Ø36'); ancla('nfc', 'Lector NFC RC522')
     ancla('anillo', 'Anillo LED 16× WS2812', (0, 0, 22)); ancla('lipo', 'LiPo 50×34×10'); ancla('frente', 'walkie-frente', (0, 0, 60))
     ancla('trasera', 'walkie-trasera', (0, 0, 60)); ancla('clip', 'walkie-clip')
-    for nm, loc in (('radio', (-150, 10, 135)), ('solapa', (140, -20, 70)), ('paso', (-19, 8, 30)), ('powerbank', (120, -90, 130))):
+    for nm, loc in (('radio', (-150, 10, 135)), ('solapa', (140, -20, 70)), ('paso', (-19, 8, 30)), ('powerbank', (10, 190, 100))):
         ANCLAS[nm] = vacio('A·' + nm, loc)
     return N
 
 def toma_armado():
     T0 = 142.2
+    ocultar(bpy.data.objects['walkie-tapa-lente'])
     def F(t): return sec(t - T0)
     N = F(156.4)
     orden = [  # (piezas, t) en el orden del guion
@@ -292,19 +313,22 @@ def toma_armado():
         if E[n].animation_data: suavizar(E[n])
     led_brillo(0, 0); led_brillo(F(155.0), 0); led_brillo(F(156.0), 16)
     recorrido(CAM, MIRA, [
-        (0, (-20, -580, 240), (0, 0, 60), 29),
-        (F(146.0), (-330, -430, 260), (0, -10, 80), 32),
-        (F(151.0), (-430, -200, 230), (0, 0, 80), 34),
-        (N, (-300, -380, 200), (0, 0, 80), 40)])
+        (0, (-165, -435, 228), (-5, 0, 55), 30),
+        (F(145.0), (-260, -420, 250), (0, -40, 80), 34),
+        (F(151.0), (-360, -300, 230), (0, -20, 80), 36),
+        (N, (-220, -360, 190), (0, 0, 80), 42)])
     return N
 
 TOMAS = {'gancho': toma_gancho, 'despiece': toma_despiece, 'armado': toma_armado}
 N = TOMAS[TOMA]()
+bpy.context.view_layer.update(); hornear_modificadores()
 preparar_render(sc, N, SALIDA)
 exportar_anclas(sc, ANCLAS, SALIDA.rstrip('_/') + '-anclas.json')
+if '--rango' in argv:
+    i = argv.index('--rango'); sc.frame_start = int(argv[i + 1]); sc.frame_end = int(argv[i + 2])
 if PRUEBA is not None:
-    sc.frame_set(PRUEBA); sc.render.filepath = SALIDA + f'prueba_{PRUEBA:04d}.png'
-    bpy.ops.render.render(write_still=True)
+    for _f in PRUEBA:
+        sc.frame_set(_f); sc.render.filepath = SALIDA + f'prueba_{_f:04d}.png'; bpy.ops.render.render(write_still=True)
 elif '--blend' in argv:
     bpy.ops.wm.save_as_mainfile(filepath=SALIDA + 'escena.blend')
 else:

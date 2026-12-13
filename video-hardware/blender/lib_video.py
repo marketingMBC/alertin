@@ -94,7 +94,7 @@ def envolver(o, nombre=None):
     c = centro_mundo(o)
     e = vacio(nombre or ('E·' + o.name), c)
     mw = o.matrix_world.copy(); o.parent = e; o.matrix_parent_inverse = Matrix.Translation(-c)
-    o.matrix_world = mw
+    o.matrix_basis = mw
     return e
 
 def ocultar(o):
@@ -112,7 +112,7 @@ def preparar_render(sc, frames, salida, pct=75):
     sc.render.fps = FPS; sc.frame_start = 0; sc.frame_end = frames - 1
     sc.render.film_transparent = False
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
-    sc.view_settings.exposure = 0.0
+    sc.view_settings.exposure = 0.45
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.render.image_settings.compression = 15
     sc.render.filepath = salida; sc.render.use_overwrite = False; sc.render.use_placeholder = True
@@ -123,7 +123,7 @@ def estudio(sc, tam=6000, luz=1.0, fondo_hex=None):
     for o in list(bpy.data.objects):
         if o.name.startswith('Piso sombra'): bpy.data.objects.remove(o)
     w = sc.world or bpy.data.worlds.new('Mundo'); sc.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes.get('Background'); bg.inputs[0].default_value = srgb('#F3EEE6'); bg.inputs[1].default_value = 0.55 * luz
+    bg = w.node_tree.nodes.get('Background'); bg.inputs[0].default_value = srgb('#F3EEE6'); bg.inputs[1].default_value = 0.8 * luz
     # ciclorama: piso + curva + pared
     bm = bmesh.new(); prof = []
     R = tam * 0.12
@@ -136,7 +136,7 @@ def estudio(sc, tam=6000, luz=1.0, fondo_hex=None):
     me = bpy.data.meshes.new('Ciclorama'); bm.to_mesh(me); bm.free()
     o = _link(bpy.data.objects.new('Ciclorama', me))
     for p in o.data.polygons: p.use_smooth = True
-    o.data.materials.append(mat('Fondo blanco cálido', fondo_hex or PAL['fondo'], 0.85))
+    o.data.materials.append(mat('Fondo blanco cálido', fondo_hex or PAL['fondo'], 0.85, emis=0.45))
     return o
 
 def luces(sc, centro=(0, 0, 60), escala=1.0, potencia=1.0):
@@ -256,9 +256,9 @@ def pn532(nombre, M, parent=None, w=42.7, h=40.4):
     caja(nombre + '·chip PN532', (6.5, 1.0, 6.5), (-12, -1.2, 6), M['negro'], 0.2, raiz)
     caja(nombre + '·cristal', (5, 1.4, 2.2), (-12, -1.2, -3), M['plata'], 0.5, raiz)
     caja(nombre + '·selector I2C', (5, 2.0, 7), (-14, -1.4, -12), M['azul'], 0.2, raiz)
-    caja(nombre + '·tira pines', (2.6, 2.6, 10.4), (-19.5, -1.8, 0), M['negro'], 0.1, raiz)
+    caja(nombre + '·tira pines', (2.6, 2.6, 10.4), (-19.5, 2.1, 0), M['negro'], 0.1, raiz)
     for i in range(4):
-        cilindro(nombre + f'·pin{i}', 0.35, 6, (-19.5, -4.0, -3.8 + i * 2.54), 'Y', M['oro'], seg=8, parent=raiz)
+        cilindro(nombre + f'·pin{i}', 0.35, 4, (-19.5, 2.6, -3.8 + i * 2.54), 'Y', M['oro'], seg=8, parent=raiz)
     return raiz
 
 def max98357(nombre, M, parent=None):
@@ -298,3 +298,15 @@ def anillo_led(nombre, M, parent=None, leds=16, d_ext=44.5, d_int=31.8):
         o.rotation_euler = (0, -a, 0)
         ls.append(o)
     return raiz, ls
+
+def hornear_modificadores():
+    """Aplica todos los modificadores de mallas (bevel, boolean, solidify…) para no recalcularlos en cada cuadro."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or not o.modifiers: continue
+        if any(m.type == 'SIMPLE_DEFORM' for m in o.modifiers) and o.animation_data: continue
+        ev = o.evaluated_get(dg)
+        me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
+        o.modifiers.clear(); o.data = me
+    for o in list(bpy.data.objects):
+        if o.name.endswith('_h'): bpy.data.objects.remove(o)

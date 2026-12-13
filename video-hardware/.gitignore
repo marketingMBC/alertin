@@ -5,3 +5,7 @@ voz/wav/
 *.png
 !hoja/*.png
 node_modules/
+composicion/assets/video/
+composicion/assets/audio/banda.wav
+composicion/index.html
+*.wav
