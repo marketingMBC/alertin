@@ -112,17 +112,21 @@ def toma_camara():
     estudio(sc, tam=3000)
     luces(sc, centro=(0, 0, 40), escala=0.6, potencia=0.4)
     cam, mira = camara(lens=60, fstop=5.6)
-    t_tri, t_iman, t_casco, t_maq = palabra('c4b', 'trípode'), palabra('c4b', 'imanes'), palabra('c4b', 'casco'), palabra('c4b', 'maqueta')
+    t_tue, t_dos, t_clip, t_base = palabra('c4b', 'tuerca'), palabra('c4b', 'dos'), palabra('c4b', 'clip'), palabra('c4b', 'base')
+    def vista(x, z=110, d=(-120, -330, 150)): return (x + d[0], d[1], z + d[2])
     recorrido(cam, mira, [
         (0, (-120, -170, 90), (0, 0, 26), 55),
         (F(158.6), (-170, -110, 110), (0, 0, 26), 52),
-        (F(161.6), (-110, -160, 80), (0, 0, 26), 55),
-        (F(t_tri - 0.6), (XT - 120, -330, 280), (XT, 0, 150), 42),
-        (F(t_iman - 0.6), (XV - 170, -290, 200), (XV, 10, 115), 42),
-        (F(t_casco - 0.5), (XC - 150, -330, 190), (XC, -40, 90), 42),
-        (F(t_maq - 0.5), (XM - 160, -320, 240), (XM, 0, 110), 42),
-        (F(174.6), (XM - 120, -360, 260), (XM, 0, 105), 38),
-        (N, (XM - 110, -370, 265), (XM, 0, 105), 38)])
+        (F(161.4), (-110, -160, 80), (0, 0, 26), 55),
+        (F(162.2), (-100, -170, 85), (0, 0, 26), 55),
+        (F(t_tue - 0.4), vista(XT, 150, (-110, -300, 120)), (XT, 0, 150), 45),
+        (F(t_dos - 0.5), vista(XT, 150, (-95, -305, 115)), (XT, 0, 150), 45),
+        (F(t_dos + 0.25), vista(XV, 118, (-150, -280, 90)), (XV, 10, 118), 45),
+        (F(t_clip - 0.6), vista(XV, 118, (-140, -285, 85)), (XV, 10, 118), 45),
+        (F(t_clip + 0.1), vista(XC, 90, (-130, -300, 90)), (XC, -40, 90), 45),
+        (F(t_base - 0.5), vista(XC, 90, (-120, -305, 85)), (XC, -40, 90), 45),
+        (F(t_base + 0.25), vista(XM, 110, (-160, -320, 130)), (XM, 0, 110), 42),
+        (N, (XM - 105, -370, 265), (XM, 0, 105), 38)])
     A['camara'] = vacio('A·cam', (0, -16, 26)); A['tuerca'] = vacio('A·tuerca', (XT, -4, 140))
     A['imanes'] = vacio('A·imanes', (XV, 14, 122)); A['casco'] = vacio('A·casco', (XC, y_ala, 110))
     A['maqueta'] = vacio('A·maqueta', (XM, 0, 112)); A['xiao'] = vacio('A·xiao', parent=bpy.data.objects['XIAO·placa'])

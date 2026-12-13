@@ -9,3 +9,5 @@ composicion/assets/video/
 composicion/assets/audio/banda.wav
 composicion/index.html
 *.wav
+composicion/snapshots/
+renders/

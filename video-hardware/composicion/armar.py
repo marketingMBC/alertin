@@ -118,7 +118,7 @@ capitulo(1, 'El cerebro común', L0('c2a') - 0.2, 22.2)
 etiqueta('cerebro', 'placa', W('c2a', 'XIAO') - 0.2, W('c2a', 'Del') + 0.3, 'Seeed XIAO ESP32-S3 Sense', '21 × 17,8 mm · la misma en los tres', 140, -150)
 etiqueta('cerebro', 'camara', W('c2a', 'cámara') - 0.1, 22.1, 'Cámara OV3660', '3 MP · 2048 × 1536', -140, -170, 'izq')
 etiqueta('cerebro', 'microfono', W('c2a', 'micrófono') - 0.1, 22.1, 'Micrófono PDM', 'capta la pregunta', 120, 60)
-etiqueta('cerebro', 'antena', W('c2a', 'wifi') - 0.1, 22.1, 'WiFi 2,4 GHz', 'antena externa', 150, -60)
+etiqueta('cerebro', 'antena', W('c2a', 'wifi') - 0.1, 22.1, 'WiFi 2,4 GHz', 'antena externa', -150, -60, 'izq')
 etiqueta('cerebro', 'esp32', W('c2a', 'memoria') - 0.1, 22.1, 'PSRAM 8 MB', 'guarda la pregunta si se corta la red', 160, 120)
 
 # --------------------------------------------------------------------------------------------- 2b · flujo de una consulta (HTML 3D)

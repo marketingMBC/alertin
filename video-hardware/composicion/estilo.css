@@ -76,8 +76,8 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F
 .ptit { color: #FFB551; font-weight: 800; font-size: 30px; margin-bottom: 14px; }
 .prueba { display: flex; gap: 16px; align-items: center; color: #FBF8F3; font-weight: 500; font-size: 27px; margin-top: 12px; line-height: 1.25; }
 .prueba b { font-weight: 800; }
-.cierre { position: absolute; left: 110px; top: 120px; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; line-height: 1.12; }
-.cierre .regla { margin-top: 18px; font-size: 52px; padding: 10px 22px; background: #141210; color: #FBF8F3; border-radius: 18px; display: inline-block; border-left: 10px solid #FFB551; }
+.cierre { position: absolute; left: 1160px; top: 110px; width: 720px; font-weight: 800; font-size: 54px; letter-spacing: -0.02em; line-height: 1.12; }
+.cierre .regla { margin-top: 18px; font-size: 40px; padding: 10px 22px; background: #141210; color: #FBF8F3; border-radius: 18px; display: inline-block; border-left: 10px solid #FFB551; }
 .firma { position: absolute; inset: 0; }
 .velo { position: absolute; inset: 0; background: #FBF8F3; opacity: 0; }
 .fin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; }
