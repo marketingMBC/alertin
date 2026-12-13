@@ -1,0 +1,31 @@
+{
+ "_nota": "Módulo walkie Alertín. Cotas en mm. [V] ficha del fabricante · [I] inferido, medir con pie de metro antes de imprimir. Regenerar: ../scripts/generar.sh walkie (≈ 40 s sin render).",
+ "impresora": {"cama_mm": [220, 220, 250], "boquilla": 0.4, "capa": 0.2},
+ "mec": {
+  "pared": 2.2, "holgura": 0.25,
+  "fijacion": {"modo": "inserto", "_modos": "inserto | autorroscante",
+   "inserto_agujero_d": 4.0, "inserto_prof": 5.5, "_inserto": "inserto a calor M3 × 4-5,7 (Ø ext. 4,6-5,0) [I]",
+   "autorroscante_piloto_d": 2.5, "autorroscante_prof": 8.0,
+   "paso_d": 3.4, "cabeza_d": 6.2, "cabeza_prof": 3.2}
+ },
+ "caja": {"ancho": 72, "alto": 160, "fondo": 40, "radio_esquina": 12, "canto_frontal": 1.6, "chaflan_trasero": 2.0, "y_cierre": 8.0},
+ "nfc": {"modelo": "RC522", "_presets": {"RC522": [60.0, 40.0, 1.6], "PN532": [42.7, 40.4, 1.6]},
+  "bolsillo": [60.6, 41.0], "centro_z": 27.0,
+  "_nota": "El bolsillo acepta RC522 (60×40) acostado o PN532 V3 (42,7×40,4): con PN532 queda suelto a lo ancho, calzar con espuma."},
+ "consulta": {"boton_agujero_d": 22.3, "centro_z": 78.0, "prof_tras_panel": 30.0, "tuerca_r": 15.0,
+  "difusor_r": 24.0, "difusor_pestana_r": 26.5, "anillo_led": {"leds": 16, "d_ext": 44.5, "d_int": 31.8, "_v": "anillo WS2812 16 [I]"}},
+ "captura": {"cara": "superior", "boton_agujero_d": 16.2, "x": 10.0, "prof_tras_panel": 18.0,
+  "collar_d_ext": 24.0, "collar_alto": 3.0, "nervios": 3,
+  "_nota": "CAPTURA va arriba, CONSULTA al frente: se distinguen por posición, tamaño (16 vs 22 mm) y por el collar con 3 nervios que se siente con guante."},
+ "parlante": {"d": 36.0, "fondo": 6.0, "centro": [-13.0, 123.5], "agujero": 1.8, "paso": 3.2},
+ "camara": {"tipo": "sense_directa", "_tipos": "sense_directa (lente del Sense detrás de la ventana) | fpc (módulo OV en cable FPC, solo cambia la ventana de lugar)",
+  "angulo_deg": 12.0, "_angulo": "inclinación hacia arriba del eje de la cámara; con el módulo en el cinturón compensa que el cuerpo mire algo abajo",
+  "ventana": [20.0, 118.0], "ventana_d": 9.0, "bisel_d": 16.0, "bisel_prof": 1.6, "visor_d": 15.0, "visor_esp": 1.0,
+  "_visor": "ventana reemplazable: disco de acrílico transparente Ø15 × 1 mm (cortadora láser del lab) pegado en el bisel; tapa_lente impresa calza en el mismo bisel"},
+ "xiao": {"placa": [17.8, 21.0], "alto_pila": 15.0, "_v": "XIAO ESP32-S3 Sense 21 × 17,8 × 15 mm [V wiki Seeed]", "usb_desde_frente": 11.5, "lente_offset": [0.0, 0.0]},
+ "bateria": {"dims": [50.0, 34.0, 10.0], "_tipo": "LiPo 103450 ≈ 2.000 mAh (o 523450 ≈ 1.000 mAh: 50×34×5)", "centro": [-4.0, 123.0], "y_tras": 15.5},
+ "interruptor": {"z": 98.0, "ranura": [9.0, 3.2]},
+ "cables": {"d": 5.0, "x": [-28.0, -10.0], "_nota": "dos pasacables en la línea de cierre (radio y micrófono de solapa, conector Kenwood 2 pines por fuera): el conector no pasa por un agujero, el cable queda apretado entre frente y tapa + amarra"},
+ "clip": {"ancho": 34.0, "abertura": 6.0, "largo": 90.0, "_nota": "cinturón de obra hasta 5 mm; se saca tirando hacia arriba para apuntar la cámara a mano"},
+ "texto": {"marca": "Alertín", "consulta": "CONSULTA", "captura": "CAPTURA"}
+}

@@ -1,0 +1,18 @@
+{
+ "_nota": "Cámara de obra Alertín. Cotas en mm. [V] ficha · [I] inferido, medir antes. Regenerar: ../scripts/generar.sh camara.",
+ "impresora": {"cama_mm": [220, 220, 250], "boquilla": 0.4, "capa": 0.2},
+ "mec": {
+  "pared": 2.0, "holgura": 0.25,
+  "fijacion": {"modo": "inserto", "inserto_agujero_d": 4.0, "inserto_prof": 5.5,
+   "autorroscante_piloto_d": 2.5, "autorroscante_prof": 8.0, "paso_d": 3.4, "cabeza_d": 6.2, "cabeza_prof": 3.0}
+ },
+ "caja": {"ancho": 42, "alto": 52, "fondo": 30, "radio_esquina": 9, "canto_frontal": 1.4, "chaflan_trasero": 1.6, "y_cierre": 5.0},
+ "xiao": {"placa": [17.8, 21.0], "alto_pila": 15.0, "centro_z": 22.0, "usb_desde_frente": 11.5, "lente_offset": [0.0, 0.0]},
+ "camara": {"angulo_deg": 0.0, "ventana_d": 9.0, "bisel_d": 16.0, "bisel_prof": 2.6, "visor_d": 15.0, "visor_esp": 1.0},
+ "boton": {"agujero_d": 12.2, "x": -10.0, "prof_tras_panel": 15.0, "_tipo": "pulsador metálico 12 mm momentáneo [I]"},
+ "bateria": {"dims": [35.0, 30.0, 6.0], "_tipo": "LiPo 603035 ≈ 600-800 mAh", "centro_z": 25.0, "y_tras": 9.5},
+ "tripode": {"tuerca_af": 11.11, "tuerca_alto": 5.56, "paso_d": 6.7, "_v": "tuerca 1/4\"-20 UNC: 7/16\" entre caras [estándar; medir la comprada]"},
+ "imanes": {"d": 10.0, "alto": 3.0, "holgura": 0.15, "pos": [[-10.0, 30.0], [10.0, 30.0]], "_tipo": "neodimio N52 Ø10 × 3 mm, 2 en la cámara + 2 por soporte (polaridad opuesta)"},
+ "clip_casco": {"abertura": 3.4, "ancho": 34.0, "largo": 44.0, "repisa": 6.0, "_nota": "ala/visera del casco de 2,5-3,5 mm; si el casco es más grueso, subir abertura y regenerar"},
+ "base_maqueta": {"base": [80.0, 70.0, 6.0], "poste": 14.0, "alto_cabezal": 95.0, "inclinacion_deg": 35.0}
+}

@@ -7,7 +7,7 @@ import bpy, os, json, math, sys
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from alertin_lib import *
-from alertin_lib import _obj_de
+from alertin_lib import _obj_de, _tris_impresion
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # .../imprimir-hack
 
