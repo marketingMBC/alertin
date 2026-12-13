@@ -84,7 +84,7 @@ T = S['texto']
 restar(fr, texto_malla('_marca', T['marca'], 6.5, 0, 12.5, y0 - 1, y0 + 0.6),
        texto_malla('_consulta', T['consulta'], 3.4, 0, cz - CO['difusor_r'] - 3.6, y0 - 1, y0 + 0.5),
        texto_malla('_captura', T['captura'], 3.0, cax, H - 6.5, y0 - 1, y0 + 0.5))
-pintar_caras(fr, M['tinta'], lambda c: y0 + 0.05 < c.y < y0 + 0.65 and (c.z < 17 or abs(c.z - (cz - CO['difusor_r'] - 3.6)) < 2.5 or c.z > H - 9))
+pintar_caras(fr, M['tinta'], lambda c: y0 + 0.05 < c.y < y0 + 0.65 and abs(c.x) < 32 and (c.z < 17 or abs(c.z - (cz - CO['difusor_r'] - 3.6)) < 2.5 or c.z > H - 9))
 sumar(fr, icono_nfc('_nfc', 0.0, nfz + 6.0, y0 - 0.5, y0 + 0.1, esc=1.2))
 
 # tapa: postes que empujan el NFC, cuna de la batería, columnas del clip, pasacables

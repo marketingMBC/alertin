@@ -21,7 +21,7 @@ TR = S['tripode']; IM = S['imanes']
 xia_x1 = xin - 0.6; xia_x0 = xia_x1 - xh
 camx, camz = (xia_x0 + xia_x1) / 2 + X['lente_offset'][0], xz + X['lente_offset'][1]
 cay = (y0 + ys) / 2
-JEFES = [(-13.0, 6.5), (13.0, 6.5), (-13.5, 44.0), (13.5, 44.0)]
+JEFES = [(-13.0, 6.5), (13.0, 6.5), (-12.0, 43.0), (12.0, 43.0)]
 
 fr, ta = cuerpo(N, o, y0, y1, ys, C['canto_frontal'], C['chaflan_trasero'], JEFES, mec, jefe_d=7.0, jefe_largo=ys - yi0 + 0.3)
 
@@ -29,11 +29,11 @@ fr, ta = cuerpo(N, o, y0, y1, ys, C['canto_frontal'], C['chaflan_trasero'], JEFE
 cuna = caja('_cuna', xia_x0 - 2.0, xin + 0.2, yi0 - 0.2, yi0 + 8.0, xz - xw / 2 - 2.0, xz + xw / 2 + 2.0, r=0.5)
 hueco = caja('_xiao_h', xia_x0 - hol, xia_x1 + hol, yi0 + 0.4, yi0 + 0.4 + xd + 10, xz - xw / 2 - hol, xz + xw / 2 + hol, r=0.3)
 girar(hueco, 'X', -ang, pivote=(camx, yi0 + 0.4, camz))
-yt = (yi0 + ys - 0.5) / 2
-bloque = caja('_bloque_14', -8.5, 8.5, yi0 - 0.2, ys - 0.5, w - 0.2, w + 7.5, r=1.0)
+yt = (yi0 + ys - 1.5) / 2
+bloque = caja('_bloque_14', -8.5, 8.5, yi0 - 0.2, ys - 1.5, w - 0.2, w + 7.5, r=1.0)
 sumar(fr, cuna, bloque); restar(fr, hueco)
-restar(fr, hex_z('_tuerca', 0, yt, TR['tuerca_af'] + 2 * 0.15, w + 1.0, w + 7.6, punta_x=False),
-       cil_z('_rosca', 0, yt, TR['paso_d'] / 2, -1, w + 2, k=32))
+restar(fr, hex_z('_tuerca', 0, yt, TR['tuerca_af'] + 2 * 0.15, w + 1.0, w + 7.6, punta_x=False))
+restar(fr, cil_z('_rosca', 0, yt, TR['paso_d'] / 2, -1, w + 2.5, k=32))
 
 d_cam = Vector((0, -math.cos(math.radians(ang)), math.sin(math.radians(ang))))
 p_in = Vector((camx, yi0 + 2.0, camz))
@@ -45,8 +45,8 @@ cortes = [cil_eje('_ventana_cam', p_in, p_in + d_cam * 12, CAM['ventana_d'] / 2,
           cil_z('_boton', BO['x'], cay, BO['agujero_d'] / 2, zt - 2, H + 2, k=64)]
 for c_ in cortes:
     restar(fr, c_)
-restar(fr, texto_malla('_marca', 'Alertín', 4.6, 0, 42.0, y0 - 1, y0 + 0.5))
-pintar_caras(fr, M['tinta'], lambda c: y0 + 0.05 < c.y < y0 + 0.55 and 38 < c.z < 46)
+booleano(fr, [texto_malla('_marca', 'Alertín', 4.6, 0, 42.0, y0 - 1, y0 + 0.5)], 'DIFFERENCE', auto=True)
+pintar_caras(fr, M['tinta'], lambda c: y0 + 0.05 < c.y < y0 + 0.55 and 38 < c.z < 46 and abs(c.x) < 14)
 
 # tapa: bolsillos de imán (abiertos hacia afuera) y cuna de la batería
 yb = BA['y_tras']
@@ -75,7 +75,6 @@ D.pieza(clip, M['tinta'], (0, 90, 0), 'PETG negro · de canto (perfil en U sobre
 # ---------------------------------------------------------------- base para mirar la maqueta (demo)
 BM = S['base_maqueta']; bx0 = 110.0
 bw, bd, bh = BM['base']
-base = caja(N + '-base-maqueta', bx0 - bw / 2, bx0 + bw / 2, -bd / 2, bd / 2, 0.0, bh, r=8.0)
 base = girar(prisma_z(N + '-base-maqueta', bx0, 0, bw, bd, 8.0, 0.0, bh), 'Z', 0)
 post = prisma_z('_poste', bx0, 14.0, BM['poste'], BM['poste'], 3.0, bh - 0.5, BM['alto_cabezal'] - 4.0)
 cab = caja('_cabezal', bx0 - 20.0, bx0 + 20.0, -3.0, 4.0, -18.0, 18.0, r=4.0)
@@ -83,9 +82,8 @@ restar(cab, *[cil('_iman_b%d' % i, bx0 + x, z - 30.0, IM['d'] / 2 + IM['holgura'
 girar(cab, 'X', BM['inclinacion_deg'], pivote=(bx0, 0, 0))
 trasladar(cab, (0, 14.0, BM['alto_cabezal']))
 sumar(base, post, cab)
-restar(base, texto_malla('_marca_b', 'Alertín', 6.0, bx0, bh / 2, -bd / 2 - 1, -bd / 2 + 0.6))
 D.pieza(base, M['carcasa'], (0, 0, 0), 'PETG o PLA blanco · base sobre la cama (cabezal a 35°, sin soportes)', capa=0.0, relleno=0.15, material='PLA')
-D.ocultas_hero = [N + '-base-maqueta', N + '-clip-casco']
+D.ocultas_hero = [N + '-base-maqueta', N + '-clip-casco', N + '-tapa-lente']
 
 # ---------------------------------------------------------------- electrónica
 E = D.e
@@ -117,7 +115,10 @@ D.guardar()
 if not A['sin_render']:
     D.renders(hero_dir=(-0.55, -1.0, 0.3), muestras=A['muestras'])
     # vista del kit completo (cámara + clip + base)
-    D.ocultas_hero = []
-    D.renders_kit = True
+    # kit: cámara en la base de maqueta y clip de casco al lado (posiciones de presentación)
+    import copy as _c
+    cam_obj = [p['obj'] for p in D.piezas]
+    vis = [N + '-frente', N + '-trasera', N + '-clip-casco', N + '-base-maqueta', 'Botón 12 mm', 'Lente cámara']
+    D.render_extra('camara-kit.png', vis, (-0.6, -1.0, 0.45), dist=3.2)
     D.guardar()
 print('[ok] camara')

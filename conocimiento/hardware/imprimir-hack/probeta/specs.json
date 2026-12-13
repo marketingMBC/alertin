@@ -1,0 +1,5 @@
+{
+ "_nota": "Probeta de encaje: se imprime PRIMERO (≈ 25-35 min) y se prueban con las piezas compradas en la mano. Lee las cotas de los specs.json de walkie, camara y lentes; si algo no calza, se corrige ahí y se regenera.",
+ "impresora": {"cama_mm": [220, 220, 250], "boquilla": 0.4, "capa": 0.2},
+ "placa": [120.0, 46.0, 3.0]
+}

@@ -208,6 +208,7 @@ class Dispositivo:
         ej = Vector(eje)
         for p in self.piezas:
             obj = p['obj']
+            if obj.name in self.ocultas_hero and obj.hide_viewport: continue
             c = obj.copy(); c.name = obj.name + ' (explotada)'; self.c_exp.objects.link(c)
             c.location = ej * (p['capa'] * paso)
         cam_dir = getattr(self, 'dir_explotada', (-1.0, -0.42, 0.40))
@@ -272,6 +273,22 @@ class Dispositivo:
         self.c_exp.hide_render = True
         piso.location.z = 0
         sc.camera = cam
+
+    def render_extra(self, archivo, visibles, direccion, dist=4.0, lente=50, w=1900, h=1150, muestras=64):
+        """Render adicional con solo los objetos `visibles` (nombres), en el estado hero."""
+        sc = self.sc
+        objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.users_collection and o.users_collection[0].name in ('Piezas impresas', 'Electrónica y compras', 'Render')]
+        for o in objs:
+            if o.name.startswith('Piso'): continue
+            o.hide_render = o.name not in visibles
+        self.c_exp.hide_render = True
+        vis = [o for o in objs if o.name in visibles]
+        cen, rad, mn, mx = encuadre(vis)
+        piso = bpy.data.objects.get('Piso sombra')
+        if piso: piso.location.z = mn.z - 0.2 - piso.matrix_world.translation.z + piso.location.z if False else piso.location.z
+        cam = camara(self.c_ren, cen, direccion, rad * dist, lente=lente, nombre='Cámara ' + archivo)
+        sc.render.resolution_x, sc.render.resolution_y = w, h; sc.cycles.samples = muestras
+        render(sc, cam, os.path.join(self.dir, 'render', archivo))
 
 def args():
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
