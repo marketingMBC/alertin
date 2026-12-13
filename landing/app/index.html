@@ -64,7 +64,7 @@
 }
 [data-theme="dark"]{
  color-scheme:dark;
- --a-bg:#0c0a08;--a-luz-a:34%;--a-luz-b:22%;--a-luz-side:40%;
+ --a-bg:#0c0a08;--a-luz-a:26%;--a-luz-b:18%;--a-luz-side:30%;
  --brand-ink:#FFB551;--brand-glow:#ff9e2c;--brand-2:#ff6a2b;
  --a-panel:rgba(255,255,255,.055);--a-panel-2:rgba(255,255,255,.085);--a-panel-solid:rgba(24,20,16,.92);
  --a-row:rgba(255,255,255,.035);--a-row-hover:rgba(255,255,255,.085);--a-field:rgba(255,255,255,.06);
@@ -133,7 +133,7 @@ svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ibtn{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:12px;border:1px solid var(--a-line-2);background:var(--a-field);color:var(--a-ink)}
 .ibtn:hover{background:var(--a-row-hover);border-color:var(--brand-ink)}
 .ibtn svg.i{width:18px;height:18px}
-.st{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--a-pill);font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--a-line);background:var(--a-row);color:var(--a-ink)}
+.st{flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--a-pill);font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--a-line);background:var(--a-row);color:var(--a-ink)}
 .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
 .st.pos{color:var(--a-pos);background:var(--a-pos-bg);border-color:var(--a-pos-line)}
 .st.neg{color:var(--a-neg);background:var(--a-neg-bg);border-color:var(--a-neg-line)}
@@ -194,7 +194,7 @@ svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .main>*+*{margin-top:var(--a-gap)}
 .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hd h1{font-size:30px;font-weight:700;letter-spacing:-.018em;line-height:1.05}
-.hd p{flex-basis:100%;font-size:14.5px;color:var(--a-ink-2);max-width:760px}
+.hd p{flex:1 0 100%;font-size:14.5px;color:var(--a-ink-2)}
 .sp{flex:1}
 .h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .card__h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -271,8 +271,9 @@ svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:13px}
 .kv dt{color:var(--a-ink-2);font-weight:600;white-space:nowrap}
 .kv dd{margin:0;font-weight:500}
-.foto{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:10px;align-items:start}
-.foto img{width:132px;height:96px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--a-line)}
+.foto{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px;align-items:start}
+.foto img{width:100%;aspect-ratio:16/8;height:auto;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--a-line)}
+.foto .st{white-space:normal;height:auto;min-height:24px;padding:3px 9px}
 .foto b{font-size:13.5px}
 .guid{font:600 11.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--a-ink-2);word-break:break-all}
 .ev{display:grid;grid-template-columns:52px 120px 92px minmax(0,1fr);gap:12px;align-items:center;min-height:var(--a-row-h);padding:6px 12px;border-radius:12px;background:var(--a-row);border:1px solid var(--a-line);font-size:13px}
@@ -350,7 +351,8 @@ details.contrato pre{margin:0 0 14px;padding:12px;border-radius:10px;background:
 .wain button{border:0;border-radius:50%;width:46px;height:46px;background:#1f7a5a;color:#fff;font-size:18px}
 
 /* ── responsive ── */
-@media (max-width:1100px){.cols{grid-template-columns:1fr}.radio{grid-template-columns:1fr}}
+.hd p{text-wrap:pretty}
+@media (max-width:1100px){.cols>.bim{order:-1}.cols{grid-template-columns:1fr}.radio{grid-template-columns:1fr}}
 @media (max-width:860px){
  :root{--a-top-h:56px;--a-gut:10px}
  .top{grid-template-columns:auto minmax(0,1fr) auto;padding:0 8px;gap:8px}
@@ -372,8 +374,6 @@ details.contrato pre{margin:0 0 14px;padding:12px;border-radius:10px;background:
  .ev{grid-template-columns:46px minmax(0,1fr);gap:2px 10px;padding:8px 12px}
  .ev>span:nth-child(3){display:none}
  .ev>span:last-child{grid-column:2;white-space:normal}
- .foto{grid-template-columns:104px minmax(0,1fr)}
- .foto img{width:104px;height:80px}
 }
 @media (max-width:420px){.top__brand .txt{display:none}.pause .lbl-l{display:none}}
 @media (min-width:421px){.pause .lbl-s{display:none}}
@@ -496,7 +496,7 @@ const seed=()=>({
   {h:'11:01',d:'len-01',t:'lentes',e:'foto',r:'Pilar C04 P01 · INC-013 abierta'},
  ],
  aprob:[
-  {id:1,obra:'A',tipo:'Reporte de avance',de:'Luis Paredes · Capataz · por radio',txt:'Hormigonado losa piso 8, ejes A-C, terminado a las 12:40. 32 m³.',fuente:'Nota de voz 12:44 + 3 fotos por WhatsApp',estado:'pendiente',quien:'Jefe de terreno'},
+  {id:1,obra:'A',tipo:'Reporte de avance',de:'Luis Paredes · Capataz · por radio',txt:'Hormigonado losa piso 8, ejes A-C, terminado a las 12:40. 32 m³.',fuente:'Foto de la radio 4 con «Esto es el piso 8, eje B» · Losa P08 · paño Z1 (IfcSlab) · 12:44',foto:'img/foto-radio.jpg',estado:'pendiente',quien:'Jefe de terreno'},
   {id:2,obra:'A',tipo:'Lo que enseñó un maestro',de:'Rosa Díaz · Maestro',txt:'En esta obra el traslapo de las barras de 12 mm en muros es de 60 cm y se amarra en tres puntos, no en dos.',fuente:'Explicación grabada 7-dic, transcrita',estado:'pendiente',quien:'Jefe de terreno'},
   {id:3,obra:'A',tipo:'Solicitud de compra',de:'Alertín · desde el conteo de bodega',txt:'Quedan 4 sacos de cemento; con el ritmo del piso 8 alcanzan para 1 día. Propongo pedir 40 sacos a iConstruye.',fuente:'Conteo de la cámara 07:30 + iConstruye',estado:'pendiente',quien:'Administrador de obra'},
  ],
@@ -682,7 +682,7 @@ P.obra=()=>{const o=obra().id;const b=S.bitacora.filter(x=>x.obra===o);const pen
   <div class="kpi"><span>Respuesta por radio (p50)</span><b>4,2 s</b></div>
   <div class="kpi"><span>Esperan tu sí</span><b class="brand">${pend}</b></div>
   <div class="kpi"><span>Alertín no supo</span><b>3</b></div>
-  <div class="kpi"><span>Costo de IA hoy · tope USD 10</span><b>USD 2,10</b><div class="bar"><i style="width:21%"></i></div></div>
+  <div class="kpi"><span>Costo de IA · tope USD 10</span><b>USD 2,10</b><div class="bar"><i style="width:21%"></i></div></div>
  </div>
  <div class="cols">
   <div class="stack">
@@ -791,7 +791,7 @@ function recibirEvento(m){
 window.alertinDispositivos={recibir:recibirEvento,contrato:EJEMPLO};
 let simI=0;
 window.simular=()=>{const o=obra().id;const ts=()=>{const d=new Date();const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}-03:00`};
- const base={v:1,obra_id:o,ts:ts(),evento_id:'evt_sim_'+Date.now()};
+ const base={v:1,obra_id:o,ts:ts(),evento_id:'evt_sim_'+Date.now()+'_'+simI};
  const L=[
   {...base,dispositivo_id:'len-01',tipo:'lentes',turno:null,evento:'estado',payload:{en_linea:true,bateria:76,senal:'buena',firmware:'2.0.1'}},
   {...base,dispositivo_id:'rad-04',tipo:'radio',turno:{id:'tur_9001',tarjeta_uid:'04:C3:5A',rol:'Capataz',abierto_en:'2026-12-19T07:58:00-03:00',vence_en:'2026-12-19T13:21:00-03:00'},evento:'consulta',payload:{canal:'radio',pregunta:'¿Cuánto cuesta la partida de fierro del piso 8?',respuesta_voz:'Eso lo ve el administrador de obra.',decision:'denegada',fuente:'Denegado por rol · matriz v3',latencia_ms:2100}},
@@ -814,7 +814,7 @@ P.bitacora=()=>{const o=obra().id;const ap=S.aprob.filter(a=>a.obra===o);const p
  return `<div class="hd"><h1>Bitácora</h1><p>Lo que Alertín propone espera un sí. Todo queda registrado: quién preguntó, con qué fuente y quién aprobó.</p></div>
  <div class="cols">
  <section class="card"><div class="card__h"><h2 class="h2">Esperan tu sí</h2><span class="st brand plain num">${pend.length}</span></div><div class="stack" style="gap:8px">${pend.length?pend.map(a=>`<div class="appr"><div class="row"><span class="st warn">${esc(a.tipo)}</span><span class="fine">${esc(a.de)} · lo aprueba: ${esc(a.quien)}</span></div>
-  <p class="quote">${esc(a.txt)}</p><p class="fine">${esc(a.fuente)}</p><div class="row"><button class="btn pri sm" onclick="decide(${a.id},'aprobado')">Aprobar</button><button class="btn sm" onclick="decide(${a.id},'rechazado')">Rechazar</button></div></div>`).join(''):'<p class="fine">Nada pendiente.</p>'}</div></section>
+  <p class="quote">${a.foto?`<img class="mini" style="float:right;width:72px;height:54px;object-fit:cover;border-radius:8px;margin-left:10px" src="${esc(a.foto)}" alt="Foto de avance adjunta">`:''}${esc(a.txt)}</p><p class="fine">${esc(a.fuente)}</p><div class="row"><button class="btn pri sm" onclick="decide(${a.id},'aprobado')">Aprobar</button><button class="btn sm" onclick="decide(${a.id},'rechazado')">Rechazar</button></div></div>`).join(''):'<p class="fine">Nada pendiente.</p>'}</div></section>
  <section class="card"><div class="card__h"><h2 class="h2">Registro</h2></div><ul class="list">${reg.map(x=>`<li class="li"><span class="h">${esc(x.h)}</span><span>${fotoMini(x)}<span class="q">${esc(x.q)}</span><span class="a" style="display:block">${esc(x.a)}</span><span class="s">${x.ok!==undefined?tag(x.ok):''}${esc(x.f)}${x.quien?' · '+esc(x.quien):''}</span></span></li>`).join('')}</ul></section>
  </div>`};
 window.decide=(id,e)=>{const a=S.aprob.find(x=>x.id===id);a.estado=e;a.h=now();save();render()};
