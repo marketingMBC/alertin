@@ -78,7 +78,7 @@ juntar en una misma cama (ver §3) y bajan el total.
 | Tanda | Qué | Por qué |
 |---|---|---|
 | 0 | `probeta-encaje` | 35 min que evitan reimprimir 6 h. Probar con las piezas en la mano (§5) antes de seguir |
-| 1 | `walkie-frente` | La pieza más larga y la que más se prueba (cámara, NFC, botones). Si la cama da, sumar en la misma cama `walkie-difusor` + `walkie-tapa-lente` |
+| 1 | `walkie-frente` | ≈ 4,5 h: la única sobre 4 h (en Bambu ≈ 2 h). La pieza más larga y la que más se prueba (cámara, NFC, botones). Si la cama da, sumar en la misma cama `walkie-difusor` + `walkie-tapa-lente` |
 | 2 | `walkie-trasera` + `walkie-clip` | Cierra el walkie; el clip en PETG por la flexión |
 | 3 | `camara-frente` + `camara-trasera` + `camara-tapa-lente` | Una sola cama |
 | 4 | `camara-clip-casco` + `lentes-capsula` + `lentes-tapa-clip-p4/p5/p6` | Una sola cama de piezas chicas |
