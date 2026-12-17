@@ -1,3 +1,14 @@
+# Alertín · repo del equipo (privado)
+
+**Un solo repo para todo.** Se trabaja en `dev`; `main` queda para lo que se presenta. Rama por tema → PR a `dev`.
+Aquí quedó unificado el repo de preparación `alertin-hack` (main + sus 9 ramas). Resumen interactivo: `artifact/index.html`.
+Lo último: [`equipo/AL-16-DIC.md`](equipo/AL-16-DIC.md).
+
+> Bases del hack: lo que corre en la demo se escribe en el evento (18-20 dic) con commits con hora; lo preparado se
+> declara. Por eso el código del evento va en `hack/`, y todo lo demás es preparación declarada.
+
+---
+
 # Alertín · Hack 2026 CChC
 
 **Equipo Alertín** (Rodrigo Requena · Vicente Rosales · Martín Aguilar) · Track **Agentes para la obra** · 18-20 dic 2026.
