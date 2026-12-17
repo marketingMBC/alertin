@@ -13,3 +13,4 @@
 | 9 | Nombre de la obra demo | «Edificio Las Acacias» vs «Los Aromos» del prototipo | Coherencia del guion | Rodrigo |
 | 10 | Acceso al repo | Usuario GitHub de Martín | Invitación | Martín |
 | 11 | Propiedad intelectual y declaración de lo preparado | Acuerdo del equipo | Bases del hack | Todos |
+| 12 | RC522 acostado detrás del QR (modelo 3D) o parado junto al USB-C (doc de Martín) | Parado choca con el micrófono en el modelo | Carcasa y zona NFC | Martín |
