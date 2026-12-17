@@ -1,0 +1,158 @@
+{
+ "dispositivo": "lentes",
+ "mallas": [
+  {
+   "pieza": "lentes-capsula",
+   "triangulos": 9190,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 6520.9,
+   "componentes": 1,
+   "dims_mm": [
+    56.0,
+    19.85,
+    25.6
+   ],
+   "ok": true,
+   "impresion_mm": [
+    56.0,
+    25.6,
+    19.9
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG o PLA blanco · cara exterior sobre la cama",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.3,
+   "nota": "Crítica: ventana y USB-C"
+  },
+  {
+   "pieza": "lentes-tapa-clip-p4",
+   "triangulos": 1580,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 3850.0,
+   "componentes": 1,
+   "dims_mm": [
+    55.5,
+    7.9,
+    25.1
+   ],
+   "ok": true,
+   "impresion_mm": [
+    55.5,
+    25.1,
+    7.9
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · cara de la patilla hacia arriba (labios verticales, sin soportes)",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 1.0,
+   "nota": "imprimir solo la del grosor medido; las otras quedan de repuesto"
+  },
+  {
+   "pieza": "lentes-tapa-clip-p5",
+   "triangulos": 1580,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 3945.8,
+   "componentes": 1,
+   "dims_mm": [
+    55.5,
+    8.9,
+    25.1
+   ],
+   "ok": true,
+   "impresion_mm": [
+    55.5,
+    25.1,
+    8.9
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · cara de la patilla hacia arriba (labios verticales, sin soportes)",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 1.0,
+   "nota": "imprimir solo la del grosor medido; las otras quedan de repuesto"
+  },
+  {
+   "pieza": "lentes-tapa-clip-p6",
+   "triangulos": 1580,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 4041.5,
+   "componentes": 1,
+   "dims_mm": [
+    55.5,
+    9.9,
+    25.1
+   ],
+   "ok": true,
+   "impresion_mm": [
+    55.5,
+    25.1,
+    9.9
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · cara de la patilla hacia arriba (labios verticales, sin soportes)",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 1.0,
+   "nota": "imprimir solo la del grosor medido; las otras quedan de repuesto"
+  }
+ ],
+ "distancias": [
+  {
+   "par": "XIAO ↔ batería",
+   "a": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "b": "LiPo 30×20×6",
+   "distancia_mm": 2.0,
+   "meta": "≥ 0,5"
+  },
+  {
+   "par": "XIAO ↔ cápsula",
+   "a": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "b": "lentes-capsula",
+   "distancia_mm": 0.1,
+   "meta": "0,2-0,4"
+  },
+  {
+   "par": "Batería ↔ tapa",
+   "a": "LiPo 30×20×6",
+   "b": "lentes-tapa-clip-p5",
+   "distancia_mm": 0.4,
+   "meta": "≥ 0,2"
+  }
+ ],
+ "choques": [],
+ "dimensiones_mm": [
+  56.0,
+  25.6,
+  22.2
+ ],
+ "peso_impreso_g": 13.3,
+ "peso_total_g": 28.2,
+ "peso_objetivo_g": 30,
+ "grosores_patilla": [
+  4.0,
+  5.0,
+  6.0
+ ]
+}

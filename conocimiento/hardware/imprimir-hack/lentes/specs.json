@@ -1,0 +1,16 @@
+{
+ "_nota": "Clip de lentes Alertín (diseño propio, idea tipo OpenGlass). Cotas en mm. [I] = medir. Regenerar: ../scripts/generar.sh lentes.",
+ "impresora": {"cama_mm": [220, 220, 250], "boquilla": 0.4, "capa": 0.2},
+ "mec": {"pared": 1.4, "holgura": 0.25,
+  "fijacion": {"modo": "autorroscante", "inserto_agujero_d": 3.2, "inserto_prof": 4.0,
+   "autorroscante_piloto_d": 1.6, "autorroscante_prof": 6.0, "paso_d": 2.3, "cabeza_d": 4.2, "cabeza_prof": 1.5, "_tornillo": "M2 × 6 autorroscante cabeza plana o cilíndrica baja"}},
+ "caja": {"largo": 56.0, "alto": 25.6, "radio_esquina": 3.0, "canto": 1.0, "tapa_esp": 2.4},
+ "xiao": {"placa": [17.8, 21.0], "alto_pila": 15.0, "usb_desde_frente": 11.5, "lente_offset": [0.0, 0.0]},
+ "camara": {"ventana_d": 8.5, "bisel_d": 12.0, "bisel_prof": 1.0},
+ "bateria": {"dims": [30.0, 20.0, 6.0], "_tipo": "LiPo 602030 ≈ 300-400 mAh (o 402030 ≈ 200-250 mAh: 30×20×4, baja 3 g)"},
+ "boton": {"agujero_d": 3.6, "_tipo": "pulsador táctil 6×6 con vástago 5 mm (opcional, para foto)"},
+ "patilla": {"grosores": [4.0, 5.0, 6.0], "alto": 10.0, "largo_clip": 30.0, "labio": 1.6, "diente": 1.1,
+  "_nota": "se imprime una tapa-clip por grosor medido de la patilla (pie de metro); si el alto de la patilla no es ~10 mm, cambiar alto y regenerar"},
+ "peso_objetivo_g": 30,
+ "pesos_compra_g": {"xiao_sense": 7.5, "bateria": 7.0, "tornillos": 0.4, "_fuente": "[I] XIAO S3 ≈ 3 g + Sense ≈ 4,5 g; LiPo 602030 ≈ 7 g (402030 ≈ 4 g)"}
+}

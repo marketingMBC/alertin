@@ -1,0 +1,224 @@
+{
+ "dispositivo": "walkie",
+ "mallas": [
+  {
+   "pieza": "walkie-frente",
+   "triangulos": 24382,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 13,
+   "volumen_mm3": 55750.7,
+   "componentes": 1,
+   "dims_mm": [
+    72.0,
+    28.5,
+    164.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    72.0,
+    164.0,
+    28.5
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG blanco · cara a la vista sobre la cama (sin soportes)",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.2,
+   "nota": "Crítica: ventana cámara, bolsillo NFC, CONSULTA y CAPTURA"
+  },
+  {
+   "pieza": "walkie-trasera",
+   "triangulos": 7502,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 3,
+   "volumen_mm3": 43637.2,
+   "componentes": 1,
+   "dims_mm": [
+    72.0,
+    32.9,
+    160.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    72.0,
+    160.0,
+    32.9
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG gris claro · cara trasera sobre la cama",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.2,
+   "nota": ""
+  },
+  {
+   "pieza": "walkie-difusor",
+   "triangulos": 1536,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 0,
+   "volumen_mm3": 5319.8,
+   "componentes": 1,
+   "dims_mm": [
+    53.0,
+    3.4,
+    53.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    53.0,
+    53.0,
+    3.4
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG translúcido",
+   "orientacion": "PETG translúcido natural · cara a la vista sobre la cama",
+   "cantidad": 1,
+   "repuestos": 1,
+   "relleno": 1.0,
+   "nota": ""
+  },
+  {
+   "pieza": "walkie-clip",
+   "triangulos": 1484,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 2,
+   "volumen_mm3": 19658.3,
+   "componentes": 1,
+   "dims_mm": [
+    34.0,
+    12.4,
+    96.15
+   ],
+   "ok": true,
+   "impresion_mm": [
+    96.1,
+    12.4,
+    34.0
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · de canto (perfil en U sobre la cama)",
+   "cantidad": 1,
+   "repuestos": 1,
+   "relleno": 1.0,
+   "nota": ""
+  },
+  {
+   "pieza": "walkie-tapa-lente",
+   "triangulos": 1350,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 637.7,
+   "componentes": 1,
+   "dims_mm": [
+    20.0,
+    2.1,
+    24.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    20.0,
+    24.0,
+    2.1
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · cabeza sobre la cama",
+   "cantidad": 1,
+   "repuestos": 2,
+   "relleno": 1.0,
+   "nota": ""
+  }
+ ],
+ "distancias": [
+  {
+   "par": "NFC ↔ batería (metal cerca de la antena)",
+   "a": "Lector NFC RC522",
+   "b": "LiPo 50×34×10",
+   "distancia_mm": 62.8,
+   "meta": "≥ 10"
+  },
+  {
+   "par": "NFC ↔ anillo LED",
+   "a": "Lector NFC RC522",
+   "b": "Anillo LED 16× WS2812",
+   "distancia_mm": 8.8,
+   "meta": "≥ 5"
+  },
+  {
+   "par": "NFC ↔ bahía PCB",
+   "a": "Lector NFC RC522",
+   "b": "Bahía PCB Martín (códec + relé de paso)",
+   "distancia_mm": 14.0,
+   "meta": "≥ 3 (sin metal en la cara del NFC)"
+  },
+  {
+   "par": "XIAO ↔ carcasa frontal",
+   "a": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "b": "walkie-frente",
+   "distancia_mm": 0.1,
+   "meta": "0,2-0,5"
+  },
+  {
+   "par": "XIAO ↔ batería",
+   "a": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "b": "LiPo 50×34×10",
+   "distancia_mm": 6.3,
+   "meta": "≥ 2"
+  },
+  {
+   "par": "Cuerpo CONSULTA ↔ tapa",
+   "a": "Cuerpo CONSULTA",
+   "b": "walkie-trasera",
+   "distancia_mm": 4.4,
+   "meta": "≥ 1"
+  },
+  {
+   "par": "Cuerpo CAPTURA ↔ batería",
+   "a": "Cuerpo CAPTURA",
+   "b": "LiPo 50×34×10",
+   "distancia_mm": 3.0,
+   "meta": "≥ 1"
+  },
+  {
+   "par": "Cuerpo CAPTURA ↔ parlante",
+   "a": "Cuerpo CAPTURA",
+   "b": "Parlante Ø36",
+   "distancia_mm": 5.4,
+   "meta": "≥ 1"
+  }
+ ],
+ "choques": [],
+ "dimensiones_mm": [
+  72,
+  160,
+  40
+ ],
+ "camara": {
+  "tipo": "sense_directa",
+  "angulo_deg": 12.0,
+  "ventana": [
+   22.7,
+   118.0
+  ]
+ },
+ "nfc": "RC522",
+ "bateria": "LiPo 103450 ≈ 2.000 mAh (o 523450 ≈ 1.000 mAh: 50×34×5)"
+}

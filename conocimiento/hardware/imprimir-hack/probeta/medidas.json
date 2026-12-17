@@ -1,0 +1,45 @@
+{
+ "dispositivo": "probeta",
+ "mallas": [
+  {
+   "pieza": "probeta-encaje",
+   "triangulos": 7570,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 91,
+   "volumen_mm3": 16045.9,
+   "componentes": 1,
+   "dims_mm": [
+    120.0,
+    46.0,
+    9.6
+   ],
+   "ok": true,
+   "impresion_mm": [
+    120.0,
+    46.0,
+    9.6
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG blanco · plana sobre la cama",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.25,
+   "nota": "Imprimir primero: XIAO, 3 botones, tuerca 1/4\", imán, insertos M3, piloto M2"
+  }
+ ],
+ "distancias": [],
+ "choques": [],
+ "prueba": [
+  "XIAO Sense entra con presión suave y la cámara queda centrada en la ventana",
+  "USB-C del XIAO enchufa sin tocar el marco",
+  "botón 22 / 16 / 12 entra y su tuerca aprieta",
+  "tuerca 1/4\" entra a presión y un tornillo de trípode rosca derecho",
+  "imán Ø10×3 entra a presión",
+  "inserto M3 entra a calor recto (soldador 220-230 °C)",
+  "tornillo M2 autorroscante agarra sin partir el jefe"
+ ]
+}
