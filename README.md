@@ -28,6 +28,7 @@ una persona lo aprueba. **Alertín propone; una persona decide.**
 
 1. [`CONTEXTO-EQUIPO.md`](CONTEXTO-EQUIPO.md): qué decidimos en las reuniones del 5 y 6 de diciembre, qué falta decidir y quién hace qué.
 2. [`PROPUESTA-ORQUESTACION.md`](PROPUESTA-ORQUESTACION.md): cómo se arma Alertín (orquestador + subagentes por especialidad + conectores MCP). **Vicente: esta es para ti, critícala.**
+   - [`ORQUESTACION-LANGGRAPH.md`](ORQUESTACION-LANGGRAPH.md): el camino C desarrollado (LangGraph): elenco, flujos, permisos y tiempos.
 3. [`sitio/`](sitio/): la landing simple y animada de Alertín para **alertin.cl** (una página estática, se publica tal cual).
 4. [`landing/`](landing/): la landing con los **107 conectores** (79 fichas de Chile del Mapa ConTech + 28 plataformas fuera del mapa), la sección «Cómo se conecta» y un modal de demostración que no hace llamadas.
 5. [`conocimiento/`](conocimiento/): investigación aportada para el hack (ver abajo).
