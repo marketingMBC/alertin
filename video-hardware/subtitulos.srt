@@ -1,0 +1,451 @@
+1
+00:00:00,800 --> 00:00:03,133
+En la obra, la radio es lo único que todos llevan
+
+2
+00:00:03,133 --> 00:00:03,856
+encima.
+
+3
+00:00:03,856 --> 00:00:05,466
+Alertín le suma tres cosas:
+
+4
+00:00:05,466 --> 00:00:07,996
+puede preguntar, puede ver y puede reportar.
+
+5
+00:00:07,996 --> 00:00:09,878
+Sin cambiar la radio.
+
+6
+00:00:09,878 --> 00:00:12,682
+Los tres dispositivos comparten el mismo cerebro:
+
+7
+00:00:12,682 --> 00:00:15,737
+una placa XIAO ESP32 S3 Sense.
+
+8
+00:00:15,737 --> 00:00:17,139
+Del tamaño de una estampilla,
+
+9
+00:00:17,139 --> 00:00:20,294
+trae cámara, micrófono, wifi y memoria extra para
+
+10
+00:00:20,294 --> 00:00:22,330
+guardar la pregunta si se corta la red.
+
+11
+00:00:22,330 --> 00:00:24,290
+Así viaja una consulta.
+
+12
+00:00:24,290 --> 00:00:26,908
+Aprietas el botón y el módulo graba tu voz,
+
+13
+00:00:26,908 --> 00:00:29,821
+o saca una foto, y la sube por wifi al servidor.
+
+14
+00:00:29,821 --> 00:00:32,099
+Ahí se transcribe, y Alertín responde:
+
+15
+00:00:32,099 --> 00:00:33,611
+en voz, por el parlante;
+
+16
+00:00:33,611 --> 00:00:35,002
+el detalle, a tu WhatsApp;
+
+17
+00:00:35,002 --> 00:00:37,367
+y si es avance, queda propuesto en el modelo BIM,
+
+18
+00:00:37,367 --> 00:00:39,656
+hasta que una persona lo apruebe.
+
+19
+00:00:39,656 --> 00:00:41,025
+Primero, el walkie.
+
+20
+00:00:41,025 --> 00:00:43,270
+Va en el cinturón, junto a la radio de siempre.
+
+21
+00:00:43,270 --> 00:00:44,191
+Abrámoslo.
+
+22
+00:00:44,191 --> 00:00:45,614
+Al centro, la XIAO.
+
+23
+00:00:45,614 --> 00:00:46,885
+Sin ella no hay nada:
+
+24
+00:00:46,885 --> 00:00:48,963
+es la que escucha, ve y se conecta.
+
+25
+00:00:48,963 --> 00:00:51,176
+Su cámara mira al frente por una ventana con visor
+
+26
+00:00:51,176 --> 00:00:52,063
+reemplazable.
+
+27
+00:00:52,063 --> 00:00:54,725
+Sin cámara, el avance sería solo palabras:
+
+28
+00:00:54,725 --> 00:00:56,264
+con ella queda una foto.
+
+29
+00:00:56,264 --> 00:00:58,443
+El botón CONSULTA, grande y al frente:
+
+30
+00:00:58,443 --> 00:01:00,185
+mientras lo aprietas, graba.
+
+31
+00:01:00,185 --> 00:01:02,453
+Sin él, el módulo no sabría cuándo escuchar,
+
+32
+00:01:02,453 --> 00:01:05,289
+y escuchar todo el tiempo no es aceptable.
+
+33
+00:01:05,289 --> 00:01:07,951
+CAPTURA va arriba, más chico y con un collar de
+
+34
+00:01:07,951 --> 00:01:11,029
+tres nervios, para que con guantes no se confundan.
+
+35
+00:01:11,029 --> 00:01:13,515
+Sin él, una pregunta larga podría disparar una
+
+36
+00:01:13,515 --> 00:01:14,115
+foto.
+
+37
+00:01:14,086 --> 00:01:16,572
+El amplificador recibe audio digital y mueve el
+
+38
+00:01:16,572 --> 00:01:17,317
+parlante.
+
+39
+00:01:17,317 --> 00:01:19,858
+Sin ellos, Alertín no tiene voz en una obra con
+
+40
+00:01:19,858 --> 00:01:21,412
+ochenta y cinco decibeles.
+
+41
+00:01:21,412 --> 00:01:22,693
+El lector NFC.
+
+42
+00:01:22,693 --> 00:01:24,961
+Acercas tu tarjeta y se abre tu turno:
+
+43
+00:01:24,961 --> 00:01:28,005
+así Alertín sabe si eres capataz o administrador.
+
+44
+00:01:28,005 --> 00:01:30,774
+Sin lector, todos recibirían las mismas respuestas.
+
+45
+00:01:30,774 --> 00:01:32,756
+El anillo de luz muestra el estado:
+
+46
+00:01:32,756 --> 00:01:34,958
+escuchando, pensando o en cola.
+
+47
+00:01:34,958 --> 00:01:36,867
+Sin él, no sabes si te escuchó.
+
+48
+00:01:36,867 --> 00:01:37,743
+La energía:
+
+49
+00:01:37,743 --> 00:01:40,207
+lo recomendado es un power bank por USB C,
+
+50
+00:01:40,207 --> 00:01:42,562
+que da cinco volts al amplificador.
+
+51
+00:01:42,562 --> 00:01:44,797
+La alternativa es una batería interna;
+
+52
+00:01:44,797 --> 00:01:47,139
+las carcasas ya traen su espacio.
+
+53
+00:01:47,139 --> 00:01:48,333
+Y lo más importante:
+
+54
+00:01:48,333 --> 00:01:49,603
+el cable de la radio.
+
+55
+00:01:49,603 --> 00:01:52,046
+Micrófono, botón de hablar y parlante de la solapa
+
+56
+00:01:52,046 --> 00:01:54,576
+pasan directo, empalmados dentro de la caja.
+
+57
+00:01:54,576 --> 00:01:56,471
+El módulo no toca esas líneas:
+
+58
+00:01:56,471 --> 00:01:58,695
+si se apaga, la radio funciona igual.
+
+59
+00:01:58,695 --> 00:02:00,765
+Y por cableado, no por programa,
+
+60
+00:02:00,765 --> 00:02:03,167
+nunca puede transmitir por el canal.
+
+61
+00:02:03,167 --> 00:02:04,328
+Así se conecta.
+
+62
+00:02:04,328 --> 00:02:07,175
+CONSULTA al pin D cero y CAPTURA al D uno,
+
+63
+00:02:07,175 --> 00:02:08,479
+ambos a tierra.
+
+64
+00:02:08,479 --> 00:02:10,637
+El anillo de luz, al D dos.
+
+65
+00:02:10,637 --> 00:02:12,970
+El lector NFC, por I dos C:
+
+66
+00:02:12,970 --> 00:02:16,267
+D cuatro y D cinco, con tres coma tres volts.
+
+67
+00:02:16,267 --> 00:02:18,720
+El amplificador, por I dos S:
+
+68
+00:02:18,720 --> 00:02:22,561
+D seis, D siete y D ocho, con cinco volts.
+
+69
+00:02:22,561 --> 00:02:24,007
+Se arma en este orden:
+
+70
+00:02:24,007 --> 00:02:25,879
+botones y anillo en el frente;
+
+71
+00:02:25,879 --> 00:02:27,961
+la XIAO, con la cámara en su ventana;
+
+72
+00:02:27,961 --> 00:02:29,647
+el lector, detrás de la pared;
+
+73
+00:02:29,647 --> 00:02:31,169
+parlante y amplificador;
+
+74
+00:02:31,169 --> 00:02:31,947
+la energía;
+
+75
+00:02:31,947 --> 00:02:34,105
+y el cable de paso, amarrado.
+
+76
+00:02:34,105 --> 00:02:36,506
+Cuatro tornillos, y el clip.
+
+77
+00:02:36,506 --> 00:02:38,631
+La cámara de obra es la misma placa,
+
+78
+00:02:38,631 --> 00:02:40,778
+en una caja de cuarenta y dos por cincuenta y
+
+79
+00:02:40,778 --> 00:02:41,893
+dos milímetros.
+
+80
+00:02:41,893 --> 00:02:43,810
+Se monta donde haga falta:
+
+81
+00:02:43,810 --> 00:02:46,077
+tuerca de un cuarto de pulgada para trípode,
+
+82
+00:02:46,077 --> 00:02:48,191
+dos imanes para andamio o viga,
+
+83
+00:02:48,191 --> 00:02:50,589
+un clip al ala del casco, o una base a treinta
+
+84
+00:02:50,589 --> 00:02:52,375
+y cinco grados sobre la maqueta.
+
+85
+00:02:52,375 --> 00:02:54,937
+Saca una foto cada pocos minutos y la deja en
+
+86
+00:02:54,937 --> 00:02:56,124
+el modelo.
+
+87
+00:02:56,124 --> 00:02:57,219
+Los lentes:
+
+88
+00:02:57,219 --> 00:02:58,895
+una cápsula sobre la patilla,
+
+89
+00:02:58,895 --> 00:03:00,823
+con la cámara junto a la bisagra.
+
+90
+00:03:00,823 --> 00:03:02,881
+La tapa clip viene en tres grosores,
+
+91
+00:03:02,881 --> 00:03:05,138
+de cuatro, cinco y seis milímetros,
+
+92
+00:03:05,138 --> 00:03:06,266
+para que no gire.
+
+93
+00:03:06,266 --> 00:03:07,569
+Cerca de veintiocho gramos,
+
+94
+00:03:07,569 --> 00:03:08,818
+y las manos libres:
+
+95
+00:03:08,818 --> 00:03:11,197
+el maestro enseña mientras trabaja.
+
+96
+00:03:11,197 --> 00:03:13,574
+Para imprimir, primero va la probeta de encaje:
+
+97
+00:03:13,574 --> 00:03:16,969
+poco más de una hora, o media hora en una impresora
+
+98
+00:03:16,969 --> 00:03:17,627
+rápida.
+
+99
+00:03:17,627 --> 00:03:19,587
+Con las piezas en la mano prueba la placa,
+
+100
+00:03:19,587 --> 00:03:22,972
+los botones, la tuerca, el imán y los insertos.
+
+101
+00:03:22,972 --> 00:03:26,232
+Si algo no calza, se ajusta una medida y se regenera.
+
+102
+00:03:26,232 --> 00:03:28,127
+Después, el frente del walkie,
+
+103
+00:03:28,127 --> 00:03:29,463
+la pieza más larga:
+
+104
+00:03:29,463 --> 00:03:30,931
+cuatro horas y media.
+
+105
+00:03:30,931 --> 00:03:33,187
+El kit completo suma unas veinte horas,
+
+106
+00:03:33,187 --> 00:03:34,359
+sin soportes.
+
+107
+00:03:34,359 --> 00:03:36,276
+Y antes de la demo, dos pruebas:
+
+108
+00:03:36,276 --> 00:03:38,872
+con el módulo apagado, la radio funciona;
+
+109
+00:03:38,872 --> 00:03:42,292
+y veinte veces CONSULTA, cero transmisiones.
+
+110
+00:03:42,292 --> 00:03:43,103
+Una placa.
+
+111
+00:03:43,103 --> 00:03:44,559
+Tres formas de llevarla.
+
+112
+00:03:44,559 --> 00:03:46,509
+Y una regla que no se negocia:
+
+113
+00:03:46,509 --> 00:03:48,894
+la radio sigue siendo la radio.

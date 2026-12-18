@@ -108,7 +108,37 @@ Dos, en solo lectura, por la pasarela: **Procore (sandbox)** con planos, RFI y p
 > de permisos y denegación por defecto, (4) tarjeta NFC → turno → consulta desde el módulo de radio, (5) Personas y
 > Bitácora del portal, (6) entrada de oficina con Google. Usa los mismos textos y el mismo estilo (blanco, Montserrat,
 > una palabra por sección). No copies código del prototipo: es la referencia de comportamiento, no el producto. Antes de
-> cada pieza, escribe su prueba con los criterios de terminado de la referencia.
+> cada pieza, escribe su prueba con los criterios de terminado de la referencia. Siembra las obras ficticias de
+> `conocimiento/hack-prep/obras-ficticias/` (A «Edificio Las Acacias» y B «Bodegas Quilicura»), implementa el cliente del
+> conector según `conocimiento/arquitectura/CONECTOR-BIM.md` (esquemas en `CONECTOR-BIM.tools.json`), usa los prompts
+> `conocimiento/prompts/alertin-radio-v0.md` y `alertin-whatsapp-v0.md` tal cual (cópialos con su versión) y corre
+> `conocimiento/evals/hack-30-por-rol.jsonl` contra tu pasarela antes de la demo.
+
+### Checklist del prompt de arranque (12-dic)
+
+Antes de pegar el prompt, el primer día:
+
+- [ ] Repo nuevo y vacío, con remoto; primer commit con hora (la rúbrica premia lo construido en el evento).
+- [ ] Modelos fijados con ID exacto en **una constante** (radio rápido ≤ 15 palabras; WhatsApp con herramientas) y su
+      fecha de retiro anotada. Propuesta: `claude-haiku-5-5` (radio, esfuerzo `low`) y `claude-sonnet-5-5` u
+      `claude-opus-5-5` (WhatsApp, esfuerzo `medium`). Decide el equipo con el eval.
+- [ ] Key de IA **del equipo**, con saldo verificado el 17-dic y tope en USD; proveedor de respaldo definido.
+- [ ] Prompts copiados con su versión (`alertin-radio-v0`, `alertin-whatsapp-v0`); las variables (`{{obra}}`, `{{rol}}`,
+      `{{permisos}}`, `{{quien_ve}}`, `{{nombre}}`, `{{canario}}`) las arma la pasarela, nunca el mensaje.
+- [ ] Respuesta final por la herramienta `responder` (decisión, voz, whatsapp, fuentes, adjuntos, hallazgo_inyeccion):
+      la pasarela revisa voz ≤ 15 palabras y sin montos **antes** de hablar, y revalida rol y turno al entregar.
+- [ ] Todo dato de herramienta envuelto en `<datos_herramienta>` escapado; la pregunta de radio en
+      `<transcripcion confianza="…">`. Nada de concatenar texto de terceros en el prompt de sistema.
+- [ ] Solo se ofrecen al modelo las herramientas del rol (matriz `obras-ficticias/matriz-permisos.json`); el conector
+      revalida. Costos: herramienta sensible, voz fija «Te lo mando al WhatsApp.».
+- [ ] Timeout del LLM de radio 4 s con acuse < 1 s y respuesta fija si falla («Lo busco y te llega al WhatsApp»);
+      nunca silencio. Error de saldo o límite = respuesta fija.
+- [ ] Tokens y USD por respuesta guardados en `consultas.costo_usd` (desde `usage` del proveedor).
+- [ ] Obras A y B sembradas desde `obras-ficticias/` (rotuladas «ficticio»); `ifc_guid` de V-B8 copiado del IFC de
+      `hack-prep/ifc/`.
+- [ ] Eval `hack-30-por-rol` corrido contra la pasarela real antes del ensayo: las 20 negativas 5 de 5. Sin eso, no
+      se cambia ni el prompt ni el modelo.
+- [ ] En el repo y en la demo, ninguna marca de empresas de los integrantes; la plataforma se llama «la plataforma BIM de la obra».
 
 Las decisiones de stack (framework, base de datos, proveedor de WhatsApp, modelos con ID fijo) las toma el equipo el
 primer día; este documento no las impone.

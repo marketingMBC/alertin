@@ -1,0 +1,194 @@
+{
+ "dispositivo": "camara",
+ "mallas": [
+  {
+   "pieza": "camara-frente",
+   "triangulos": 14012,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 12,
+   "volumen_mm3": 15331.4,
+   "componentes": 1,
+   "dims_mm": [
+    42.0,
+    20.0,
+    52.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    42.0,
+    52.0,
+    20.0
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG blanco · cara a la vista sobre la cama",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.25,
+   "nota": "Crítica: asiento XIAO, ventana, tuerca 1/4\""
+  },
+  {
+   "pieza": "camara-trasera",
+   "triangulos": 7324,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 6,
+   "volumen_mm3": 9280.5,
+   "componentes": 1,
+   "dims_mm": [
+    42.0,
+    11.2,
+    52.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    42.0,
+    52.0,
+    11.2
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG gris claro · cara trasera sobre la cama",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.25,
+   "nota": ""
+  },
+  {
+   "pieza": "camara-tapa-lente",
+   "triangulos": 1350,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 831.0,
+   "componentes": 1,
+   "dims_mm": [
+    20.0,
+    3.1,
+    24.0
+   ],
+   "ok": true,
+   "impresion_mm": [
+    20.0,
+    24.0,
+    3.1
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · cabeza sobre la cama",
+   "cantidad": 1,
+   "repuestos": 2,
+   "relleno": 1.0,
+   "nota": ""
+  },
+  {
+   "pieza": "camara-clip-casco",
+   "triangulos": 2542,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 1,
+   "volumen_mm3": 13901.2,
+   "componentes": 1,
+   "dims_mm": [
+    34.0,
+    19.4,
+    56.65
+   ],
+   "ok": true,
+   "impresion_mm": [
+    56.7,
+    19.4,
+    34.0
+   ],
+   "cabe_en_cama": true,
+   "material": "PETG",
+   "orientacion": "PETG negro · de canto (perfil en U sobre la cama)",
+   "cantidad": 1,
+   "repuestos": 1,
+   "relleno": 1.0,
+   "nota": ""
+  },
+  {
+   "pieza": "camara-base-maqueta",
+   "triangulos": 1810,
+   "aristas_no_manifold": 0,
+   "bordes_abiertos": 0,
+   "normales_inconsistentes": 0,
+   "vertices_no_manifold": 0,
+   "caras_degeneradas": 21,
+   "volumen_mm3": 58145.4,
+   "componentes": 1,
+   "dims_mm": [
+    80.0,
+    70.0,
+    112.04
+   ],
+   "ok": true,
+   "impresion_mm": [
+    80.0,
+    70.0,
+    112.0
+   ],
+   "cabe_en_cama": true,
+   "material": "PLA",
+   "orientacion": "PETG o PLA blanco · base sobre la cama (cabezal a 35°, sin soportes)",
+   "cantidad": 1,
+   "repuestos": 0,
+   "relleno": 0.15,
+   "nota": ""
+  }
+ ],
+ "distancias": [
+  {
+   "par": "XIAO ↔ batería",
+   "a": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "b": "LiPo 30×35×6",
+   "distancia_mm": 2.4,
+   "meta": "≥ 1"
+  },
+  {
+   "par": "Cuerpo botón ↔ XIAO",
+   "a": "Cuerpo botón",
+   "b": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "distancia_mm": 4.1,
+   "meta": "≥ 1"
+  },
+  {
+   "par": "Cuerpo botón ↔ batería",
+   "a": "Cuerpo botón",
+   "b": "LiPo 30×35×6",
+   "distancia_mm": 3.4,
+   "meta": "≥ 1"
+  },
+  {
+   "par": "Tuerca ↔ XIAO",
+   "a": "Tuerca 1/4\"-20",
+   "b": "XIAO ESP32-S3 Sense (pila 15 mm)",
+   "distancia_mm": 4.3,
+   "meta": "≥ 1"
+  }
+ ],
+ "choques": [],
+ "dimensiones_mm": [
+  42,
+  52,
+  30
+ ],
+ "camara": {
+  "angulo_deg": 0.0,
+  "ventana": [
+   7.9,
+   22.0
+  ]
+ },
+ "bateria": "LiPo 603035 ≈ 600-800 mAh (de pie: 30 de ancho × 35 de alto)"
+}

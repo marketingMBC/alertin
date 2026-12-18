@@ -1,0 +1,4 @@
+Fuente: ElevenLabs Music API (/v1/music), plan Creator de la cuenta de Rodrigo Requena.
+Fecha: 2026-12-13
+Prompt: Warm minimal documentary underscore for a technical hardware explainer: soft felt piano, gentle plucked synth arpeggio, light organic percussion pulse, airy pads, curious and confident, steady and calm, subtle build in the middle, gentle resolved ending, clear space for a narrator, no vocals, 100 bpm
+Licencia: uso comercial según términos de ElevenLabs para planes pagados.

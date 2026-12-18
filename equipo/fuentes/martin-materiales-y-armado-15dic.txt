@@ -1,0 +1,51 @@
+ 
+ Alertín: materiales y armado 
+ Alertín: materiales y armado 
+ Hack CChC 2026, del 18 al 20 de diciembre. Un módulo de cintura con la ESP32 clásica del kit, micrófono y audífono de una oreja que le pregunta a Alertín por wifi. Marquen cada paso al terminarlo: la etapa siguiente se abre sola. 
+ 0% del armado El avance queda guardado en este navegador: marquen siempre desde el mismo equipo. 
+ Guía de armado Materiales La placa Plano Pines Decisiones y pendientes 
+ ALERTÍN 
+ CONSULTA 
+ REPORTE 
+ audífono 
+ USB-C 
+ QR obra 
+ Guía de armado por etapas 
+ Regla de oro: todo se prueba primero en la protoboard, sin soldar. Recién cuando funciona, Vicente suelda. Los videos son guía general de otros proyectos: los pines y programas de Alertín son los de esta página. YouTube no me dejó abrir los videos, así que los marcados «contenido revisado» los comprobé en el artículo escrito que publica el mismo autor junto al video; el resto solo por el título. 
+ Lista de materiales 
+ ~$56.000 Imprescindible que falta conseguir. Baja solo cuando marcan «Lo pone el profe» o «Comprado». 
+ ~$39.000 Herramientas, solo si el equipo no las tiene. 
+ ~$59.000 Opcionales: lector PN532 rojo, junta, cable a la radio, parlante bluetooth y filamento PETG. 
+ Todo Imprescindible Opcional Falta conseguir 
+ Estado Qué Cant. Dónde Precio aprox. Tipo 
+ El 15-dic Martín contó que al final la mayoría de las cosas las pone el profe: marquen «Lo pone el profe» en cada una que confirme. Ya vienen marcados el micrófono, el lector RC522 y las tarjetas, que el profe confirmó. ✔ precio y stock vistos en la página de la tienda (13 y 15-dic). Sin ✔: estimado de mercado, sin confirmar. Si compran el PN532 rojo, MechatronicStore despacha desde Curicó: un pedido antes de las 13:00 sale el mismo día y a Santiago suele llegar al día hábil siguiente, según la tienda el 15-dic. En persona en Santiago: MCI Electronics, Luis Thayer Ojeda 0115 of. 1104, Providencia (metro Tobalaba, lunes a viernes 8:30 a 18:00 según su página); Afel en Providencia; y tiendas de componentes de calle San Diego para lo genérico. 
+ La placa: ESP32 clásica del kit 
+ Decidido el 15-dic: se usa la placa negra sacada de la base morada del kit, con sus pines puestos, y no se compra otra. Tiene dos canales de audio I2S (micrófono y audífono) y wifi. 
+ Dato Qué significa 
+ Plano de conexiones 
+ Plano armado por Martín en Cirkit Designer el 15-dic. La imagen es una foto fija; para mover piezas o ver cada cable, ábranlo en Cirkit. 
+ Abrir y editar en Cirkit Designer Vista interactiva 
+ Plano de referencia con los números de pin 
+ Con el lector RC522 y un micrófono INMP441. Si el micrófono del profe es otro modelo, solo cambia el cuadro del micrófono. En el teléfono se puede deslizar hacia el lado. 
+ ESP32 clásica (placa del kit, ESP-32 WROOM) Busquen el número GPIO impreso junto a cada pin Micrófono si es INMP441 (I2S) SCK GPIO 26 WS GPIO 25 SD GPIO 33 L/R GND VDD 3V3 GND GND Lector RC522 el azul del profe (SPI) SDA GPIO 5 SCK GPIO 18 MOSI GPIO 23 MISO GPIO 19 RST GPIO 22 3.3V 3V3 GND GND IRQ: sin conectar Nunca a 5 V: se quema Pin «SDA» = SS en el programa DAC PCM5102 audio al audífono (I2S) BCK GPIO 27 LCK GPIO 14 DIN GPIO 13 VIN 3V3 GND GND SCK FMT DEMP GND XSMT 3V3 Jack 3,5 mm → audífono Salida del DAC con 220 Ω a punta y anillo; cuerpo a GND Botones y LED en la placa perforada CONSULTA GPIO 32 REPORTE GPIO 4 LED azul GPIO 16 LED naranjo GPIO 17 Botón: la otra pata a GND LED: GPIO → 330 Ω → LED → GND 5V GND 3V3 Batería LiPo 3,7 V · 2.000 mAh Cargador TP4056 USB-C para cargar Elevador MT3608 ajustar a 5,0 V antes + (rojo) − (negro) B+ / B− ← OUT+ / OUT− → VIN+ / VIN− ← VOUT+ / VOUT− ↑ 5,0 V Si usan el PN532 rojo en vez del RC522 Interruptores: 1 ON, 2 OFF (I2C) SDA → GPIO 21 SCL → GPIO 22 IRQ → GPIO 34 RSTO → GPIO 15 VCC → 3V3 · GND → GND 3V3 GND 5 V Micrófono Lector Audio Botones y LED Las etiquetas 3V3 y GND van al pin del mismo nombre de la ESP32. Primero todo en la protoboard; la batería se conecta al final (etapa 6). Al programar por USB, desenchufar la batería. 
+ Pines propuestos (ESP32 clásica) 
+ No usan los pines de la memoria (6 a 11). Los de solo entrada (34 a 39) quedan para el aviso del PN532. Los del lector RC522 son los mismos de la carcasa (LEEME). Propuesta mía, sin probar en la placa: si algo no responde, primero revisar cables. 
+ Lo decidido 
+ Módulo de cintura, separado de la radio; carcasa impresa en 3D en el laboratorio de la universidad. Hay dos versiones: con el lector RC522 (~198 g) y con el PN532 (v5, 80 x 110 x 32,5 mm, ~196 g). 
+ Placa: la ESP32 clásica del kit (ESP-32 WROOM, USB-C), con sus pines y cables jumper, sin desoldar. No se compra la ESP32-S3. Su USB-C queda adentro: para programar se abre la tapa (4 tornillos). 
+ El profe presta el lector RC522 azul, el micrófono y las tarjetas, y según Martín la mayoría de lo demás (15-dic). 
+ Sin parlante: audífono de una oreja por jack 3,5 mm, donde se mezclan la radio y Alertín. 
+ La consulta va por wifi del ESP32 al laptop, que hace de gateway en la demo. 
+ Radio Standard Horizon HX210: la idea es conectarla por cable, con un cable por marca (conector GX12 de 5 pines). 
+ El público escucha la respuesta por un parlante bluetooth conectado al laptop (propuesto, por confirmar). 
+ Lector NFC dentro del módulo: al prenderlo, el trabajador pasa su tarjeta y queda registrado quién lo tiene. Primero el RC522 del profe; el PN532 rojo queda como opción. 
+ Pendientes y riesgos 
+ No hay audífono compatible con la HX210 (SSM-55A o similar) a la venta en Chile, y sin él no se miden los pines antes del 18: la demo base va por wifi y el cable queda opcional. 
+ Modelo del micrófono del profe por confirmar el 16-dic. Si es un INMP441 sirve la guía tal cual; si es analógico, cambia el cableado de la etapa 2. 
+ El 16-dic deciden si compran igual el PN532 rojo ($4.490 en MechatronicStore). Sin él no hay que pedir nada a Curicó. 
+ La carcasa del RC522 supone una placa de 39 x 60 mm: medirla con pie de metro antes de imprimir. 
+ Falta decidir si Alertín aprieta el PTT de la radio. No probarlo hasta tener clara la licencia marítima. 
+ La carcasa no tiene interruptor: para apagar se desenchufa la batería por dentro. 
+ Confirmar con el profe qué más pone y marcarlo en la lista de materiales. 
+ El lector NFC va dentro de la caja: la tarjeta tiene que leerse a través de la pared de plástico, así que conviene probar la distancia con la carcasa impresa. 
+ Archivos de respaldo en la carpeta hackathon: lista-materiales-alertin.md, guia-armado-alertin.md y carcasa-modulo/LEEME.md. Página armada el 13-dic-2026 y puesta al día el 15-dic con la ESP32 clásica y el lector RC522. 
