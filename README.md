@@ -7,6 +7,25 @@ Lo último: [`equipo/AL-16-DIC.md`](equipo/AL-16-DIC.md).
 > Bases del hack: lo que corre en la demo se escribe en el evento (18-20 dic) con commits con hora; lo preparado se
 > declara. Por eso el código del evento va en `hack/`, y todo lo demás es preparación declarada.
 
+## Avance real · al 18-dic-2026
+
+![El módulo de Alertín en su caja, en la Mesa 1 del Hack](docs/avance/fotos/hack-01-modulo-en-caja.jpg)
+
+- **Laboratorio Colab 5.0, Escuela de Construcción Civil UC.** La Escuela nos habilitó el Colab 5.0 (Campus San
+  Joaquín). Lo usamos como profesionales y estudiantes y somos el equipo a cargo. Ahí, el 16-dic, prototipamos el
+  dispositivo de Alertín con impresoras 3D y puestos de electrónica.
+- **El dispositivo.** Es un módulo de cintura que va junto al walkie-talkie: ESP32, lector NFC RC522, micrófono I2S y
+  audífono, con los botones CONSULTA y REPORTE. Las conversaciones de obra son uno de los inputs más importantes del
+  proyecto, y este módulo es la puerta de entrada para usarlas: solo escucha mientras se aprieta un botón.
+- **Llegamos al Hack** (viernes 18-dic, Mesa 1) con el módulo armado en su caja, radios Motorola y el kit.
+- **Fotos, videos y estado detallado:** [`docs/avance/`](docs/avance/README.md) · declaración de trabajo previo:
+  [`docs/avance/DECLARACION-TRABAJO-PREVIO.md`](docs/avance/DECLARACION-TRABAJO-PREVIO.md).
+
+| | | |
+|---|---|---|
+| ![Equipo en el Colab 5.0](docs/avance/fotos/lab-01-equipo-en-el-lab.jpg) | ![ESP32 y componentes](docs/avance/fotos/lab-04-esp32-componentes.jpg) | ![Impresoras 3D](docs/avance/fotos/lab-03-impresoras-3d.jpg) |
+| El equipo en el Colab 5.0 | ESP32, NFC y componentes | Impresoras 3D para la carcasa |
+
 ---
 
 # Alertín · Hack 2026 CChC
