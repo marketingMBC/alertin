@@ -16,7 +16,7 @@ Lo último: [`equipo/AL-16-DIC.md`](equipo/AL-16-DIC.md).
   dispositivo de Alertín con impresoras 3D y puestos de electrónica.
 - **El dispositivo.** Es un módulo de cintura que va junto al walkie-talkie: ESP32, lector NFC RC522, micrófono I2S y
   audífono, con los botones CONSULTA y REPORTE. Las conversaciones de obra son uno de los inputs más importantes del
-  proyecto, y este módulo es la puerta de entrada para usarlas.
+  proyecto, y este módulo es la puerta de entrada para usarlas: solo escucha mientras se aprieta un botón.
 - **Llegamos al Hack** (viernes 18-dic, Mesa 1) con el módulo armado en su caja, radios Motorola y el kit.
 - **Fotos, videos y estado detallado:** [`docs/avance/`](docs/avance/README.md) · declaración de trabajo previo:
   [`docs/avance/DECLARACION-TRABAJO-PREVIO.md`](docs/avance/DECLARACION-TRABAJO-PREVIO.md).

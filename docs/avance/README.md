@@ -24,8 +24,8 @@ Videos cortos del 16-dic (sin audio): [recorrido del lab](videos/lab-colab-8317.
 
 En el lab armamos el **primer prototipo del dispositivo de cintura** que va junto al walkie-talkie. Las
 conversaciones por radio son uno de los inputs más importantes de una obra: ahí se dan la tarea del día, el avance,
-las alertas y los cambios de plano. Este dispositivo es lo que las convierte en información que el resto del sistema
-puede usar.
+las alertas y los cambios de plano. Este dispositivo es la puerta de entrada: el trabajador consulta o reporta por voz y Alertín lo
+convierte en información útil. Solo escucha mientras se aprieta CONSULTA o REPORTE; no graba el canal.
 
 - **Placa:** ESP32 WROOM (USB-C), la del kit.
 - **Identidad:** lector NFC RC522 + tarjeta por persona y cargo.
@@ -49,7 +49,7 @@ El cableado completo, con los pines, está en el artifact del equipo (sección �
 
 | Estado | Qué |
 |---|---|
-| ✅ Preparado y declarado | Investigación (10 informes, ~160 fichas de normativa y obra) · organigrama y matriz de permisos por cargo · arquitectura y seguridad · alertin.cl y conectores.alertin.cl (prototipo navegable, sin llamadas) · diseño 3D del módulo |
+| ✅ Preparado y declarado | Kit de WhatsApp sobre Twilio (`whatsapp/`) · investigación (10 informes, ~160 fichas de normativa y obra) · organigrama y matriz de permisos por cargo · arquitectura y seguridad · alertin.cl y conectores.alertin.cl (catálogo navegable de 107 plataformas, no funcional) · diseño 3D del módulo |
 | ✅ Prototipado en el Colab 5.0 (16-dic) | Primer módulo: ESP32 + RC522 + micrófono I2S, esquema de cableado y carcasa impresa |
 | 🔨 En el hack (commits con hora, carpeta [`hack/`](../../hack/)) | Firmware de audio y NFC · gateway local · pasarela de permisos por cargo · conectores MCP de solo lectura · respuesta por voz y WhatsApp · REPORTE con aprobación humana · bitácora |
 | ⏳ Falta | Audio de la radio por cable (optoacoplador PC817) · medir la latencia de punta a punta · preguntas reales de obra · ensayo de la demo |
